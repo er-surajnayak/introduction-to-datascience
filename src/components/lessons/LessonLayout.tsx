@@ -252,6 +252,33 @@ import {
   TransitionToCorrelationLab,
 } from './interactives/visualization';
 
+// Topic 3.4 Interactives Suite
+import {
+  CorrelationDetective,
+  RelationshipIdentifierLab,
+  CorrelationScaleLab,
+  StrengthComparatorLab,
+  PerfectCorrelationVisualizer,
+  PearsonCalculationMachine,
+  ScatterRelationshipGallery,
+  CorrelationPlayground,
+  PearsonVsSpearmanComparisonLab,
+  RankCorrelationBuilder,
+  NonlinearRelationshipExplorer,
+  OutlierImpactSimulator,
+  CorrelationVsCausationLab,
+  CorrelationMatrixExplorer,
+  CorrelationHeatmapCellInspector,
+  NumPyPandasCorrelationLab,
+  MethodSelectionGuideLab,
+  CorrelationFeatureAnalysisLab,
+  RestaurantAnalyticsCaseStudy,
+  StatisticsDetectiveChallenge,
+  StudentSuccessChallenge,
+  CorrelationTopicSummary,
+  TransitionToCovarianceLab,
+} from './interactives/correlation';
+
 export function LessonLayout({ lesson }: { lesson: LessonContent }) {
   const pathname = usePathname();
   const { isTopicCompleted, modules } = useCourseProgress();
@@ -278,6 +305,11 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
     lesson.slug === 'data-visualization' ||
     lesson.slug === 'data-visualization-and-chart-selection' ||
     lesson.slug === 'visualization';
+  const isTopic3_4 =
+    lesson.id === 'm3-t4' ||
+    lesson.slug === 'correlation' ||
+    lesson.slug === 'correlation-and-multicollinearity' ||
+    lesson.slug === 'topic-4';
 
   const renderInteractiveBlock = () => {
     switch (lesson.interactiveType) {
@@ -341,6 +373,13 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic3_3 && <WhyVisualizationMattersLab />}
             {isTopic3_3 && <MeetMatplotlibPlotBuilder />}
             {isTopic3_3 && <FigureAnatomyExplorer />}
+
+            {/* Topic 3.4 Early Interactives: Correlation Detective, Relationship Identifier, Scale, Strength Comparator & Perfect Correlation */}
+            {isTopic3_4 && <CorrelationDetective />}
+            {isTopic3_4 && <RelationshipIdentifierLab />}
+            {isTopic3_4 && <CorrelationScaleLab />}
+            {isTopic3_4 && <StrengthComparatorLab />}
+            {isTopic3_4 && <PerfectCorrelationVisualizer />}
 
             {/* Topic 2.1 Interactive 1: The Restaurant Analogy */}
             {isTopic2_1 && <ApiRestaurantAnalogy />}
@@ -522,6 +561,23 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic3_3 && <VisualizationStudio />}
             {isTopic3_3 && <VisualizationEcommerceCaseStudy />}
 
+            {/* Topic 3.4 Core Interactives Suite */}
+            {isTopic3_4 && <PearsonCalculationMachine />}
+            {isTopic3_4 && <ScatterRelationshipGallery />}
+            {isTopic3_4 && <CorrelationPlayground />}
+            {isTopic3_4 && <PearsonVsSpearmanComparisonLab />}
+            {isTopic3_4 && <RankCorrelationBuilder />}
+            {isTopic3_4 && <NonlinearRelationshipExplorer />}
+            {isTopic3_4 && <OutlierImpactSimulator />}
+            {isTopic3_4 && <CorrelationVsCausationLab />}
+            {isTopic3_4 && <CorrelationMatrixExplorer />}
+            {isTopic3_4 && <CorrelationHeatmapCellInspector />}
+            {isTopic3_4 && <NumPyPandasCorrelationLab />}
+            {isTopic3_4 && <MethodSelectionGuideLab />}
+            {isTopic3_4 && <CorrelationFeatureAnalysisLab />}
+            {isTopic3_4 && <RestaurantAnalyticsCaseStudy />}
+            {isTopic3_4 && <StatisticsDetectiveChallenge />}
+
             {/* Topic 1.1 Interactive 2: 9-Stage Iterative Lifecycle */}
             {isTopic1_1 && <LifecycleExplorer />}
 
@@ -688,6 +744,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {/* Topic 3.3 Capstone Challenge */}
             {isTopic3_3 && <StudentEdaDashboardChallenge />}
 
+            {/* Topic 3.4 Capstone Challenge */}
+            {isTopic3_4 && <StudentSuccessChallenge />}
+
             <CommonMistakes mistakes={lesson.commonMistakes} />
             <ThinkingApproach strategies={lesson.thinkingStrategies} />
             <InteractiveQuiz questions={lesson.quiz} />
@@ -697,6 +756,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
 
             {/* Topic 3.3 Topic Summary */}
             {isTopic3_3 && <VisualizationTopicSummary />}
+
+            {/* Topic 3.4 Topic Summary */}
+            {isTopic3_4 && <CorrelationTopicSummary />}
 
             <TopicSummary lesson={lesson} />
 
@@ -708,6 +770,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
 
             {/* Topic 3.3 Transition to 3.4 Correlation */}
             {isTopic3_3 && <TransitionToCorrelationLab />}
+
+            {/* Topic 3.4 Transition to 3.5 Covariance */}
+            {isTopic3_4 && <TransitionToCovarianceLab />}
           </div>
 
           {/* Sticky Topic Navigation Sidebar */}

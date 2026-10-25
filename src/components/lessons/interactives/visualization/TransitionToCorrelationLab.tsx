@@ -59,7 +59,7 @@ export function TransitionToCorrelationLab() {
 
       {/* Navigation Button */}
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <Link href="/modules/module-3/correlation-and-multicollinearity" passHref legacyBehavior>
+        <Link href="/modules/module-3/correlation" passHref legacyBehavior>
           <Button kind="primary" renderIcon={ArrowRight} size="lg" style={{ backgroundColor: '#0f62fe' }}>
             Proceed to Topic 3.4: Correlation
           </Button>
