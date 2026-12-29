@@ -39,7 +39,7 @@ export function AskDIChat() {
     {
       id: 'welcome',
       role: 'assistant',
-      content: `Hello! I am **Ask DI**, your dedicated AI Teaching Assistant for **Introduction to Data Science (DS-201)**.\n\nI am specialized strictly in our course curriculum: **Python for Data Science, NumPy, Pandas, Data Preprocessing, Missing Data Imputation, Outlier Detection, EDA, and Statistics**.\n\nHow can I assist your learning today? Feel free to ask a conceptual question, request a code explanation, or click any starter prompt below!`,
+      content: `Hello! I am **AI Tutor**, your dedicated AI Teaching Assistant for **Introduction to Data Science (DS-201)**.\n\nI am specialized strictly in our course curriculum: **Python for Data Science, NumPy, Pandas, Data Preprocessing, Missing Data Imputation, Outlier Detection, EDA, and Statistics**.\n\nHow can I assist your learning today? Feel free to ask a conceptual question, request a code explanation, or click any starter prompt below!`,
       timestamp: 'Just now',
     },
   ]);
@@ -100,7 +100,7 @@ export function AskDIChat() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to generate response from Ask DI.');
+        throw new Error(data.error || 'Failed to generate response from AI Tutor.');
       }
 
       const assistantMsg: ChatMessage = {
@@ -112,7 +112,7 @@ export function AskDIChat() {
 
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err: any) {
-      setErrorMsg(err.message || 'Unable to reach Ask DI assistant.');
+      setErrorMsg(err.message || 'Unable to reach AI Tutor assistant.');
     } finally {
       setIsLoading(false);
       setTimeout(() => {
@@ -319,7 +319,7 @@ export function AskDIChat() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <h3 style={{ margin: 0, fontSize: '1.125rem', fontWeight: 700, color: 'var(--ds-text-primary)' }}>
-                Ask DI — AI Teaching Assistant
+                AI Tutor — AI Teaching Assistant
               </h3>
               <Tag type="cyan" size="sm">
                 DS-201 Active
@@ -376,7 +376,7 @@ export function AskDIChat() {
       >
         <Information size={14} style={{ color: 'var(--ds-purple)', flexShrink: 0 }} />
         <span>
-          Ask DI will answer questions regarding Python, NumPy, Pandas, Data Preprocessing, EDA, and Statistics. Unrelated queries will be politely redirected.
+          AI Tutor will answer questions regarding Python, NumPy, Pandas, Data Preprocessing, EDA, and Statistics. Unrelated queries will be politely redirected.
         </span>
       </div>
 
@@ -490,7 +490,7 @@ export function AskDIChat() {
                 border: '1px solid var(--ds-border-subtle)',
               }}
             >
-              <InlineLoading description="Ask DI is thinking and checking syllabus context..." />
+              <InlineLoading description="AI Tutor is thinking and checking syllabus context..." />
             </div>
           </div>
         )}

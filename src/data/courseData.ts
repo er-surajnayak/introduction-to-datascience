@@ -208,7 +208,7 @@ export const quickAccessItems: QuickAccessItem[] = [
   },
   {
     id: 'ask-di',
-    title: 'Ask DI Assistant',
+    title: 'AI Tutor',
     description: 'Context-aware interactive tutor to explain data formulas, debug Python code, and break down statistical proofs.',
     category: 'AI Mentor',
     status: 'available',

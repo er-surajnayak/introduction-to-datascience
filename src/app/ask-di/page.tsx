@@ -16,7 +16,7 @@ export default function AskDIPage() {
             <BreadcrumbItem>
               <Link href="/">Dashboard</Link>
             </BreadcrumbItem>
-            <BreadcrumbItem isCurrentPage>Ask DI Assistant</BreadcrumbItem>
+            <BreadcrumbItem isCurrentPage>AI Tutor</BreadcrumbItem>
           </Breadcrumb>
         </div>
 
@@ -42,7 +42,7 @@ export default function AskDIPage() {
           </div>
 
           <h1 style={{ fontSize: '2.25rem', fontWeight: 700, color: 'var(--ds-text-primary)', margin: '0 0 0.5rem 0' }}>
-            Ask DI — Interactive Data Science AI Mentor
+            AI Tutor — Interactive Data Science Mentor
           </h1>
 
           <p style={{ fontSize: '1rem', color: 'var(--ds-text-secondary)', maxWidth: '820px', lineHeight: 1.6, margin: '0 0 1.25rem 0' }}>
@@ -67,7 +67,7 @@ export default function AskDIPage() {
               <Security size={16} /> Strict Subject Guardrail:
             </span>
             <span>
-              Ask DI is restricted exclusively to the <strong>DS-201 Data Science syllabus</strong>. Non-syllabus or general trivia requests will be politely declined.
+              AI Tutor is restricted exclusively to the <strong>DS-201 Data Science syllabus</strong>. Non-syllabus or general trivia requests will be politely declined.
             </span>
           </div>
         </div>

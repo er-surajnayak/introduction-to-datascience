@@ -165,7 +165,7 @@ export function DataToDecisionTransformer() {
             The Transformation: Data → Information → Insight → Decision
           </h3>
         </div>
-        <Tag type="cyan" size="md">Core DI Notes Paradigm</Tag>
+        <Tag type="cyan" size="md">Core Learning Paradigm</Tag>
       </div>
 
       <p style={{ fontSize: '0.9375rem', color: 'var(--ds-text-secondary)', marginBottom: '1.5rem', lineHeight: 1.5 }}>

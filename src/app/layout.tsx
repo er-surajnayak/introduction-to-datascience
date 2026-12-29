@@ -6,7 +6,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 
 export const metadata: Metadata = {
-  title: 'DI Notes — Introduction to Data Science (DS-201)',
+  title: 'Data Science Notes — Introduction to Data Science (DS-201)',
   description:
     'A premium interactive digital notes platform for 2nd-year engineering students studying Introduction to Data Science. Explore Python, NumPy, Pandas, EDA, Time Series, and Linear Regression through visual computational labs.',
   icons: {
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   keywords: [
     'Data Science',
-    'DI Notes',
+    'Data Science Notes',
     'Python',
     'NumPy',
     'Pandas',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     'Interactive Notes',
     'IBM Carbon Design System',
   ],
-  authors: [{ name: 'DI Notes Engineering Team' }],
+  authors: [{ name: 'Data Science Notes Team' }],
 };
 
 export const viewport = {

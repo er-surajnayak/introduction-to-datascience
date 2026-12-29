@@ -342,7 +342,7 @@ function renderStyles(modNum, modTitle) {
       @top-right { content: "${modTitle.replace(/"/g, '\\"')}";
         font-family: 'IBM Plex Sans', sans-serif; font-size: 7pt; color: #525252;
         border-bottom: 0.6pt solid #d0d0d0; padding-bottom: 2pt; }
-      @bottom-left { content: "DI Notes — Exam Study Material · ds-svu.vercel.app";
+      @bottom-left { content: "Data Science Notes — Exam Study Material · ds-svu.vercel.app";
         font-family: 'IBM Plex Sans', sans-serif; font-size: 7pt; color: #6f6f6f;
         border-top: 0.5pt solid #e0e0e0; padding-top: 2pt; }
       @bottom-right { content: "Page " counter(page) " of " counter(pages);
@@ -534,7 +534,7 @@ function buildModuleHtml(moduleMeta, lessons, questionBank, pageNumbers = {}) {
         Interactive versions with animations live at ds-svu.vercel.app.</div>
     </div>
     <div class="cover-footer">
-      <div><strong>DI Notes — Exam Study Material</strong><br/>${esc(moduleMeta.keyOutcome || '')}</div>
+      <div><strong>Data Science Notes — Exam Study Material</strong><br/>${esc(moduleMeta.keyOutcome || '')}</div>
       <div class="cover-url">https://ds-svu.vercel.app</div>
     </div>
   </section>`;
