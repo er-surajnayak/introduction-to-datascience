@@ -12,6 +12,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { SIMPLE_NOTES } from './simpleNotes.mjs';
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
@@ -456,6 +457,7 @@ function buildModuleHtml(moduleMeta, lessons) {
   </section>`;
 
   const topicsHtml = lessons.map((l) => {
+    const simple = SIMPLE_NOTES[l.topicNumber];
     const pillars = (l.coreConcept?.keyPillars || []).slice(0, 4);
     const eqs = (l.technicalExplanation?.equations || []).slice(0, 4);
     const examples = (l.codeExamples || []).slice(0, 2);
@@ -469,8 +471,8 @@ function buildModuleHtml(moduleMeta, lessons) {
         <p class="topic-sub">${esc(l.subtitle)}</p>
       </div>
 
-      <div class="label">Explanation</div>
-      <p class="explain"><strong>${esc(l.coreConcept?.headline || '')}:</strong> ${formatInline(l.coreConcept?.explanation || '')}</p>
+      <div class="label">In Simple Words</div>
+      <p class="explain">${simple ? `<strong>${esc(simple.plain)}</strong>` : `${esc(l.coreConcept?.headline || '')}: ${formatInline(l.coreConcept?.explanation || '')}`}</p>
       ${pillars.length ? `
         <div class="pillars-grid">
           ${pillars.map((p) => `
@@ -482,10 +484,14 @@ function buildModuleHtml(moduleMeta, lessons) {
 
       ${renderConceptDiagram(l)}
 
-      ${l.hook?.story ? `
-        <div class="label">Example</div>
-        <div class="example-box">
-          <strong>${esc(l.hook.title || 'Example')}:</strong> ${formatInline(shorten(l.hook.story, 320))}
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        ${simple ? esc(simple.example) : `<strong>${esc(l.hook?.title || 'Example')}:</strong> ${formatInline(shorten(l.hook?.story || '', 320))}`}
+      </div>
+
+      ${simple?.trick ? `
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> ${esc(simple.trick)}
         </div>` : ''}
 
       ${eqs.length ? `

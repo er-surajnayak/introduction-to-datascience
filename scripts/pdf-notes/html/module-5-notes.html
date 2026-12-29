@@ -246,8 +246,8 @@
         <p class="topic-sub">One straight line, chosen by squared error: OLS, the loss bowl, gradient descent, and honest metrics</p>
       </div>
 
-      <div class="label">Explanation</div>
-      <p class="explain"><strong>OLS Picks the Line That Minimises Squared Residuals — Nothing More, Nothing Less:</strong> Assume marks = intercept + slope × hours + noise. For any candidate line, each residual e = y − ŷ measures a miss. Squaring makes misses positive and punishes big misses disproportionately. Summing gives SSE, a convex bowl over (β0, β1) with one bottom. OLS is that bottom, found in closed form; gradient descent walks downhill to the same place.</p>
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Simple linear regression draws the single best straight line through scattered dots by making squared misses as small as possible.</strong></p>
       
         <div class="pillars-grid">
           
@@ -298,10 +298,14 @@
       </svg>
     </div>
 
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Predicting exam marks from study hours: every +1 extra hour adds about +4.5 marks on average.
+      </div>
+
       
-        <div class="label">Example</div>
-        <div class="example-box">
-          <strong>Five Students, One Question: What Does One More Hour Buy?:</strong> Five students studied 1, 2, 3, 4, 5 hours and scored 52, 55, 61, 64, 70 marks. A teacher wants one rule: expected marks for any study time, and the value of one extra hour. Linear regression answers with a single line — ŷ = 46.9 + 4.5x — chosen not by eye, but as the line whose squared misses are smallest possible.
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> OLS line always passes through (x̄, ȳ), and residuals sum to 0.
         </div>
 
       
@@ -374,8 +378,8 @@ print(f&quot;beta0 = {beta0:.4f}, beta1 = {beta1:.4f}, MSE = {mse:.4f}&quot;)</p
         <p class="topic-sub">Many features, one plane: partial coefficients, the design matrix, and the normal equation</p>
       </div>
 
-      <div class="label">Explanation</div>
-      <p class="explain"><strong>A Line Becomes a Plane; Algebra Becomes Matrices:</strong> With two features the fitted line becomes a tilted plane: ŷ = β0 + β1x1 + β2x2. Each βj is a partial effect — the change in ŷ per unit of xj with every other feature held fixed. Stacking all rows gives the design matrix X, and minimising squared error for all coefficients at once gives the normal equation β = (XᵀX)⁻¹Xᵀy.</p>
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Multiple regression uses several clues at once to predict one outcome, measuring each clue’s effect while holding others fixed.</strong></p>
       
         <div class="pillars-grid">
           
@@ -426,10 +430,14 @@ print(f&quot;beta0 = {beta0:.4f}, beta1 = {beta1:.4f}, MSE = {mse:.4f}&quot;)</p
       </svg>
     </div>
 
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Predicting house price from area (sqft), bedrooms, and age together gives a much sharper price than area alone.
+      </div>
+
       
-        <div class="label">Example</div>
-        <div class="example-box">
-          <strong>Two Study Habits, One Marks Sheet: Who Deserves the Credit?:</strong> Six students studied 1–6 hours, took 0–3 practice tests, and scored 52–76 marks. Hours and practice rise together (r = 0.971), so simple regression would credit hours with everything. Multiple regression splits the credit: ŷ = 46.909 + 4.500·hours + 0.705·practice, R² = 0.9975 — yet that split is fragile precisely…
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Interpret each slope &quot;holding all other features constant.&quot;
         </div>
 
       
@@ -514,8 +522,8 @@ Effect of +1 hour (practice fixed): 4.5 marks</pre>
         <p class="topic-sub">Same predictions, different geometry: coefficients, gradient descent, distances, and leakage</p>
       </div>
 
-      <div class="label">Explanation</div>
-      <p class="explain"><strong>Scaling Changes Geometry, Not Information: OLS Predictions Stay, Everything Else Moves:</strong> Subtract a centre, divide by a spread. Order and shape survive; units vanish. Plain OLS compensates exactly (coefficient rescales, prediction identical). But gradient descent, penalties, and distances all read raw magnitudes — so for them, scale IS the model.</p>
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Feature scaling puts big numbers and small numbers on a fair playing field so giant units do not bully the model.</strong></p>
       
         <div class="pillars-grid">
           
@@ -566,10 +574,14 @@ Effect of +1 hour (practice fixed): 4.5 marks</pre>
       </svg>
     </div>
 
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Comparing salary (₹5,00,000) and age (25) without scaling lets salary drown out age in distance and gradient steps.
+      </div>
+
       
-        <div class="label">Example</div>
-        <div class="example-box">
-          <strong>Age in Years, Income in Rupees: The Model Only Hears the Loud Feature:</strong> Five customers: age 22-50, income Rs 30,000-120,000. A distance-based model sees income gaps of 90,000 and age gaps of 28 — so age is invisible. Yet plain OLS predicts identically with or without scaling. Scaling is not about the answer; it is about geometry, optimisation, and fairness between features.
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Fit scaler on TRAIN only, then .transform() on TEST.
         </div>
 
       
@@ -658,8 +670,8 @@ Robust-scaled rows:
         <p class="topic-sub">Train/Test Splits, Bias–Variance Tradeoff, K-Fold Cross-Validation, Data Leakage, Learning Curves, and Ridge Regularization</p>
       </div>
 
-      <div class="label">Explanation</div>
-      <p class="explain"><strong>A Model Is Judged Only by How Well It Predicts Data It Has Never Seen:</strong> Training error always falls as you add flexibility (degree, features, parameters). Test error forms a U-shape: it drops as bias shrinks, hits a sweet spot, then climbs as variance explodes. Honest model selection uses K-fold cross-validation inside the training split, prevents preprocessing leakage with Pipelines, and tames excess variance with regularization.</p>
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Overfitting is memorizing practice questions without understanding — great score on training, poor score on the real exam.</strong></p>
       
         <div class="pillars-grid">
           
@@ -710,10 +722,14 @@ Robust-scaled rows:
       </svg>
     </div>
 
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        A wiggly degree-9 curve hits every past point perfectly yet predicts crazy numbers for new students.
+      </div>
+
       
-        <div class="label">Example</div>
-        <div class="example-box">
-          <strong>The Student Who Memorized Every Mock Paper — and Failed the Final Exam:</strong> A degree-9 polynomial fit to 28 noisy training points scored a dazzling train RMSE of 0.869 — beating the true quadratic model (0.975)! On unseen test points, however, degree-9 error exploded to 1.963 (nearly double the quadratic model’s 1.001). Just like memorizing exact answers to past exams without grasping the…
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> High train + low test = Overfit (use Ridge or CV) · Both low = Underfit.
         </div>
 
       
@@ -785,8 +801,8 @@ deg=5: CV_RMSE=5.327 +/- 5.556 | folds=[14.84, 1.17, 0.91, 1.21, 8.51]</pre>
         <p class="topic-sub">Residual Diagnostics, Heteroscedasticity, Q–Q Normality, Leverage, R² vs. Adjusted R², Coefficient Meaning, and Error Metrics</p>
       </div>
 
-      <div class="label">Explanation</div>
-      <p class="explain"><strong>A High R² Is Never Enough — Residuals Tell You Whether to Trust the Model:</strong> Ordinary Least Squares (OLS) guarantees residuals sum to zero when an intercept is included. Beyond overall error metrics (MAE, MSE, RMSE, R², Adjusted R²), rigorous engineers inspect residuals vs. fitted values, Q–Q normality plots, and leverage points before interpreting slopes or quoting prediction intervals.</p>
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Residuals are the model’s leftovers (actual − predicted). Clean random crumbs mean you can trust the line; shapes mean trouble.</strong></p>
       
         <div class="pillars-grid">
           
@@ -837,10 +853,14 @@ deg=5: CV_RMSE=5.327 +/- 5.556 | folds=[14.84, 1.17, 0.91, 1.21, 8.51]</pre>
       </svg>
     </div>
 
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        If delivery-time errors form a widening cone on longer trips, your model needs a curve or log transform.
+      </div>
+
       
-        <div class="label">Example</div>
-        <div class="example-box">
-          <strong>An R² of 0.99 That Still Hides a Broken Assumption:</strong> Two models can achieve identical RMSE and R² — yet one captures a clean straight line while the other misses a glowing U-shaped curve. Only when you plot residuals (observed − predicted) do hidden patterns leap off the screen: curved bands mean wrong functional form, funnel shapes mean unequal variance, and isolated…
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Plain R² never drops on extra junk columns — check Adjusted R² too.
         </div>
 
       
@@ -912,8 +932,8 @@ p=11 (noise=10): R2=0.9790 | Adj_R2=0.9613</pre>
         <p class="topic-sub">The Unified Estimator API, 2D Array Shapes, ColumnTransformer, Pipelines, GridSearchCV, Scoring Conventions, and joblib Persistence</p>
       </div>
 
-      <div class="label">Explanation</div>
-      <p class="explain"><strong>Consistent Design: Estimators Learn, Transformers Reshape, Pipelines Protect:</strong> Scikit-learn organizes ML around three clean abstractions: <strong>Transformers</strong> reshape features (.fit/.transform), <strong>Estimators/Predictors</strong> learn targets (.fit/.predict/.score), and <strong>Pipelines</strong> chain them together so every CV fold and production call runs identical preprocessing without leakage. Learned attributes always end with a trailing underscore (coef_, intercept_, mean_, best_params_).</p>
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Scikit-learn gives every ML algorithm the exact same simple buttons: .fit(), .predict(), and .score().</strong></p>
       
         <div class="pillars-grid">
           
@@ -964,10 +984,14 @@ p=11 (noise=10): R2=0.9790 | Adj_R2=0.9613</pre>
       </svg>
     </div>
 
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Like a standard power socket — swap LinearRegression for Ridge or Lasso in one line without rewiring your pipeline.
+      </div>
+
       
-        <div class="label">Example</div>
-        <div class="example-box">
-          <strong>One Clean Interface That Lets You Swap Entire Algorithms in One Line:</strong> In raw NumPy, switching from OLS to Ridge to Lasso means rewriting matrix solvers every time. In scikit-learn, every single algorithm obeys the exact same contract: .fit(X, y), .predict(X), and .score(X, y). Wrap your preprocessing inside a Pipeline and you can cross-validate, grid-search, and serialize the entire…
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Always pass 2D X (n, p), chain steps in a Pipeline, save the whole Pipeline with joblib.
         </div>
 
       
