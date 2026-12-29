@@ -84,7 +84,7 @@ export function TopicSummary({ lesson }: { lesson: LessonContent }) {
         ) : (
           <Link href={`/modules/${lesson.moduleId}`} passHref legacyBehavior>
             <Button kind="secondary" renderIcon={Catalog}>
-              Module 1 Overview
+              {`Module ${lesson.moduleId.replace('module-', '')} Overview`}
             </Button>
           </Link>
         )}
@@ -98,7 +98,7 @@ export function TopicSummary({ lesson }: { lesson: LessonContent }) {
         ) : (
           <Link href={`/modules/${lesson.moduleId}`} passHref legacyBehavior>
             <Button kind="primary" renderIcon={CheckmarkFilled} style={{ backgroundColor: '#198038' }}>
-              Complete Module 1
+              {`Complete Module ${lesson.moduleId.replace('module-', '')}`}
             </Button>
           </Link>
         )}

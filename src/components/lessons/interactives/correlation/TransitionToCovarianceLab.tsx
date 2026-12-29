@@ -78,7 +78,7 @@ export function TransitionToCovarianceLab() {
 
       {/* Navigation Button */}
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <Link href="/modules/module-3/covariance" passHref legacyBehavior>
+        <Link href="/modules/module-3/covariance-matrices" passHref legacyBehavior>
           <Button kind="primary" renderIcon={ArrowRight} size="lg" style={{ backgroundColor: '#0f62fe' }}>
             Preview Topic 3.5: Covariance
           </Button>

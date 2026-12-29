@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight, Locked } from '@carbon/icons-react';
 import { getModule1Lesson } from '@/data/lessons/module1';
 import { getModule2Lesson } from '@/data/lessons/module2';
 import { getModule3Lesson } from '@/data/lessons/module3';
+import { getModule4Lesson } from '@/data/lessons/module4';
 import { LessonLayout } from '@/components/lessons/LessonLayout';
 import { useCourseProgress } from '@/context/CourseProgressContext';
 
@@ -23,8 +24,10 @@ export default function TopicPage() {
     lesson = getModule2Lesson(topicSlug);
   } else if (moduleId === 'module-3') {
     lesson = getModule3Lesson(topicSlug);
+  } else if (moduleId === 'module-4') {
+    lesson = getModule4Lesson(topicSlug);
   } else {
-    lesson = getModule1Lesson(topicSlug) || getModule2Lesson(topicSlug) || getModule3Lesson(topicSlug);
+    lesson = getModule1Lesson(topicSlug) || getModule2Lesson(topicSlug) || getModule3Lesson(topicSlug) || getModule4Lesson(topicSlug);
   }
 
   const isModUnlocked = isUnlocked(moduleId);

@@ -46,7 +46,7 @@ export default function QuestionBankPage() {
           </h1>
 
           <p style={{ fontSize: '1rem', color: 'var(--ds-text-secondary)', maxWidth: '780px', lineHeight: 1.6, margin: '0 0 1.5rem 0' }}>
-            Comprehensive question repository categorized by Part A (3-Mark conceptual &amp; code questions) and Part B (14-Mark long-form architectural essays &amp; lifecycle case studies) with step-by-step marking keys.
+            Comprehensive question repository categorized by Part A (3-Mark conceptual &amp; code questions), Part B (5-Mark worked problems) and Part C (14-Mark long-form architectural essays &amp; lifecycle case studies) with step-by-step marking keys.
           </p>
 
           {/* Module Selector Tabs */}
@@ -84,20 +84,36 @@ export default function QuestionBankPage() {
               Unit 2: Data Collection and Preprocessing (107 Questions)
             </button>
             <button
-              disabled
+              onClick={() => setSelectedModuleId('module-3')}
               style={{
                 padding: '8px 16px',
                 borderRadius: '4px',
                 fontSize: '0.875rem',
-                fontWeight: 500,
-                cursor: 'not-allowed',
-                border: '1px dashed var(--ds-border-subtle)',
-                background: 'transparent',
-                color: 'var(--ds-text-muted)',
-                opacity: 0.6,
+                fontWeight: 600,
+                cursor: 'pointer',
+                border: selectedModuleId === 'module-3' ? '1px solid var(--ds-cyan)' : '1px solid var(--ds-border-subtle)',
+                background: selectedModuleId === 'module-3' ? 'var(--ds-cyan-dim)' : 'var(--ds-bg-core)',
+                color: selectedModuleId === 'module-3' ? 'var(--ds-cyan)' : 'var(--ds-text-secondary)',
+                transition: 'all 0.15s ease',
               }}
             >
-              Unit 3: Exploratory Data Analysis (Coming Soon)
+              Unit 3: Exploratory Data Analysis (66 Questions)
+            </button>
+            <button
+              onClick={() => setSelectedModuleId('module-4')}
+              style={{
+                padding: '8px 16px',
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                border: selectedModuleId === 'module-4' ? '1px solid var(--ds-cyan)' : '1px solid var(--ds-border-subtle)',
+                background: selectedModuleId === 'module-4' ? 'var(--ds-cyan-dim)' : 'var(--ds-bg-core)',
+                color: selectedModuleId === 'module-4' ? 'var(--ds-cyan)' : 'var(--ds-text-secondary)',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              Unit 4: Time Series and Trend Analysis (36 Questions)
             </button>
           </div>
         </div>
