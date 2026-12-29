@@ -23,34 +23,21 @@ export const topic2_3: LessonContent = {
     'Identifiers vs Measurements',
   ],
   objectives: [
-    'Explain what a data type means and why knowing data semantics must precede cleaning and modeling.',
-    'Distinguish programming data types (int, float, str, bool) from broader Data Science analytical categories (Numerical, Categorical, Boolean, Text, Datetime).',
-    'Identify numerical data and understand how it quantifies magnitude, count, or continuous physical phenomena.',
-    'Distinguish between discrete (countable) and continuous (infinitely divisible interval) numerical data, recognizing dataset measurement constraints.',
-    'Identify categorical data as group memberships or labels and differentiate nominal (unordered) from ordinal (ordered) categories.',
-    'Recognize that ordinal categories possess sequence but lack uniform, measurable mathematical distance.',
-    'Identify boolean data as binary logical indicators and evaluate its importance in conditional filtering and masks.',
-    'Explain text data as high-dimensional, unstructured language carrying rich analytical potential for NLP and feature extraction.',
-    'Recognize datetime data as temporal timestamps and understand its crucial role in time-series ordering and trend analysis.',
-    'Define data sources and distinguish between primary data (first-hand custom collection) and secondary data (repurposed external archives).',
-    'Categorize real-world data sources into Online feeds (APIs, Web Scrapes), Physical captures (Sensors, Surveys, Experiments), and Internal Systems (Databases, Logs).',
-    'Differentiate between structured tabular data, semi-structured key-value trees (JSON, XML), and unstructured media (text, images, audio).',
-    'Understand that numeric storage formats (e.g. integer encoding) do not automatically make a column a numerical measurement.',
-    'Distinguish unique identifiers (keys/labels) from true measurements to avoid erroneous arithmetic operations like averaging IDs.',
-    'Evaluate source reliability, sampling bias, collection methodology, freshness, completeness, and documentation before trusting external data.',
-    'Construct and interpret a Data Dictionary to establish shared semantic definitions for every feature in a dataset.',
-    'Choose optimal, complementary data sources based on the specific analytical or business question being asked.',
-    'Synthesize multi-column real-world datasets across heterogeneous data types into a coherent analytical plan.',
-    'Establish the foundational prerequisite knowledge needed for downstream Missing Data Imputation (Topic 2.4).',
+    'Separate programming types (int, float, str) from Data Science analytical types.',
+    'Classify numerical data: discrete counts vs continuous measurements, recording caveats included.',
+    'Classify categorical data: nominal vs ordinal — order without uniform distance.',
+    'Recognise boolean, text, and datetime data and their analytical roles.',
+    'Distinguish identifiers from measurements — never average an ID or PIN code.',
+    'Judge sources (primary/secondary, structure, bias, freshness); document a data dictionary.',
   ],
   hook: {
     title: 'We Collected Data. Now, What Did We Actually Ingest?',
     story:
-      'In Topic 2.1, you configured REST APIs to stream live JSON payloads across the network. In Topic 2.2, you scraped raw HTML tables from the web using BeautifulSoup. Millions of bytes landed in your computer. But if you stare at a raw spreadsheet or JSON file containing numbers like 101, strings like "Gold", timestamps like "2026-09-16 14:30", and text reviews like "Fast delivery!", a critical question emerges: What do these values actually mean? Is 101 a student\'s test score, a room number, or a database primary key? Can you calculate the average of room numbers? What happens if your code treats a ZIP code as an integer and subtracts them? Before you can clean dirty rows, impute missing numbers, or train machine learning algorithms, you must master the fundamental mental model: Data is not just code memory—it is a representation of the real world.',
+      'APIs and scraping have landed millions of bytes on your machine: 101, "Gold", "2026-09-16 14:30", "Fast delivery!". But what do these values mean? Is 101 a test score, a room number, or a database key — and can you average room numbers? Before cleaning or modelling, you need the mental model: data represents the real world, not just code memory.',
     analogy:
-      'Think of collected data like ingredients delivered to a master chef\'s kitchen. Some ingredients are liquids (measured in milliliters), some are countable solids (3 eggs), some are flavor categories (sweet, savory, spicy), and some are expiration dates stamped on the crate. You cannot treat eggs like milk, nor can you measure garlic with a thermometer. If a chef pours salt into a bowl assuming it is powdered sugar simply because both are white crystals, the entire dish is ruined. Similarly, if a data scientist calculates the statistical mean of customer phone numbers or treats survey ratings like continuous physics measurements, all downstream analysis produces meaningless gibberish.',
+      'Collected data is ingredients delivered to a chef: liquids measured in millilitres, countable solids (3 eggs), flavour categories (sweet, spicy), expiry dates on the crate. Treat eggs like milk, or salt like sugar because both are white crystals, and the dish is ruined.',
     realWorldImpact:
-      'In 1999, the $125 million NASA Mars Climate Orbiter disintegrated in the Martian atmosphere because one engineering team produced acceleration data in Imperial units (pound-force seconds) while the trajectory software expected Metric units (Newton-seconds). In healthcare analytics, treating patient ICD-10 diagnostic codes (like 401.9) as floating-point numbers rather than categorical identifiers causes catastrophic data corruption. Understanding data types and sources is the bedrock of reliable engineering.',
+      'NASA\'s $125 million Mars Climate Orbiter burned up in 1999 because one team sent pound-force seconds and the software expected newton-seconds. Type and unit meaning is bedrock engineering.',
   },
   coreConcept: {
     headline: 'The Unbroken Diagnostic Chain: From Real-World Origin to Preprocessing Readiness',
@@ -83,7 +70,7 @@ export const topic2_3: LessonContent = {
   technicalExplanation: {
     title: 'The Taxonomy of Data: Types, Structures, Sources & Diagnostic Principles',
     deepDive:
-      'The foundational mental model of modern data collection follows an unbroken diagnostic chain:\n\nDATA SOURCE → PHYSICAL / DIGITAL PHENOMENON → MEANING → DATA SCIENCE TYPE → STRUCTURAL SCHEMA → DATA QUALITY → PREPROCESSING (CLEANING) → MODELING\n\n1. What is a Data Type?\nA data type describes what kind of value a piece of data represents, what mathematical and logical operations are valid for it, and how it should be interpreted analytically. In Python, types like `int`, `float`, `str`, and `bool` dictate memory allocation and language operators. In Data Science, we look beyond the binary storage format to classify data by its statistical role: Numerical (Discrete & Continuous), Categorical (Nominal & Ordinal), Boolean, Text, and Datetime.\n\n2. Programming Types vs Data Science Types:\nA programming type answers: "How is this stored in memory and what code methods apply?" A Data Science type answers: "What does this represent in reality and what statistical math makes sense?"\n• Example 1: `user_id = 90210`. In Python: `int`. In Data Science: `Categorical Identifier`. Calculating `user_id.mean()` is mathematical nonsense.\n• Example 2: `feedback = "Excellent"`. In Python: `str`. In Data Science: `Ordinal Categorical`. "Excellent" > "Good" > "Poor", but `"Excellent" - "Good"` has no numerical distance.\n• Example 3: `status = True`. In Python: `bool`. In Data Science: `Binary Categorical Indicator`.\n\n3. Numerical Data: Discrete vs. Continuous:\nNumerical data represents measurable or countable quantities where arithmetic operations (addition, averaging, variance) are meaningful.\n• Discrete Numerical Data: Values that result from counting distinct, indivisible units. They take separate, isolated points on the number line (typically whole integers). Examples: Number of students in a class (42, not 42.7), number of website clicks, daily hospital admissions.\n• Continuous Numerical Data: Values that result from measuring physical phenomena along a continuous continuum. Between any two values, an infinite number of intermediate fractional values theoretically exist, limited only by measurement precision. Examples: Temperature (28.63°C), human height (172.5 cm), transaction latency (4.21 ms).\n• Nuance Note: How a variable is recorded in a dataset can differ from its underlying physical nature. For example, exam marks out of 100 might be recorded as discrete whole numbers (85, 86) in a database, even though knowledge and performance are conceptually continuous.\n\n4. Categorical Data: Nominal vs. Ordinal:\nCategorical data describes qualities, characteristics, or group memberships.\n• Nominal Data: Categories with no inherent, natural, or mathematical order. Any rearrangement of categories is equally valid. Examples: City (Mumbai, Delhi, Bengaluru), Blood Group (A+, B-, O+), Academic Department (CSE, ECE, ME). Arithmetic like "Delhi > Mumbai" is meaningless.\n• Ordinal Data: Categories that possess a clear, meaningful natural rank or sequence, but the distance between consecutive levels is not quantitatively uniform or mathematically defined. Examples: Customer satisfaction (Poor, Fair, Good, Excellent), Education Level (High School, Bachelor\'s, Master\'s, PhD), T-shirt size (S, M, L, XL). While we know Excellent > Good, we cannot say the improvement from Fair to Good equals the improvement from Good to Excellent.\n\n5. Boolean, Text, and Datetime:\n• Boolean Data: Binary flags holding exactly two logical states: `True` or `False` (or 1/0, Yes/No). Used for filtering masks, churn indicators, and event occurrences.\n• Text Data: Free-form human language strings (reviews, descriptions, tweets, logs). While stored as strings, text contains rich semantic syntax requiring tokenization, TF-IDF vectorization, or embedding models for machine learning.\n• Datetime Data: Temporal coordinates (dates, times, timestamps: e.g. `2026-09-16 14:32:00 UTC`). Datetime enables time-series decomposition, lag calculations, trend analysis, and event sequencing.\n\n6. Data Sources: Primary vs. Secondary:\n• Primary Data: First-hand data collected directly by the researcher or organization for a specific, bespoke purpose. Examples: Custom customer surveys, dedicated laboratory sensor experiments, A/B test telemetry. High control over methodology and accuracy, but expensive and time-consuming.\n• Secondary Data: Pre-existing data collected by an external party for another purpose and repurposed for your analysis. Examples: Government census archives (data.gov), published academic benchmarks, third-party industry reports, historical scraped feeds. Fast and cost-effective, but requires rigorous verification of methodology and freshness.\n\n7. Data Structures: Structured, Semi-Structured & Unstructured:\n• Structured Data: Highly organized data conforming to a rigid tabular schema with fixed columns, standardized data types, and row-column relational models (SQL tables, CSV spreadsheets).\n• Semi-Structured Data: Data with organizational hierarchy and self-describing tags or key-value pairs, but without a fixed rigid tabular schema (JSON objects, XML documents, NoSQL collections).\n• Unstructured Data: Data that does not conform to a predefined data model or row-column grid (images, video streams, audio recordings, raw PDF documents). Unstructured does NOT mean "no information"—it means specialized algorithms (e.g. computer vision, NLP) are needed to extract structured feature matrices.\n\n8. The Data Dictionary:\nA data dictionary is a centralized, formal documentation repository that defines the metadata for every column in a dataset: Column Name, Business Meaning, Analytical Data Type, Storage Format, Permitted Value Ranges, Nullability, and Sample Values. Building a data dictionary is the first mandatory task in professional Data Science before performing any data cleaning.',
+      '1. A data type is meaning plus valid operations.\n• What a value represents, and which maths is legitimate on it — storage alone never decides\n\n2. Programming type vs Data Science type.\n• Programming: "how stored?" (int, float, str). Data Science: "what does it mean?"\n• user_id = 90210: int in Python, categorical identifier analytically — its mean is nonsense\n• feedback = "Excellent": str in Python, ordinal category — Excellent > Good, but no numeric gap\n• status = True: bool in Python, binary indicator for filtering masks\n\n3. Numerical: discrete vs continuous.\n• Discrete: counted whole units — 42 students, clicks; no 42.7 students\n• Continuous: measured — 28.63°C, 172.5 cm, 4.21 ms\n• Caveat: marks stored as whole numbers still measure continuous performance\n\n4. Categorical: nominal vs ordinal.\n• Nominal: unordered labels — city, blood group; "Delhi > Mumbai" is meaningless\n• Ordinal: ranked, unequal gaps — Poor < Fair < Good < Excellent; never assume equal steps when encoding\n\n5. Boolean, text, datetime.\n• Boolean: two states (True/False) — flags and filter masks\n• Text: free-form language — tokenise/TF-IDF/embed before modelling\n• Datetime: enables ordering, lags, trends; parse strings early\n\n6. Sources: primary vs secondary.\n• Primary: first-hand for your question (surveys, sensors, A/B tests) — control, but costly\n• Secondary: repurposed archives (census, Kaggle, scrapes) — fast; verify method and freshness\n• Channels: online feeds, physical capture, internal databases/logs\n\n7. Structure spectrum.\n• Structured: rows/columns (SQL, CSV). Semi-structured: tagged trees (JSON, XML)\n• Unstructured: text/images/audio — needs NLP/CV to featurise, not "no information"\n\n8. Data dictionary and source checks.\n• Per column: name, meaning, analytical type, storage, valid range, nullability, example\n• Before trusting: reliability, sampling bias, freshness, completeness, documentation\n• Prerequisite for missing-data work in Topic 2.4\n\nSource → phenomenon → meaning → Data Science type → schema/data dictionary → quality checks → cleaning → modelling',
     bulletPoints: [
       'Data semantics matter more than storage format: a column of numbers can represent an identifier, an ordinal rank, a discrete count, or a continuous measurement.',
       'Programming types (`int`, `float`, `str`) specify code memory; Data Science types (`Numerical`, `Categorical`, `Datetime`) define statistical interpretation.',
@@ -95,6 +82,13 @@ export const topic2_3: LessonContent = {
       'Never blindly trust public or scraped data: always evaluate source credibility, sampling bias, completeness, freshness, and documentation.',
       'A Data Dictionary explicitly documents column names, descriptions, analytical types, constraints, and valid ranges before data cleaning begins.',
       'Understanding what data represents is the essential prerequisite before handling missing values in Topic 2.4.',
+    ],
+    equations: [
+      '\\text{discrete: } x \\in \\mathbb{Z} \\text{ (counted)}, \\qquad \\text{continuous: } x \\in \\mathbb{R} \\text{ (measured)}',
+      '|\\text{unique values}| = n \\;\\Rightarrow\\; \\text{identifier, not a measurement — no mean, no std}',
+      '\\text{Poor} < \\text{Fair} < \\text{Good} < \\text{Excellent}, \\qquad \\Delta \\text{ between levels undefined}',
+      '\\Delta t = t_2 - t_1 \\quad \\text{(datetime subtraction yields a duration)}',
+      '\\text{completeness} = 1 - \\frac{\\text{missing cells}}{\\text{total cells}}',
     ],
   },
   codeExamples: [
@@ -135,23 +129,25 @@ print(df[["age", "cgpa"]].describe())`,
         { line: 19, text: 'pd.Categorical with ordered=True explicitly encodes ordinal sequence for statistical models.' },
       ],
       output: `--- Python Internal Dtypes ---
-student_id        int64
-age               int64
-cgpa            float64
-grade            object
-department       object
-is_enrolled        bool
-registered_on    object
+student_id         int64
+age                int64
+cgpa             float64
+grade             object
+department        object
+is_enrolled         bool
+registered_on     object
 dtype: object
 
 --- Summary Statistics (Notice how IDs shouldn't be averaged!) ---
-             age      cgpa
-count   3.000000  3.000000
-mean   21.000000  8.456667
-std     1.000000  0.660328
-min    20.000000  7.800000
-50%    21.000000  8.450000
-max    22.000000  9.120000`,
+        age      cgpa
+count   3.0  3.000000
+mean   21.0  8.456667
+std     1.0  0.660025
+min    20.0  7.800000
+25%    20.5  8.125000
+50%    21.0  8.450000
+75%    21.5  8.785000
+max    22.0  9.120000`,
     },
     {
       title: '2. The Danger of String vs Numeric Representation',
@@ -247,12 +243,12 @@ print(data_dictionary[["Column", "DS_Type", "Storage_Type", "Example"]])`,
         { line: 40, text: 'Specifies order_time as a temporal datetime coordinate with timestamp validation.' },
       ],
       output: `--- Dataset Metadata Dictionary ---
-         Column                  DS_Type        Storage_Type              Example
-0      order_id               Identifier               int64                10482
-1          city     Categorical (Nominal)  string / category                 Pune
-2  order_amount   Numerical (Continuous)             float64                450.5
-3        rating      Numerical / Ordinal             float32                  4.5
-4    order_time                 Datetime      datetime64[ns]  2026-09-15 14:32:00`,
+         Column                 DS_Type       Storage_Type              Example
+0      order_id              Identifier              int64                10482
+1          city   Categorical (Nominal)  string / category                 Pune
+2  order_amount  Numerical (Continuous)            float64                450.5
+3        rating     Numerical / Ordinal            float32                  4.5
+4    order_time                Datetime     datetime64[ns]  2026-09-15 14:32:00`,
     },
   ],
   commonMistakes: [

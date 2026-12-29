@@ -19,6 +19,7 @@ import {
   Catalog,
   PlayFilledAlt,
   Restart,
+  Download,
 } from '@carbon/icons-react';
 import { useCourseProgress } from '@/context/CourseProgressContext';
 import { courseConfig } from '@/data/courseData';
@@ -279,6 +280,16 @@ export default function ModuleDetailPage() {
                       </Button>
                     </Link>
                   )}
+                  <Button
+                    as="a"
+                    href={`/notes/module-${moduleItem.moduleNumber}-notes.pdf`}
+                    download={`DS-201-Module-${moduleItem.moduleNumber}-Notes.pdf`}
+                    kind="secondary"
+                    size="md"
+                    renderIcon={Download}
+                  >
+                    Download Study PDF
+                  </Button>
                   {isCompleted && (
                     <Button
                       kind="ghost"
@@ -309,7 +320,7 @@ export default function ModuleDetailPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
                   gap: '1rem',
                 }}
               >

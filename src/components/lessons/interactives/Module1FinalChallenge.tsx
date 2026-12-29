@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Topic17VisualSuite } from './module1/Module1Upgrades';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Tag,
@@ -152,6 +153,7 @@ export function Module1FinalChallenge() {
   };
 
   return (
+    <>
     <div
       className="ds-glass-panel"
       style={{
@@ -1197,5 +1199,7 @@ print(f"Above Average: {above_avg} / {num_students}")`}
         </div>
       )}
     </div>
+      <Topic17VisualSuite />
+    </>
   );
 }

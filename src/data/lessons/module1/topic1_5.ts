@@ -11,14 +11,12 @@ export const topic1_5: LessonContent = {
   difficulty: 'Beginner',
   tags: ['Functions', 'Modularity', 'Return Values', 'Parameters', 'Scope', 'Clean Code'],
   objectives: [
-    'Understand why functions exist and how they eliminate repetitive, copy-pasted code.',
-    'Master the anatomy of Python functions: definition (def), naming, parameter lists, colons, and indentation.',
+    'Understand why functions exist and master their anatomy: def, naming, parameters, indentation.',
     'Differentiate clearly between Parameters (placeholders in definitions) and Arguments (actual incoming values).',
     'Understand the fundamental difference between print() (terminal display) and return (passing computed values to callers).',
     'Write functions with multiple parameters, default parameter fallbacks, and keyword arguments.',
     'Understand local variable scope and namespace isolation inside function execution blocks.',
-    'Compose multiple functions into automated data processing pipelines.',
-    'Apply modular architecture principles to organize complex Data Science workflows into clean, testable units.',
+    'Compose functions into pipelines and modular, testable Data Science workflows.',
   ],
   hook: {
     title: 'The College Canteen Recipe',
@@ -66,6 +64,11 @@ export const topic1_5: LessonContent = {
       'Default Parameters: `def greet(name, greeting="Hello"):` uses "Hello" automatically if no second argument is supplied.',
       'Local vs Global Scope: Variables assigned inside a function cannot be accessed from outside without an explicit return.',
       'Composition: Functions can pass their outputs directly as inputs to other functions: `final = add_tax(apply_discount(price))`.',
+    ],
+    equations: [
+      'x_{\\text{scaled}} = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}} \\in [0, 1]',
+      'f(x) \\mapsto \\text{output} \\quad (\\text{pure function: no side effects})',
+      '\\text{DRY: Do Not Repeat Yourself}',
     ],
   },
   codeExamples: [
@@ -129,6 +132,31 @@ print(f"Final Grade: {report['grade']}")`,
       ],
       output: 'Student: Aisha\nRaw Avg: 81.4 | Curved Avg: 84.4\nFinal Grade: A',
     },
+    {
+      title: 'Reusable Min-Max Normalization Function',
+      description: 'Scale any numeric list cleanly into [0, 1].',
+      language: 'python',
+      code: `def minmax(vals):
+    lo, hi = min(vals), max(vals)
+    return [round((v - lo) / (hi - lo), 3) for v in vals]
+print("minmax:", minmax([50, 75, 100]))`,
+      lineExplanations: [
+        { line: 2, text: 'Caches min and max once instead of scanning inside the loop.' },
+      ],
+      output: 'minmax: [0.0, 0.5, 1.0]',
+    },
+    {
+      title: 'Returning Structured Summary Dictionaries',
+      description: 'Return named fields instead of printing directly to screen.',
+      language: 'python',
+      code: `def stats(vals):
+    return {"mean": round(sum(vals)/len(vals), 2), "range": max(vals) - min(vals)}
+print("stats:", stats([78, 85, 92, 64, 88]))`,
+      lineExplanations: [
+        { line: 2, text: 'Dictionary return lets callers access results by key cleanly.' },
+      ],
+      output: "stats: {'mean': 81.4, 'range': 28}",
+    },
   ],
   commonMistakes: [
     {
@@ -161,6 +189,16 @@ print(f"Final Grade: {report['grade']}")`,
       why: 'A 100-line function that downloads data, cleans rows, calculates math, and generates plots is hard to debug and impossible to test.',
       correction: 'Break monolithic tasks into small, single-responsibility functions (e.g. `load_data()`, `clean_data()`, `calculate_stats()`).',
     },
+    {
+      mistake: 'Using a mutable list as a default parameter: def f(items=[])',
+      why: 'Python creates the default list once at definition time and shares it across calls.',
+      correction: 'Default to None and initialize items = [] inside the function.',
+    },
+    {
+      mistake: 'Printing results instead of returning them',
+      why: 'Functions without return hand back None, breaking composition.',
+      correction: 'Always return values; let callers decide when to print.',
+    },
   ],
   thinkingStrategies: [
     {
@@ -176,6 +214,12 @@ print(f"Final Grade: {report['grade']}")`,
       reasoning:
         'Calculation, transformation, and data cleaning functions should ALWAYS use `return`. CLI scripts or terminal logging utilities may use `print()`.',
       ruleOfThumb: 'Math & data transformations = return; terminal notifications = print().',
+    },
+    {
+      question: 'When should I extract code into a function?',
+      context: 'Cleaning three separate CSV columns with identical logic.',
+      reasoning: 'If you copy-paste a block twice or it exceeds ~20 lines, wrap it with clear inputs and return value.',
+      ruleOfThumb: 'One function = one clear responsibility.',
     },
   ],
   quiz: [

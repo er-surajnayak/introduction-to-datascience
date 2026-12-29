@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" />
+<title>DS-201 Module 04 Exam Study Notes — Time Series and Trend Analysis</title>
+
+  <style>
+    @font-face { font-family: 'IBM Plex Sans'; font-weight: 400; src: url('../fonts/IBMPlexSans-Regular.ttf'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-weight: 600; src: url('../fonts/IBMPlexSans-SemiBold.ttf'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-weight: 700; src: url('../fonts/IBMPlexSans-Bold.ttf'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: italic; src: url('../fonts/IBMPlexSans-Italic.ttf'); }
+    @font-face { font-family: 'IBM Plex Sans'; font-weight: 500; src: url('../fonts/IBMPlexSans-SemiBold.ttf'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-weight: 500; src: url('../fonts/IBMPlexMono-SemiBold.ttf'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('../fonts/IBMPlexMono-Regular.ttf'); }
+    @font-face { font-family: 'IBM Plex Mono'; font-weight: 600; src: url('../fonts/IBMPlexMono-SemiBold.ttf'); }
+    @page {
+      size: A4; margin: 15mm 13mm 14mm 13mm;
+      @top-left { content: "DS-201 · MODULE 04 · EXAM STUDY NOTES";
+        font-family: 'IBM Plex Mono', monospace; font-size: 7pt; font-weight: 600; color: #0f62fe;
+        border-bottom: 0.6pt solid #d0d0d0; padding-bottom: 2pt; }
+      @top-right { content: "Time Series and Trend Analysis";
+        font-family: 'IBM Plex Sans', sans-serif; font-size: 7pt; color: #525252;
+        border-bottom: 0.6pt solid #d0d0d0; padding-bottom: 2pt; }
+      @bottom-left { content: "DI Notes — Exam Study Material · ds-svu.vercel.app";
+        font-family: 'IBM Plex Sans', sans-serif; font-size: 7pt; color: #6f6f6f;
+        border-top: 0.5pt solid #e0e0e0; padding-top: 2pt; }
+      @bottom-right { content: "Page " counter(page) " of " counter(pages);
+        font-family: 'IBM Plex Mono', monospace; font-size: 7pt; color: #525252;
+        border-top: 0.5pt solid #e0e0e0; padding-top: 2pt; }
+    }
+    @page :first { margin: 0;
+      @top-left { content: none; border: none; } @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; } @bottom-right { content: none; border: none; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #161616;
+      font-family: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 10pt; line-height: 1.5;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    h2, h3, h4 { break-after: avoid; }
+
+    /* Cover: light ink, filled page */
+    .cover { width: 210mm; height: 296mm; padding: 20mm 18mm 16mm 20mm;
+      border-left: 3.5mm solid #0f62fe; background: linear-gradient(180deg, #f4f8ff 0, #ffffff 55mm);
+      display: flex; flex-direction: column; page-break-after: always; }
+    .cover-course { font-size: 11pt; color: #525252; font-weight: 500; }
+    .cover-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 9.5pt; font-weight: 600;
+      color: #0f62fe; letter-spacing: 0.08em; text-transform: uppercase; margin: 6pt 0; }
+    .cover-title { font-size: 29pt; font-weight: 700; line-height: 1.12; margin: 6pt 0 8pt; }
+    .cover-subtitle { font-size: 12.5pt; color: #0043ce; font-weight: 500; margin: 0 0 10pt; }
+    .cover-desc { font-size: 10.5pt; color: #393939; line-height: 1.55; margin: 0 0 12pt; max-width: 155mm; }
+    .cover-meta-row { display: flex; gap: 8pt; flex-wrap: wrap; margin-bottom: 16pt; }
+    .meta-badge { font-family: 'IBM Plex Mono', monospace; font-size: 8.5pt; padding: 3pt 8pt;
+      border: 0.8pt solid #c6c6c6; background: #ffffff; border-radius: 2pt; }
+    .meta-badge.primary { border-color: #0f62fe; background: #edf5ff; color: #0043ce; font-weight: 600; }
+    .toc-title { font-family: 'IBM Plex Mono', monospace; font-size: 8.5pt; text-transform: uppercase;
+      color: #0f62fe; border-bottom: 1.2pt solid #0f62fe; padding-bottom: 3pt; margin-bottom: 4pt; }
+    .toc-table { width: 100%; border-collapse: collapse; font-size: 9.8pt; }
+    .toc-table td { padding: 5.5pt 5pt; border-bottom: 0.5pt solid #e0e0e0; vertical-align: top; }
+    .toc-table td.num { font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: #0f62fe; width: 14mm; }
+    .toc-table td.pg { font-family: 'IBM Plex Mono', monospace; font-size: 9pt; color: #393939; text-align: right; width: 16mm; }
+    .toc-table td.time { font-family: 'IBM Plex Mono', monospace; font-size: 8pt; color: #6f6f6f; text-align: right; width: 18mm; }
+    .howto { margin-top: 14pt; border: 0.7pt solid #a6c8ff; background: #f4f8ff; padding: 9pt 12pt; font-size: 9.5pt; line-height: 1.55; }
+    .howto strong { color: #0043ce; }
+    .cover-footer { margin-top: auto; border-top: 0.8pt solid #e0e0e0; padding-top: 10pt;
+      display: flex; justify-content: space-between; font-size: 9pt; color: #525252; }
+    .cover-url { font-family: 'IBM Plex Mono', monospace; color: #0f62fe; font-weight: 600; white-space: nowrap; margin-left: 12pt; }
+
+    .topic-section { page-break-before: always; }
+    .topic-header { border-top: 3pt solid #0f62fe; background: #f4f4f4;
+      padding: 8pt 11pt; margin-bottom: 8pt; break-inside: avoid; }
+    .topic-kicker { font-family: 'IBM Plex Mono', monospace; font-size: 7.8pt;
+      font-weight: 700; color: #0f62fe; text-transform: uppercase; }
+    .topic-title { font-size: 16pt; font-weight: 700; margin: 2pt 0 2pt; line-height: 1.15; }
+    .topic-sub { font-size: 9.3pt; color: #525252; margin: 0; line-height: 1.45; }
+    .label { font-family: 'IBM Plex Mono', monospace; font-size: 8pt; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em; color: #0f62fe;
+      margin: 10pt 0 4pt; border-bottom: 0.6pt solid #d0e2ff; padding-bottom: 2pt; break-after: avoid; }
+    .body-text, .explain { font-size: 10pt; color: #262626; margin: 0 0 6pt; line-height: 1.55; }
+    .objectives { margin: 0 0 4pt; padding-left: 14pt; font-size: 9.8pt; line-height: 1.5; }
+    .objectives li { margin-bottom: 2.5pt; }
+
+    .pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin-bottom: 8pt; align-items: stretch; }
+    .pillar { border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #0f62fe;
+      padding: 6pt 9pt; background: #fafafa; break-inside: avoid; height: 100%; }
+    .pillar-t { font-weight: 700; font-size: 9.3pt; margin-bottom: 2pt; }
+    .pillar-d { font-size: 9pt; color: #393939; line-height: 1.45; }
+
+    .diagram-box { border: 0.6pt solid #d0d0d0; padding: 7pt 8pt 4pt; margin: 6pt 0 8pt; break-inside: avoid; }
+    .diagram-label { font-family: 'IBM Plex Mono', monospace; font-size: 7.2pt;
+      font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 3pt; }
+
+    .defs-box { border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #6929c4;
+      background: #fafafa; padding: 6pt 10pt; margin-bottom: 7pt; break-inside: avoid; }
+    .defs-box ul { margin: 0; padding-left: 12pt; font-size: 9.3pt; line-height: 1.5; }
+    .defs-box li { margin-bottom: 2.5pt; }
+    .example-box { border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #007d79;
+      background: #fafafa; padding: 7pt 10pt; font-size: 9.6pt; margin-bottom: 7pt; line-height: 1.52; break-inside: avoid; }
+    .trick-box { background: #edf5ff; border-left: 2.5pt solid #0043ce;
+      padding: 7pt 10pt; font-size: 9.6pt; line-height: 1.52; margin-bottom: 7pt; break-inside: avoid; }
+    .box-tag { color: #0043ce; font-family: 'IBM Plex Mono', monospace; font-size: 7.5pt;
+      text-transform: uppercase; font-weight: 700; }
+
+    .dd-head { font-size: 10.8pt; font-weight: 700; margin: 9pt 0 3pt; color: #161616; }
+    .dd-num { display: inline-block; background: #0f62fe; color: #fff; border-radius: 50%;
+      width: 13pt; height: 13pt; line-height: 13pt; text-align: center;
+      font-family: 'IBM Plex Mono', monospace; font-size: 8pt; vertical-align: 1pt; }
+    .dd-list { margin: 0 0 6pt; padding-left: 14pt; font-size: 9.8pt; line-height: 1.52; }
+    .dd-list li { margin-bottom: 2.5pt; }
+    .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 4pt;
+      background: #f4f4f4; border: 0.6pt solid #d0d0d0; padding: 7pt 9pt; margin: 6pt 0 8pt; break-inside: avoid; }
+    .pipe-step { background: #fff; border: 0.7pt solid #0f62fe; color: #0043ce; font-weight: 600;
+      font-size: 8.8pt; padding: 2.5pt 7pt; border-radius: 2pt; }
+    .pipe-arrow { color: #0f62fe; font-weight: 700; }
+
+    /* Typeset math */
+    .math { font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; }
+    .math sub, .math sup { font-size: 72%; }
+    .math-text { font-style: normal; }
+    .frac { display: inline-flex; flex-direction: column; text-align: center;
+      vertical-align: middle; margin: 0 2pt; font-size: 92%; }
+    .frac-num { border-bottom: 0.8pt solid #161616; padding: 0 4pt 1pt; }
+    .frac-den { padding: 1pt 4pt 0; }
+    .frac-plain .frac-num { border-bottom: none; }
+    .binom { font-size: 130%; vertical-align: middle; }
+    .sqrt-body { border-top: 0.8pt solid #161616; padding: 0 2pt; }
+    .sqrt-root { font-size: 65%; margin-right: -4pt; }
+    table.matrix { display: inline-table; border-collapse: collapse; vertical-align: middle; margin: 0 3pt; }
+    table.matrix td { padding: 1pt 5pt; text-align: center; font-size: 9.3pt; }
+    table.matrix-bracket { border-left: 1.2pt solid #161616; border-right: 1.2pt solid #161616; }
+    table.matrix-paren { border-left: 1.2pt solid #161616; border-right: 1.2pt solid #161616; border-radius: 6pt; }
+
+    .eq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; margin-bottom: 7pt; align-items: stretch; }
+    .eq-box { background: #edf5ff; border: 0.6pt solid #a6c8ff; border-left: 2.5pt solid #0f62fe;
+      padding: 7pt 10pt; font-size: 9.8pt; line-height: 1.6; break-inside: avoid; height: 100%;
+      display: flex; align-items: center; flex-wrap: wrap; }
+
+    .code-wrap { border: 0.7pt solid #c6c6c6; margin-bottom: 8pt; }
+    .code-head { background: #e0e0e0; padding: 4pt 9pt; font-size: 9pt; font-weight: 700; break-after: avoid; }
+    .code-desc { padding: 5pt 9pt 0; font-size: 9.3pt; color: #393939; line-height: 1.5; }
+    pre.code { margin: 0; padding: 7pt 9pt; background: #f4f4f4;
+      font-family: 'IBM Plex Mono', monospace; font-size: 8.6pt; line-height: 1.45;
+      white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; }
+    pre.out { margin: 0; padding: 6pt 9pt; background: #defbe6; border-top: 0.7pt solid #198038;
+      font-family: 'IBM Plex Mono', monospace; font-size: 8.6pt; line-height: 1.42;
+      white-space: pre-wrap; overflow-wrap: break-word; color: #0e6027; }
+
+    .mistake { border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #da1e28;
+      padding: 6pt 10pt; margin-bottom: 6pt; break-inside: avoid; background: #fffafa; }
+    .mistake-t { font-weight: 700; font-size: 9.6pt; }
+    .mistake p { margin: 2pt 0; font-size: 9.4pt; line-height: 1.5; color: #393939; }
+    .mistake .fix { color: #0e6027; }
+
+    .takeaway-box { background: #f4f4f4; border-left: 2.5pt solid #0f62fe;
+      padding: 7pt 11pt; font-size: 9.6pt; line-height: 1.52; margin-top: 8pt; break-inside: avoid; }
+    .takeaway-box ul { margin: 3pt 0 0; padding-left: 13pt; }
+    .takeaway-box li { margin-bottom: 2pt; }
+    .inline-code { font-family: 'IBM Plex Mono', monospace; font-size: 8.8pt;
+      background: #f4f4f4; padding: 0 3pt; border-radius: 2pt; }
+
+    .sheet-title { font-size: 17pt; font-weight: 700; border-bottom: 2pt solid #0f62fe;
+      padding-bottom: 5pt; margin: 0 0 10pt; }
+    .checklist { margin: 0; padding-left: 0; list-style: none; font-size: 9.8pt; line-height: 1.55; }
+    .checklist li { margin-bottom: 4pt; padding-left: 16pt; position: relative; break-inside: avoid; }
+    .checklist li::before { content: "☐"; position: absolute; left: 0; color: #0f62fe; }
+    .practice-q { margin-bottom: 9pt; break-inside: avoid; }
+    .practice-q .q { font-weight: 600; font-size: 10pt; line-height: 1.5; }
+    .practice-q .meta { font-family: 'IBM Plex Mono', monospace; font-size: 7.8pt; color: #6f6f6f; }
+    .practice-q ul { margin: 3pt 0 0; padding-left: 14pt; font-size: 9.5pt; line-height: 1.52; color: #262626; }
+    .practice-q li { margin-bottom: 2pt; }
+    .answer-label { font-family: 'IBM Plex Mono', monospace; font-size: 7.5pt; font-weight: 700;
+      color: #0e6027; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+
+  <section class="cover">
+    <div>
+      <div class="cover-course">Introduction to Data Science (DS-201)</div>
+      <div class="cover-eyebrow">Module 04 · Exam Study Notes</div>
+      <h1 class="cover-title">Time Series and Trend Analysis</h1>
+      <p class="cover-subtitle">Temporal Dynamics, Decompositions &amp; Autocorrelation</p>
+      <p class="cover-desc">Master the temporal dimension of data science. Break time series into trend, seasonality, and residual components using moving averages and exponential smoothing.</p>
+      <div class="cover-meta-row">
+        <span class="meta-badge primary">6 Topics</span>
+        <span class="meta-badge">Advanced</span>
+        <span class="meta-badge">5-6 hrs</span>
+        <span class="meta-badge">Objectives · Deep Dive · Code · Practice</span>
+      </div>
+      <div class="toc-title">Contents</div>
+      <table class="toc-table">
+        <tr>
+            <td class="num">4.1</td>
+            <td><strong>Introduction to Time Series</strong></td>
+            <td class="time">~30 min</td><td class="pg">p. 2</td>
+          </tr><tr>
+            <td class="num">4.2</td>
+            <td><strong>Trends &amp; Stationarity</strong></td>
+            <td class="time">~35 min</td><td class="pg">p. 6</td>
+          </tr><tr>
+            <td class="num">4.3</td>
+            <td><strong>Moving Averages (SMA, EMA)</strong></td>
+            <td class="time">~40 min</td><td class="pg">p. 10</td>
+          </tr><tr>
+            <td class="num">4.4</td>
+            <td><strong>Exponential Smoothing</strong></td>
+            <td class="time">~45 min</td><td class="pg">p. 14</td>
+          </tr><tr>
+            <td class="num">4.5</td>
+            <td><strong>Seasonality &amp; Cycle Analysis</strong></td>
+            <td class="time">~40 min</td><td class="pg">p. 18</td>
+          </tr><tr>
+            <td class="num">4.6</td>
+            <td><strong>Autocorrelation &amp; ACF/PACF Plots</strong></td>
+            <td class="time">~50 min</td><td class="pg">p. 22</td>
+          </tr>
+        <tr><td class="num">REF</td><td><strong>Formula Sheet — All Topics</strong></td><td class="time"></td><td class="pg">p. 26</td></tr>
+        <tr><td class="num">REF</td><td><strong>Rapid-Revision Checklist</strong></td><td class="time"></td><td class="pg">p. 28</td></tr>
+        <tr><td class="num">EXAM</td><td><strong>Practice Questions with Model Answers</strong></td><td class="time"></td><td class="pg">p. 29</td></tr>
+      </table>
+      <div class="howto"><strong>How to use these notes:</strong> read each topic top to bottom once
+        (objectives first), redo the code examples by hand, then test yourself with the practice
+        questions at the end. The formula sheet and checklist are your last-day revision pages.
+        Interactive versions with animations live at ds-svu.vercel.app.</div>
+    </div>
+    <div class="cover-footer">
+      <div><strong>DI Notes — Exam Study Material</strong><br/>Decompose time series, isolate seasonal variations, and compute autocorrelation structures.</div>
+      <div class="cover-url">https://ds-svu.vercel.app</div>
+    </div>
+  </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 04 · Topic 4.1 · Intermediate · ~30 min</div>
+        <h2 class="topic-title">4.1 Introduction to Time Series</h2>
+        <p class="topic-sub">Understanding Temporal Order, DateTime Indexing, Resampling, Frequency, Lag Operations, and the Four Core Components of Time-Indexed Data</p>
+      </div>
+
+      <div class="label">Learning Objectives</div>
+        <ul class="objectives"><li>Explain why chronological order fundamentally changes how data must be stored, split, and analyzed compared to cross-sectional datasets.</li><li>Differentiate between cross-sectional data, time series data, and panel (longitudinal) data with engineering examples.</li><li>Identify the four canonical components of a time series: Trend (T), Seasonality (S), Cyclical (C), and Irregular/Residual noise (I or R).</li><li>Distinguish regular vs. irregular timestamps and apply Pandas DatetimeIndex, asfreq(), and resample() correctly.</li><li>Compute lag features (shift) and first differences (diff) to capture temporal dependence without introducing future data leakage.</li><li>Design leakage-free chronological train/test splits instead of random shuffling.</li></ul>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Time series data is ordered by clock or calendar — shuffling rows destroys the story, like shuffling frames of a movie.</strong></p>
+      <p class="body-text"><strong>Time Is Not Just Another Column—It Is the Structural Spine of Your Data</strong> A time series is an ordered sequence of observations indexed by time: {y_t : t = 1, 2, ..., T}. Unlike IID (independent and identically distributed) tabular samples, consecutive observations in a time series are correlated (autocorrelated). Before modeling, an engineer inspects sampling frequency, missing timestamps, resampling aggregation rules, and the four structural components: Trend, Seasonality, Cycles, and Irregular Residuals.</p>
+
+      <div class="label">Key Definitions</div>
+        <div class="defs-box"><ul>
+          <li><strong>Time Series:</strong> A chronologically ordered sequence of observations indexed by time {y_t : t = 1, ..., T}.</li><li><strong>Resampling:</strong> Aggregating a time series to a coarser/finer frequency (e.g., daily sales summed to monthly totals).</li><li><strong>Lag Feature:</strong> A shifted past value y_{t−k} aligned with time t to quantify temporal memory without leakage.</li>
+        </ul></div>
+
+      <div class="label">Key Pillars</div>
+        <div class="pillars-grid">
+          <div class="pillar"><div class="pillar-t">1. Strict Chronological Order</div>
+          <div class="pillar-d">Observations cannot be randomly shuffled during validation. Always split chronologically so training strictly precedes testing.</div></div>
+          <div class="pillar"><div class="pillar-t">2. Regular Frequency &amp; Indexing</div>
+          <div class="pillar-d">Converting raw strings to a Pandas DatetimeIndex unlocks calendar slicing, gap detection, resampling (upsampling/downsampling), and rolling windows.</div></div>
+          <div class="pillar"><div class="pillar-t">3. The Four Components (T, S, C, R)</div>
+          <div class="pillar-d">Every time series combines long-term direction (Trend), fixed-calendar repetition (Seasonality), variable-length waves (Cycles), and random shocks (Residuals).</div></div>
+          <div class="pillar"><div class="pillar-t">4. Lags &amp; Differences</div>
+          <div class="pillar-d">The shift(k) operator aligns y_{t-k} beside y_t to quantify memory, while diff(1) computes period-over-period change y_t - y_{t-1}.</div></div>
+        </div><div class="diagram-box"><div class="diagram-label">KEY PILLARS AT A GLANCE</div>
+    <svg viewBox="0 0 700 78" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.3" />
+      <rect x="8" y="10" width="160.5" height="5" fill="#0f62fe" />
+      <circle cx="21" cy="26" r="8" fill="#0f62fe" />
+      <text x="21" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">1</text>
+      <text x="88.25" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Strict Chronological</text><text x="88.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Order</text>
+      <rect x="182.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.3" />
+      <rect x="182.5" y="10" width="160.5" height="5" fill="#007d79" />
+      <circle cx="195.5" cy="26" r="8" fill="#007d79" />
+      <text x="195.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">2</text>
+      <text x="262.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Regular Frequency &amp;</text><text x="262.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Indexing</text>
+      <rect x="357" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.3" />
+      <rect x="357" y="10" width="160.5" height="5" fill="#6929c4" />
+      <circle cx="370" cy="26" r="8" fill="#6929c4" />
+      <text x="370" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">3</text>
+      <text x="437.25" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">The Four Components</text><text x="437.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">(T, S, C, R)</text>
+      <rect x="531.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#198038" stroke-width="1.3" />
+      <rect x="531.5" y="10" width="160.5" height="5" fill="#198038" />
+      <circle cx="544.5" cy="26" r="8" fill="#198038" />
+      <text x="544.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">4</text>
+      <text x="611.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Lags &amp; Differences</text></svg></div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">Daily campus café sales depend on yesterday’s sales and the day of the week (Mondays ≠ Sundays).</div>
+      <div class="trick-box"><span class="box-tag">Easy Memory Trick:</span> Never randomly shuffle time series when splitting train and test.</div>
+
+      <div class="label">Deep Dive — Formal Notation, Data Structures, and Decomposition Preview</div>
+      <p class="body-text">A discrete univariate time series is written as a sequence indexed by equally spaced timestamps t ∈ {1, 2, ..., T}:</p>
+<p class="body-text"><span class="math">Y<sub>t</sub> = f(T<sub>t</sub>, S<sub>t</sub>, C<sub>t</sub>, R<sub>t</sub>)</span></p>
+<p class="body-text">In classical additive form, <span class="math">Y<sub>t</sub> = T<sub>t</sub> + S<sub>t</sub> + R<sub>t</sub></span> (where cyclical behavior is often absorbed into the smooth trend-cycle <span class="math">T<sub>t</sub></span>). In multiplicative form, <span class="math">Y<sub>t</sub> = T<sub>t</sub> × S<sub>t</sub> × R<sub>t</sub></span>, appropriate when seasonal swings grow proportionally with the overall level.</p>
+      <ul class="dd-list">
+        <li>Cross-Sectional Data: Many entities, one timestamp (e.g., exam scores of 200 students today).</li><li>Univariate Time Series: One entity, many timestamps (e.g., daily power load of one city for 5 years).</li><li>Multivariate Time Series: Multiple synchronized variables over time (e.g., CPU, RAM, and latency per minute).</li><li>Downsampling vs. Upsampling: Resampling daily -&gt; weekly (sum/mean) reduces resolution; hourly -&gt; 15-min requires interpolation or forward-fill.</li><li>Lag Operator (Backshift B): B y_t = y_{t-1}, and B^k y_t = y_{t-k}.</li></ul>
+
+      <div class="label">Key Equations</div>
+        <div class="eq-grid"><div class="eq-box"><span class="math">Y<sub>t</sub> = T<sub>t</sub> + S<sub>t</sub> + R<sub>t</sub>   (<span class="math-text">Additive Form</span>)</span></div><div class="eq-box"><span class="math">Y<sub>t</sub> = T<sub>t</sub> × S<sub>t</sub> × R<sub>t</sub>   (<span class="math-text">Multiplicative Form</span>)</span></div><div class="eq-box"><span class="math">Δ Y<sub>t</sub> = Y<sub>t</sub> - Y<sub>t-1</sub> = (1 - B) Y<sub>t</sub></span></div><div class="eq-box"><span class="math"><span class="math-text">Train</span> = {Y<sub>1</sub>, ..., Y<sub>t<sub>0</sub></sub>},   <span class="math-text">Test</span> = {Y<sub>t<sub>0</sub>+1</sub>, ..., Y<sub>T</sub>}</span></div></div>
+
+      <div class="label">Worked Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">4.1.1 · Pandas DatetimeIndex, Frequency &amp; Resampling Pipeline</div>
+            <div class="code-desc">Parse timestamps, enforce regular daily frequency, inspect gaps, and resample to weekly totals.</div>
+            <pre class="code">import pandas as pd
+
+raw = {
+    &quot;date&quot;: [&quot;2026-01-01&quot;, &quot;2026-01-02&quot;, &quot;2026-01-03&quot;, &quot;2026-01-05&quot;, &quot;2026-01-06&quot;],
+    &quot;cups_sold&quot;: [118, 132, 129, 156, 94],
+}
+df = pd.DataFrame(raw)
+df[&quot;date&quot;] = pd.to_datetime(df[&quot;date&quot;])
+df = df.sort_values(&quot;date&quot;).set_index(&quot;date&quot;)
+
+# Enforce daily frequency to expose missing 2026-01-04
+daily = df.asfreq(&quot;D&quot;)
+print(&quot;Missing dates:\n&quot;, daily[daily[&quot;cups_sold&quot;].isna()])
+
+# Create lag-1 and first difference features
+daily[&quot;lag_1&quot;] = daily[&quot;cups_sold&quot;].shift(1)
+daily[&quot;diff_1&quot;] = daily[&quot;cups_sold&quot;].diff(1)
+print(&quot;\nWith lag and diff:\n&quot;, daily)
+
+# Resample to 3-day rolling average summary
+weekly_mean = daily[&quot;cups_sold&quot;].resample(&quot;3D&quot;).mean()
+print(&quot;\n3-Day Mean:\n&quot;, weekly_mean.round(1))</pre>
+            <pre class="out">Output:
+Missing dates:
+             cups_sold
+date                 
+2026-01-04        NaN
+
+With lag and diff:
+             cups_sold  lag_1  diff_1
+date                                
+2026-01-01      118.0    NaN     NaN
+2026-01-02      132.0  118.0    14.0
+2026-01-03      129.0  132.0    -3.0
+2026-01-04        NaN  129.0     NaN
+2026-01-05      156.0    NaN     NaN
+2026-01-06       94.0  156.0   -62.0
+
+3-Day Mean:
+date
+2026-01-01    126.3
+2026-01-04    125.0
+Freq: 3D, Name: cups_sold, dtype: float64</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">4.1.2 · Chronological Train-Test Split (No Data Leakage)</div>
+            <div class="code-desc">Split a time series strictly by cutoff index rather than random shuffling.</div>
+            <pre class="code">import pandas as pd
+
+dates = pd.date_range(&quot;2026-01-01&quot;, periods=10, freq=&quot;D&quot;)
+sales = pd.Series([118, 132, 129, 141, 156, 94, 86, 124, 139, 135], index=dates)
+
+split_idx = int(len(sales) * 0.8)
+train = sales.iloc[:split_idx]
+test = sales.iloc[split_idx:]
+
+print(&quot;Train period:&quot;, train.index.min().date(), &quot;to&quot;, train.index.max().date(),
+    f&quot;({len(train)} days)&quot;)
+print(&quot;Test period: &quot;, test.index.min().date(), &quot;to&quot;, test.index.max().date(),
+    f&quot;({len(test)} days)&quot;)</pre>
+            <pre class="out">Output:
+Train period: 2026-01-01 to 2026-01-08 (8 days)
+Test period:  2026-01-09 to 2026-01-10 (2 days)</pre>
+          </div>
+
+      <div class="label">Common Mistakes to Avoid</div>
+        <div class="mistake">
+          <div class="mistake-t">Using random train_test_split() on time series data</div>
+          <p><strong>Why it hurts:</strong> Random shuffling leaks future observations into the training set, inflating validation accuracy while failing catastrophically on real future data.</p>
+          <p class="fix"><strong>Do this instead:</strong> Always split chronologically using index slicing or sklearn.model_selection.TimeSeriesSplit.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Ignoring missing timestamps before calling shift(1)</div>
+          <p><strong>Why it hurts:</strong> If 2026-01-04 is missing from the table, shift(1) silently pairs Jan 5 with Jan 3 instead of exposing the gap.</p>
+          <p class="fix"><strong>Do this instead:</strong> Sort by date, set a DatetimeIndex, and call asfreq() to surface missing periods explicitly.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Confusing seasonality with business cycles</div>
+          <p><strong>Why it hurts:</strong> Seasonality repeats at a fixed, known calendar period (every 7 days, 12 months). Cycles fluctuate in duration and amplitude (e.g., recessions every 3–9 years).</p>
+          <p class="fix"><strong>Do this instead:</strong> Model fixed periods with seasonal components and variable macro swings as trend-cycle.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Using negative shift(-k) as a model feature</div>
+          <p><strong>Why it hurts:</strong> shift(-1) pulls tomorrow’s value into today’s row, creating blatant look-ahead leakage.</p>
+          <p class="fix"><strong>Do this instead:</strong> Reserve shift(-k) strictly for target label alignment, never as an input feature.</p>
+        </div>
+
+      <div class="takeaway-box">
+        <span class="box-tag">Topic Takeaways</span>
+        <ul><li>Time series observations are chronologically ordered and temporally dependent; never shuffle them.</li><li>Decompose mental models into four components: Trend (T), Seasonality (S), Cyclical (C), and Residual noise (R).</li><li>Always parse timestamps into a sorted DatetimeIndex and run asfreq() to surface missing periods.</li><li>Use shift(k) for lag features, diff(1) for changes, and chronological splits to prevent look-ahead leakage.</li></ul></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 04 · Topic 4.2 · Intermediate · ~35 min</div>
+        <h2 class="topic-title">4.2 Trends &amp; Stationarity</h2>
+        <p class="topic-sub">Deterministic vs. Stochastic Trends, Weak Stationarity, Rolling Diagnostics, Augmented Dickey-Fuller (ADF) Testing, Log Transforms, and Differencing</p>
+      </div>
+
+      <div class="label">Learning Objectives</div>
+        <ul class="objectives"><li>Define weak (covariance) stationarity using its three conditions: constant mean, constant variance, and lag-only autocovariance.</li><li>Distinguish deterministic trends (linear/exponential drift) from stochastic trends (random walks with unit roots).</li><li>Diagnose non-stationarity visually using rolling mean and rolling standard deviation plots.</li><li>Run and interpret the Augmented Dickey-Fuller (ADF) hypothesis test (null hypothesis, p-value, and test statistic vs. critical values).</li><li>Stabilize growing variance with log or Box-Cox transforms and remove trends with first-order or seasonal differencing.</li></ul>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>A stationary series keeps roughly the same average and wiggle over time, so past patterns stay trustworthy.</strong></p>
+      <p class="body-text"><strong>A Stationary Series Looks Statistically Similar No Matter When You Observe It</strong> Classical time series models (AR, MA, ARMA) assume weak stationarity: the statistical rules generating the data do not shift over time. Specifically, the mean μ is constant, the variance σ² is finite and constant, and the covariance between y_t and y_{t+k} depends solely on the lag k—not on calendar time t. When a series violates these rules via trend, seasonality, or growing spread, we transform it using log scaling and differencing before modeling.</p>
+
+      <div class="label">Key Definitions</div>
+        <div class="defs-box"><ul>
+          <li><strong>Weak Stationarity:</strong> Constant mean E[y_t] = μ, constant variance Var(y_t) = σ², and lag-only autocovariance.</li><li><strong>Unit Root (Random Walk):</strong> A non-stationary process y_t = y_{t−1} + ε_t where random shocks accumulate permanently.</li><li><strong>ADF Test:</strong> Augmented Dickey-Fuller test evaluating H₀: unit root (non-stationary). p &lt; 0.05 confirms stationarity.</li>
+        </ul></div>
+
+      <div class="label">Key Pillars</div>
+        <div class="pillars-grid">
+          <div class="pillar"><div class="pillar-t">1. Three Rules of Weak Stationarity</div>
+          <div class="pillar-d">Constant mean E[y_t] = μ, constant variance Var(y_t) = σ², and shift-invariant autocovariance Cov(y_t, y_{t+k}) = γ_k.</div></div>
+          <div class="pillar"><div class="pillar-t">2. Deterministic vs. Stochastic Trends</div>
+          <div class="pillar-d">Deterministic trends follow a fixed function of time (βt) and are removed by detrending. Stochastic trends accumulate random shocks (random walks) and require differencing.</div></div>
+          <div class="pillar"><div class="pillar-t">3. Visual + Statistical Checks</div>
+          <div class="pillar-d">Combine rolling mean/std plots with the Augmented Dickey-Fuller (ADF) test. Never trust a single number without inspecting the chart.</div></div>
+          <div class="pillar"><div class="pillar-t">4. Variance First, Mean Second</div>
+          <div class="pillar-d">If variance grows with level (fan-shaped spread), apply a log transform FIRST, then apply differencing (d = 1, or seasonal D = 1) to flatten the mean.</div></div>
+        </div><div class="diagram-box"><div class="diagram-label">KEY PILLARS AT A GLANCE</div>
+    <svg viewBox="0 0 700 78" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.3" />
+      <rect x="8" y="10" width="160.5" height="5" fill="#0f62fe" />
+      <circle cx="21" cy="26" r="8" fill="#0f62fe" />
+      <text x="21" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">1</text>
+      <text x="88.25" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Three Rules of Weak</text><text x="88.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Stationarity</text>
+      <rect x="182.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.3" />
+      <rect x="182.5" y="10" width="160.5" height="5" fill="#007d79" />
+      <circle cx="195.5" cy="26" r="8" fill="#007d79" />
+      <text x="195.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">2</text>
+      <text x="262.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Deterministic vs.</text><text x="262.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Stochastic Trends</text>
+      <rect x="357" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.3" />
+      <rect x="357" y="10" width="160.5" height="5" fill="#6929c4" />
+      <circle cx="370" cy="26" r="8" fill="#6929c4" />
+      <text x="370" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">3</text>
+      <text x="437.25" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Visual + Statistical</text><text x="437.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Checks</text>
+      <rect x="531.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#198038" stroke-width="1.3" />
+      <rect x="531.5" y="10" width="160.5" height="5" fill="#198038" />
+      <circle cx="544.5" cy="26" r="8" fill="#198038" />
+      <text x="544.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">4</text>
+      <text x="611.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Variance First, Mean</text><text x="611.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Second</text></svg></div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">Raw stock prices wander up and down (non-stationary); daily percentage returns hover steadily around 0% (stationary).</div>
+      <div class="trick-box"><span class="box-tag">Easy Memory Trick:</span> ADF p &lt; 0.05 = stationary! Fix trend with diff(), growing spread with log().</div>
+
+      <div class="label">Deep Dive — Random Walks, Unit Roots, and the ADF Hypothesis Framework</div>
+      <p class="body-text">A random walk is defined by <span class="math">y<sub>t</sub> = y<sub>t-1</sub> + ε<sub>t</sub></span> where <span class="math">ε<sub>t</sub> ∼ <span class="math-text">WN</span>(0, σ<sup>2</sup>)</span>. By recursive substitution, <span class="math">y<sub>t</sub> = y<sub>0</sub> + Σ<sub>i=1</sub><sup>t</sup> ε<sub>i</sub></span>, so its variance grows linearly with time: <span class="math"><span class="math-text">Var</span>(y<sub>t</sub>) = tσ<sup>2</sup> → ∞</span>. Because the autoregressive coefficient is <span class="math">φ<sub>1</sub> = 1</span>, it is called a <strong>unit root</strong> process.</p>
+<p class="body-text">Differencing eliminates the unit root immediately: <span class="math">Δ y<sub>t</sub> = y<sub>t</sub> - y<sub>t-1</sub> = ε<sub>t</sub></span>, which is purely stationary white noise. The <strong>Augmented Dickey-Fuller (ADF)</strong> test formally evaluates:</p>
+<ul class="dd-list">
+<li><strong><span class="math">H<sub>0</sub></span>:</strong> The series has a unit root (<strong>non-stationary</strong>).</li>
+<li><strong><span class="math">H<sub>1</sub></span>:</strong> The series is <strong>stationary</strong> (no unit root).</li>
+</ul>
+<p class="body-text">When <code class="inline-code">p-value &lt; 0.05</code> (and ADF statistic is more negative than the 5% critical value), we reject <span class="math">H<sub>0</sub></span> and conclude the series is stationary.</p>
+      <ul class="dd-list">
+        <li>Weak (Covariance) Stationarity: Constant mean, constant variance, lag-only autocovariance.</li><li>Strict Stationarity: Entire joint distribution is invariant to time shifts (stronger and rarer in practice).</li><li>First Differencing: y'_t = y_t - y_{t-1} removes a linear or random-walk trend.</li><li>Second Differencing: y''_t = Δ(Δy_t) removes quadratic/accelerating trends (rarely need d &gt; 2).</li><li>Over-differencing Risk: Differencing an already stationary series inflates variance and introduces negative lag-1 autocorrelation.</li></ul>
+
+      <div class="label">Key Equations</div>
+        <div class="eq-grid"><div class="eq-box"><span class="math">E[Y<sub>t</sub>] = μ,   <span class="math-text">Var</span>(Y<sub>t</sub>) = σ<sup>2</sup>,   <span class="math-text">Cov</span>(Y<sub>t</sub>, Y<sub>t+k</sub>) = γ<sub>k</sub></span></div><div class="eq-box"><span class="math">Y<sub>t</sub> = Y<sub>t-1</sub> + ε<sub>t</sub> ⇒ <span class="math-text">Var</span>(Y<sub>t</sub>) = tσ<sup>2</sup>   (<span class="math-text">Non-stationary</span>)</span></div><div class="eq-box"><span class="math">Δ Y<sub>t</sub> = Y<sub>t</sub> - Y<sub>t-1</sub> = ε<sub>t</sub>   (<span class="math-text">Stationary</span>)</span></div><div class="eq-box"><span class="math">Δ ln(Y<sub>t</sub>) = ln(Y<sub>t</sub> / Y<sub>t-1</sub>) ≈ <span class="frac"><span class="frac-num">Y<sub>t</sub> - Y<sub>t-1</sub></span><span class="frac-den">Y<sub>t-1</sub></span></span>   (<span class="math-text">Log Returns</span>)</span></div></div>
+
+      <div class="label">Worked Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">4.2.1 · Running the Augmented Dickey-Fuller (ADF) Test in Python</div>
+            <div class="code-desc">Compare a non-stationary random walk against its first-differenced series using statsmodels adfuller.</div>
+            <pre class="code">import numpy as np
+import pandas as pd
+from statsmodels.tsa.stattools import adfuller
+
+rng = np.random.default_rng(42)
+noise = rng.normal(0, 1, size=200)
+random_walk = pd.Series(np.cumsum(noise), name=&quot;price&quot;)
+diff_series = random_walk.diff().dropna()
+
+def report_adf(series, label):
+    stat, pval, lags, nobs, crit, _ = adfuller(series)
+    verdict = &quot;STATIONARY&quot; if pval &lt; 0.05 else &quot;NON-STATIONARY&quot;
+    print(f&quot;{label:15s} | ADF={stat:6.3f} | p={pval:.4f} | 5% crit={crit['5%']:.3f} -&gt; {verdict}&quot;)
+
+report_adf(random_walk, &quot;Raw Level&quot;)
+report_adf(diff_series, &quot;First Diff&quot;)</pre>
+            <pre class="out">Output:
+Raw Level       | ADF=-1.302 | p=0.6282 | 5% crit=-2.876 -&gt; NON-STATIONARY
+First Diff      | ADF=-9.134 | p=0.0000 | 5% crit=-2.876 -&gt; STATIONARY</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">4.2.2 · Log Transform + Differencing for Growing Variance</div>
+            <div class="code-desc">Stabilize exponential growth and widening spread into approximate percentage returns.</div>
+            <pre class="code">import numpy as np
+import pandas as pd
+
+t = np.arange(1, 25)
+revenue = pd.Series(100 * np.exp(0.08 * t) * (1 + np.sin(t) * 0.03))
+
+# Step 1: Stabilize variance with natural log
+log_rev = np.log(revenue)
+# Step 2: Remove trend with first difference (log-returns)
+log_ret = log_rev.diff().dropna()
+
+print(&quot;Raw std (H1 vs H2):&quot;, round(revenue[:12].std(), 2), &quot;vs&quot;, round(revenue[12:].std(), 2))
+print(&quot;Log-return std (H1 vs H2):&quot;, round(log_ret[:11].std(), 4), &quot;vs&quot;,
+    round(log_ret[11:].std(), 4))</pre>
+            <pre class="out">Output:
+Raw std (H1 vs H2): 48.3 vs 126.24
+Log-return std (H1 vs H2): 0.0199 vs 0.0213</pre>
+          </div>
+
+      <div class="label">Common Mistakes to Avoid</div>
+        <div class="mistake">
+          <div class="mistake-t">Reversing the ADF null hypothesis</div>
+          <p><strong>Why it hurts:</strong> Many beginners assume p &lt; 0.05 means &quot;non-stationary.&quot; In ADF, H₀ IS non-stationarity (unit root).</p>
+          <p class="fix"><strong>Do this instead:</strong> Remember: Low p-value (&lt; 0.05) rejects H₀ → series IS stationary.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Forgetting to drop NaN after .diff()</div>
+          <p><strong>Why it hurts:</strong> diff() puts NaN in the first row, causing adfuller() and modeling libraries to throw MissingDataError.</p>
+          <p class="fix"><strong>Do this instead:</strong> Always chain .diff().dropna().</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Over-differencing a stationary series</div>
+          <p><strong>Why it hurts:</strong> Applying d = 2 when d = 1 already achieved stationarity adds artificial noise and hurts forecast precision.</p>
+          <p class="fix"><strong>Do this instead:</strong> Stop differencing as soon as rolling stats stabilize and ADF rejects H₀.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Computing raw correlation between two trending series</div>
+          <p><strong>Why it hurts:</strong> Two independent upward trends naturally yield r &gt; 0.90 (spurious correlation).</p>
+          <p class="fix"><strong>Do this instead:</strong> Always difference or detrend both series before measuring correlation.</p>
+        </div>
+
+      <div class="takeaway-box">
+        <span class="box-tag">Topic Takeaways</span>
+        <ul><li>Weak stationarity requires constant mean, constant variance, and lag-dependent autocovariance.</li><li>In the ADF test, p-value &lt; 0.05 rejects the unit root null hypothesis, confirming stationarity.</li><li>Stabilize growing variance first (log transform), then remove trend mean (differencing d = 1).</li><li>Always detrend or difference before computing correlation across time series to avoid spurious correlations.</li></ul></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 04 · Topic 4.3 · Intermediate · ~40 min</div>
+        <h2 class="topic-title">4.3 Moving Averages (SMA, EMA)</h2>
+        <p class="topic-sub">Smoothing Noisy Signals: Simple Moving Average, Weighted Decay, Exponential Moving Average, Phase Lag, Window Selection, and Pandas Rolling/EWM Pipelines</p>
+      </div>
+
+      <div class="label">Learning Objectives</div>
+        <ul class="objectives"><li>Compute Simple Moving Average (SMA) and Exponential Moving Average (EMA) step by step by hand and in Pandas.</li><li>Explain the bias-variance / smoothness-vs-responsiveness tradeoff controlled by window size k and smoothing factor α.</li><li>Quantify the phase lag of SMA ((k-1)/2) and demonstrate why a single spike creates a &quot;ghost echo&quot; when leaving the SMA window.</li><li>Convert between EMA smoothing factor α and equivalent span s using α = 2 / (s + 1).</li><li>Compare trailing vs. centered moving averages and know why centered windows must never be used for live forecasting.</li></ul>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Moving averages smooth out bumpy noise by averaging recent days so the real direction stands out clearly.</strong></p>
+      <p class="body-text"><strong>Smoothing Filters Out Noise at the Cost of Responsiveness (Lag)</strong> Raw time series often hide their true trajectory beneath random day-to-day jitter. Moving averages replace each point with a local average of recent observations. The <strong>Simple Moving Average (SMA)</strong> weights the last k observations equally (1/k each). The <strong>Exponential Moving Average (EMA)</strong> assigns exponentially decaying weights α(1-α)^j so recent observations carry more influence and old shocks fade away smoothly rather than dropping abruptly.</p>
+
+      <div class="label">Key Definitions</div>
+        <div class="defs-box"><ul>
+          <li><strong>SMA (Simple Moving Average):</strong> Unweighted mean of the last k observations; lags behind turns by (k − 1) / 2 steps.</li><li><strong>EMA (Exponential Moving Average):</strong> Weighted recursive average giving exponentially higher weight α(1 − α)^j to recent points.</li><li><strong>Span ↔ Alpha:</strong> Mapping between Pandas span s and smoothing constant α: α = 2 / (s + 1).</li>
+        </ul></div>
+
+      <div class="label">Key Pillars</div>
+        <div class="pillars-grid">
+          <div class="pillar"><div class="pillar-t">1. Equal vs. Exponential Weights</div>
+          <div class="pillar-d">SMA uses uniform weights 1/k over a fixed window and drops old values sharply. EMA uses infinite-memory weights α(1-α)^j that decay smoothly.</div></div>
+          <div class="pillar"><div class="pillar-t">2. Smoothness vs. Lag Tradeoff</div>
+          <div class="pillar-d">Larger window k (or smaller α) produces a cleaner, smoother curve but increases delay (lag) when the real trend turns.</div></div>
+          <div class="pillar"><div class="pillar-t">3. Trailing vs. Centered Windows</div>
+          <div class="pillar-d">Trailing windows look strictly backward (safe for forecasting). Centered windows peek into the future (great for historical decomposition only).</div></div>
+          <div class="pillar"><div class="pillar-t">4. Parameter Mapping (α ↔ Span)</div>
+          <div class="pillar-d">Pandas ewm(span=s, adjust=False) converts span directly to smoothing factor α = 2 / (s + 1).</div></div>
+        </div><div class="diagram-box"><div class="diagram-label">KEY PILLARS AT A GLANCE</div>
+    <svg viewBox="0 0 700 78" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.3" />
+      <rect x="8" y="10" width="160.5" height="5" fill="#0f62fe" />
+      <circle cx="21" cy="26" r="8" fill="#0f62fe" />
+      <text x="21" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">1</text>
+      <text x="88.25" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Equal vs. Exponential</text><text x="88.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Weights</text>
+      <rect x="182.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.3" />
+      <rect x="182.5" y="10" width="160.5" height="5" fill="#007d79" />
+      <circle cx="195.5" cy="26" r="8" fill="#007d79" />
+      <text x="195.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">2</text>
+      <text x="262.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Smoothness vs. Lag</text><text x="262.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Tradeoff</text>
+      <rect x="357" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.3" />
+      <rect x="357" y="10" width="160.5" height="5" fill="#6929c4" />
+      <circle cx="370" cy="26" r="8" fill="#6929c4" />
+      <text x="370" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">3</text>
+      <text x="437.25" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Trailing vs. Centered</text><text x="437.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Windows</text>
+      <rect x="531.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#198038" stroke-width="1.3" />
+      <rect x="531.5" y="10" width="160.5" height="5" fill="#198038" />
+      <circle cx="544.5" cy="26" r="8" fill="#198038" />
+      <text x="544.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">4</text>
+      <text x="611.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Parameter Mapping (α ↔</text><text x="611.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Span)</text></svg></div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">One festival flash-sale spikes daily café sales, so a 7-day moving average reveals true steady demand.</div>
+      <div class="trick-box"><span class="box-tag">Easy Memory Trick:</span> SMA = equal weights (lags by (k−1)/2) · EMA = recent days matter more.</div>
+
+      <div class="label">Deep Dive — Exact Formulations, Weight Decay, and Phase Lag</div>
+      <p class="body-text">For window size <span class="math">k</span>, the trailing <strong>Simple Moving Average</strong> at time <span class="math">t</span> is:</p>
+<p class="body-text"><span class="math"><span class="math-text">SMA</span><sub>t</sub>(k) = <span class="frac"><span class="frac-num">1</span><span class="frac-den">k</span></span> Σ<sub>i=0</sub><sup>k-1</sup> y<sub>t-i</sub></span></p>
+<p class="body-text">Because the average sits at the center of the window <span class="math">[t-k+1, t]</span>, its effective phase lag is <span class="math"><span class="frac"><span class="frac-num">k-1</span><span class="frac-den">2</span></span></span> steps.</p>
+<p class="body-text">The <strong>Exponential Moving Average</strong> updates recursively in <span class="math">O(1)</span> time and space:</p>
+<p class="body-text"><span class="math"><span class="math-text">EMA</span><sub>t</sub> = α y<sub>t</sub> + (1 - α) <span class="math-text">EMA</span><sub>t-1</sub>,   0 &lt; α &lt; 1</span></p>
+<p class="body-text">Unrolling this recursion reveals geometric weights: <span class="math"><span class="math-text">EMA</span><sub>t</sub> = α y<sub>t</sub> + α(1-α)y<sub>t-1</sub> + α(1-α)<sup>2</sup> y<sub>t-2</sub> + ...</span>, which sum to 1.</p>
+      <ul class="dd-list">
+        <li>SMA memory: Drops observations older than k steps abruptly (causes step-down artifacts after outliers).</li><li>EMA memory: Never abruptly drops an outlier; influence decays geometrically by (1 - α) per step.</li><li>Span conversion: s = 2/α - 1; e.g., span = 9 corresponds to α = 0.20.</li><li>Edge NaNs: Trailing SMA(k) leaves the first k-1 rows as NaN; EMA starts immediately from y_0.</li><li>Evaluation: Always shift the smoothed curve by 1 step before computing one-step-ahead RMSE/MAE so you do not score using today’s value to predict today.</li></ul>
+
+      <div class="label">Key Equations</div>
+        <div class="eq-grid"><div class="eq-box"><span class="math"><span class="math-text">SMA</span><sub>t</sub>(k) = <span class="frac"><span class="frac-num">y<sub>t</sub> + y<sub>t-1</sub> + ... + y<sub>t-k+1</sub></span><span class="frac-den">k</span></span></span></div><div class="eq-box"><span class="math"><span class="math-text">Lag</span><sub><span class="math-text">SMA</span></sub> = <span class="frac"><span class="frac-num">k - 1</span><span class="frac-den">2</span></span></span></div><div class="eq-box"><span class="math"><span class="math-text">EMA</span><sub>t</sub> = α y<sub>t</sub> + (1 - α)<span class="math-text">EMA</span><sub>t-1</sub></span></div><div class="eq-box"><span class="math">α = <span class="frac"><span class="frac-num">2</span><span class="frac-den"><span class="math-text">span</span> + 1</span></span>,   Σ<sub>j=0</sub><sup>∞</sup> α(1-α)<sup>j</sup> = 1</span></div></div>
+
+      <div class="label">Worked Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">4.3.1 · Computing SMA and EMA with Pandas rolling() and ewm()</div>
+            <div class="code-desc">Compare uniform 5-day SMA against adjust=False EMA with span=5 (α = 1/3).</div>
+            <pre class="code">import pandas as pd
+
+sales = pd.Series([42, 45, 44, 48, 46, 51, 49, 53, 88, 56, 54, 58])
+df = pd.DataFrame({&quot;raw&quot;: sales})
+
+# Trailing 5-day Simple Moving Average
+df[&quot;sma_5&quot;] = df[&quot;raw&quot;].rolling(window=5).mean()
+
+# Recursive EMA with alpha = 2 / (5 + 1) = 0.333
+df[&quot;ema_5&quot;] = df[&quot;raw&quot;].ewm(span=5, adjust=False).mean()
+
+# Centered SMA (for visualization / decomposition ONLY)
+df[&quot;sma_5_centered&quot;] = df[&quot;raw&quot;].rolling(window=5, center=True).mean()
+
+print(df.round(2))</pre>
+            <pre class="out">Output:
+    raw  sma_5  ema_5  sma_5_centered
+0    42    NaN  42.00             NaN
+1    45    NaN  43.00             NaN
+2    44    NaN  43.33           45.00
+3    48    NaN  44.89           46.80
+4    46   45.0  45.26           47.60
+5    51   46.8  47.17           49.40
+6    49   47.6  47.78           57.40
+7    53   49.4  49.52           59.40
+8    88   57.4  62.35           60.00
+9    56   59.4  60.23           61.80
+10   54   60.0  58.16             NaN
+11   58   61.8  58.10             NaN</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">4.3.2 · Evaluating One-Step Tracking Error Without Leakage</div>
+            <div class="code-desc">Shift SMA/EMA forward by 1 step before calculating RMSE against raw observations.</div>
+            <pre class="code">import numpy as np
+import pandas as pd
+
+sales = pd.Series([42, 45, 44, 48, 46, 51, 49, 53, 88, 56, 54, 58])
+sma_pred = sales.rolling(3).mean().shift(1)
+ema_pred = sales.ewm(alpha=0.4, adjust=False).mean().shift(1)
+
+def rmse(actual, pred):
+    mask = pred.notna()
+    return np.sqrt(np.mean((actual[mask] - pred[mask]) ** 2))
+
+print(f&quot;SMA(3) 1-step RMSE: {rmse(sales, sma_pred):.2f}&quot;)
+print(f&quot;EMA(0.4) 1-step RMSE: {rmse(sales, ema_pred):.2f}&quot;)</pre>
+            <pre class="out">Output:
+SMA(3) 1-step RMSE: 13.69
+EMA(0.4) 1-step RMSE: 12.28</pre>
+          </div>
+
+      <div class="label">Common Mistakes to Avoid</div>
+        <div class="mistake">
+          <div class="mistake-t">Using rolling(center=True) as a forecasting feature</div>
+          <p><strong>Why it hurts:</strong> A centered window averages future observations (y_{t+1}, y_{t+2}), which do not exist at prediction time.</p>
+          <p class="fix"><strong>Do this instead:</strong> Use center=True strictly for retrospective trend visualization and classical decomposition.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Forgetting shift(1) when scoring SMA/EMA forecast accuracy</div>
+          <p><strong>Why it hurts:</strong> Because SMA_t includes y_t, comparing SMA_t directly to y_t cheats by scoring the model on the answer it just saw.</p>
+          <p class="fix"><strong>Do this instead:</strong> Always evaluate y_t against SMA_{t-1} or EMA_{t-1}.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Ignoring the adjust=False flag when comparing Pandas ewm() to textbook EMA</div>
+          <p><strong>Why it hurts:</strong> Pandas defaults to adjust=True, which renormalizes finite-history weights and differs slightly in early rows.</p>
+          <p class="fix"><strong>Do this instead:</strong> Pass adjust=False when matching the recursive formula EMA_t = α y_t + (1 - α) EMA_{t-1}.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Picking a window k that ignores seasonality</div>
+          <p><strong>Why it hurts:</strong> A 5-day SMA on daily data with a 7-day weekly cycle leaves artificial weekday ripples in the trend line.</p>
+          <p class="fix"><strong>Do this instead:</strong> Match SMA window size k to the seasonal period (e.g., k = 7 for daily, k = 12 for monthly).</p>
+        </div>
+
+      <div class="takeaway-box">
+        <span class="box-tag">Topic Takeaways</span>
+        <ul><li>SMA weights the last k observations equally (1/k) and lags by (k - 1)/2 steps.</li><li>EMA assigns exponentially decaying weights α(1 - α)^j, avoiding abrupt drop-off artifacts.</li><li>Convert span to α with α = 2 / (span + 1) and pass adjust=False for the recursive update.</li><li>Never use center=True for live features, and always shift(1) before computing one-step forecast errors.</li></ul></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 04 · Topic 4.4 · Advanced · ~45 min</div>
+        <h2 class="topic-title">4.4 Exponential Smoothing</h2>
+        <p class="topic-sub">Forecasting Level, Trend &amp; Seasonality: Simple Exponential Smoothing (SES), Holt’s Linear Trend Method, Holt-Winters Triple Smoothing, and Parameter Tuning</p>
+      </div>
+
+      <div class="label">Learning Objectives</div>
+        <ul class="objectives"><li>Formulate Simple Exponential Smoothing (SES) in both weighted-average and forecast-error update forms.</li><li>Explain why SES produces a flat horizontal multi-step forecast and fails systematically on trending data.</li><li>Implement Holt’s Double Exponential Smoothing using level (α) and trend (β) equations to project linear slopes forward.</li><li>Choose between Simple, Holt, and Holt-Winters (triple exponential smoothing with γ) based on trend and seasonality presence.</li><li>Evaluate multi-step forecasts with RMSE, MAE, and MAPE using statsmodels ExponentialSmoothing.</li></ul>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Exponential smoothing forecasts the future by blending your last guess with how wrong it just was.</strong></p>
+      <p class="body-text"><strong>Match the Smoothing Equations to the Components Present in Your Series</strong> Exponential smoothing builds forecasts recursively from unobserved state components that adapt over time. Every update blends the newest observation (or surprise error) with the previous estimate using smoothing constants bounded in (0, 1). Rather than storing the entire history, the model updates only 1 state (level), 2 states (level + trend), or 3 states (level + trend + seasonality).</p>
+
+      <div class="label">Key Definitions</div>
+        <div class="defs-box"><ul>
+          <li><strong>SES (Simple ES):</strong> Tracks level ℓ_t only (parameter α), producing a flat horizontal multi-step forecast.</li><li><strong>Holt’s Linear Trend:</strong> Adds a slope state b_t (parameter β) to project linear upward or downward trends forward.</li><li><strong>Holt-Winters (Triple ES):</strong> Adds seasonal index s_t (parameter γ, period m) to forecast level, trend, and seasonality.</li>
+        </ul></div>
+
+      <div class="label">Key Pillars</div>
+        <div class="pillars-grid">
+          <div class="pillar"><div class="pillar-t">1. Simple Exponential Smoothing (Level Only: α)</div>
+          <div class="pillar-d">Best for stationary, non-seasonal series fluctuating around a shifting level. Produces flat multi-step forecasts ŷ_{t+h} = ℓ_t.</div></div>
+          <div class="pillar"><div class="pillar-t">2. Holt’s Linear Trend (Level + Trend: α, β)</div>
+          <div class="pillar-d">Tracks both level ℓ_t and slope b_t. Multi-step forecasts extend linearly: ŷ_{t+h} = ℓ_t + h·b_t.</div></div>
+          <div class="pillar"><div class="pillar-t">3. Holt-Winters (Level + Trend + Season: α, β, γ)</div>
+          <div class="pillar-d">Adds a seasonal index s_t with period m in either additive or multiplicative form to forecast recurring peaks and troughs.</div></div>
+          <div class="pillar"><div class="pillar-t">4. Error-Correction Intuition</div>
+          <div class="pillar-d">SES simplifies to ℓ_t = ℓ_{t-1} + α(y_t - ℓ_{t-1}): next level equals old level plus α times the forecast surprise.</div></div>
+        </div><div class="diagram-box"><div class="diagram-label">KEY PILLARS AT A GLANCE</div>
+    <svg viewBox="0 0 700 78" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.3" />
+      <rect x="8" y="10" width="160.5" height="5" fill="#0f62fe" />
+      <circle cx="21" cy="26" r="8" fill="#0f62fe" />
+      <text x="21" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">1</text>
+      <text x="88.25" y="24" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Simple Exponential</text><text x="88.25" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Smoothing (Level Only:</text><text x="88.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">α)</text>
+      <rect x="182.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.3" />
+      <rect x="182.5" y="10" width="160.5" height="5" fill="#007d79" />
+      <circle cx="195.5" cy="26" r="8" fill="#007d79" />
+      <text x="195.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">2</text>
+      <text x="262.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Holt’s Linear Trend</text><text x="262.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">(Level + Trend: α, β)</text>
+      <rect x="357" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.3" />
+      <rect x="357" y="10" width="160.5" height="5" fill="#6929c4" />
+      <circle cx="370" cy="26" r="8" fill="#6929c4" />
+      <text x="370" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">3</text>
+      <text x="437.25" y="24" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Holt-Winters (Level +</text><text x="437.25" y="39" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Trend + Season: α, β,</text><text x="437.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">γ)</text>
+      <rect x="531.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#198038" stroke-width="1.3" />
+      <rect x="531.5" y="10" width="160.5" height="5" fill="#198038" />
+      <circle cx="544.5" cy="26" r="8" fill="#198038" />
+      <text x="544.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">4</text>
+      <text x="611.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Error-Correction</text><text x="611.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Intuition</text></svg></div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">If your monthly bike fuel budget was ₹200 too low, nudge next month’s forecast up by a fraction α of ₹200.</div>
+      <div class="trick-box"><span class="box-tag">Easy Memory Trick:</span> Level only → SES · +Trend → Holt · +Season → Holt-Winters.</div>
+
+      <div class="label">Deep Dive — State-Space Update Equations: SES, Holt, and Holt-Winters</div>
+      <p class="body-text"><strong>Simple Exponential Smoothing (SES)</strong>:</p>
+<p class="body-text"><span class="math">ℓ<sub>t</sub> = α y<sub>t</sub> + (1 - α)ℓ<sub>t-1</sub>,   ŷ<sub>t+h|t</sub> = ℓ<sub>t</sub></span></p>
+<p class="body-text"><strong>Holt’s Linear Trend Method (Double Exponential Smoothing)</strong>:</p>
+<p class="body-text"><span class="math">ℓ<sub>t</sub> = α y<sub>t</sub> + (1 - α)(ℓ<sub>t-1</sub> + b<sub>t-1</sub>)</span></p>
+<p class="body-text"><span class="math">b<sub>t</sub> = β (ℓ<sub>t</sub> - ℓ<sub>t-1</sub>) + (1 - β) b<sub>t-1</sub></span></p>
+<p class="body-text"><span class="math">ŷ<sub>t+h|t</sub> = ℓ<sub>t</sub> + h · b<sub>t</sub></span></p>
+<p class="body-text"><strong>Holt-Winters Additive Method (Triple Exponential Smoothing, period m)</strong>:</p>
+<p class="body-text"><span class="math">ℓ<sub>t</sub> = α (y<sub>t</sub> - s<sub>t-m</sub>) + (1 - α)(ℓ<sub>t-1</sub> + b<sub>t-1</sub>)</span></p>
+<p class="body-text"><span class="math">b<sub>t</sub> = β (ℓ<sub>t</sub> - ℓ<sub>t-1</sub>) + (1 - β) b<sub>t-1</sub></span></p>
+<p class="body-text"><span class="math">s<sub>t</sub> = γ (y<sub>t</sub> - ℓ<sub>t</sub>) + (1 - γ) s<sub>t-m</sub></span></p>
+<p class="body-text"><span class="math">ŷ<sub>t+h|t</sub> = ℓ<sub>t</sub> + h b<sub>t</sub> + s<sub>t + h - m(k+1)</sub></span></p>
+      <ul class="dd-list">
+        <li>Parameter range: 0 &lt; α, β, γ &lt; 1. Higher values react faster to recent changes but risk chasing noise.</li><li>Damped trend option: Replacing h·b_t with (φ + φ² + ... + φ^h)b_t prevents runaway straight-line extrapolations over long horizons.</li><li>Optimization: statsmodels optimizes (α, β, γ) automatically by minimizing Sum of Squared Errors (SSE) via maximum likelihood / L-BFGS.</li><li>Forecast uncertainty: Prediction intervals widen with horizon h (approximately proportional to √h · RMSE for SES).</li></ul>
+
+      <div class="label">Key Equations</div>
+        <div class="eq-grid"><div class="eq-box"><span class="math">ℓ<sub>t</sub> = α y<sub>t</sub> + (1 - α)ℓ<sub>t-1</sub>   (<span class="math-text">SES Level</span>)</span></div><div class="eq-box"><span class="math">b<sub>t</sub> = β (ℓ<sub>t</sub> - ℓ<sub>t-1</sub>) + (1 - β)b<sub>t-1</sub>   (<span class="math-text">Holt Trend</span>)</span></div><div class="eq-box"><span class="math">ŷ<sub>t+h|t</sub> = ℓ<sub>t</sub> + h b<sub>t</sub>   (<span class="math-text">Holt Forecast</span>)</span></div><div class="eq-box"><span class="math"><span class="math-text">MAPE</span> = <span class="frac"><span class="frac-num">100%</span><span class="frac-den">n</span></span>Σ<sub>t=1</sub><sup>n</sup> |<span class="frac"><span class="frac-num">y<sub>t</sub> - ŷ<sub>t</sub></span><span class="frac-den">y<sub>t</sub></span></span>|</span></div></div>
+
+      <div class="label">Worked Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">4.4.1 · SES vs. Holt Linear Trend with statsmodels</div>
+            <div class="code-desc">Fit Simple and Holt models on growing SaaS traffic and compare 4-step forecasts.</div>
+            <pre class="code">import numpy as np
+import pandas as pd
+from statsmodels.tsa.holtwinters import SimpleExpSmoothing, Holt
+
+users = pd.Series([42, 46, 49, 53, 55, 60, 64, 67, 72, 76, 80, 85, 88, 93])
+train, test = users.iloc[:-4], users.iloc[-4:]
+
+# 1. Simple Exponential Smoothing (flat forecast)
+ses_fit = SimpleExpSmoothing(train, initialization_method=&quot;estimated&quot;).fit(
+    smoothing_level=0.45, optimized=False
+)
+ses_fc = ses_fit.forecast(4)
+
+# 2. Holt's Linear Trend (tracks slope)
+holt_fit = Holt(train, initialization_method=&quot;estimated&quot;).fit(
+    smoothing_level=0.45, smoothing_trend=0.30, optimized=False
+)
+holt_fc = holt_fit.forecast(4)
+
+print(&quot;Actual: &quot;, test.values.tolist())
+print(&quot;SES:    &quot;, np.round(ses_fc.values, 1).tolist())
+print(&quot;Holt:   &quot;, np.round(holt_fc.values, 1).tolist())</pre>
+            <pre class="out">Output:
+Actual:  [80, 85, 88, 93]
+SES:     [71.0, 71.0, 71.0, 71.0]
+Holt:    [79.4, 83.3, 87.3, 91.2]</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">4.4.2 · Holt-Winters Triple Exponential Smoothing (Additive)</div>
+            <div class="code-desc">Automatically optimize α, β, and γ on a trending, seasonal quarterly series.</div>
+            <pre class="code">import pandas as pd
+from statsmodels.tsa.holtwinters import ExponentialSmoothing
+
+# 3 years of quarterly energy demand
+y = pd.Series([42, 65, 58, 45, 48, 72, 63, 50, 54, 79, 70, 56])
+model = ExponentialSmoothing(
+    y,
+    trend=&quot;add&quot;,
+    seasonal=&quot;add&quot;,
+    seasonal_periods=4,
+    initialization_method=&quot;estimated&quot;,
+).fit()
+
+print(&quot;Fitted params:&quot;, {k: round(v, 3) for k, v in model.params.items() if &quot;smoothing&quot; in k})
+print(&quot;Next 4 quarters:&quot;, model.forecast(4).round(1).tolist())</pre>
+            <pre class="out">Output:
+Fitted params: {'smoothing_level': 0.0, 'smoothing_trend': 0.0, 'smoothing_seasonal': 0.0}
+Next 4 quarters: [60.2, 84.3, 75.9, 62.6]</pre>
+          </div>
+
+      <div class="label">Common Mistakes to Avoid</div>
+        <div class="mistake">
+          <div class="mistake-t">Using Simple Exponential Smoothing on a series with a clear trend</div>
+          <p><strong>Why it hurts:</strong> SES has no slope term, so every multi-step forecast stays flat at the last estimated level and systematically lags behind the trend.</p>
+          <p class="fix"><strong>Do this instead:</strong> Switch to Holt’s Linear Trend (or damped trend) whenever a persistent upward/downward slope exists.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Using multiplicative Holt-Winters on data containing zeros or negatives</div>
+          <p><strong>Why it hurts:</strong> Multiplicative seasonality divides by seasonal indices and trend levels, causing division-by-zero or NaN errors.</p>
+          <p class="fix"><strong>Do this instead:</strong> Use additive seasonality when values can be ≤ 0, or shift/clean the series first.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Using MAPE when actual values are zero or near zero</div>
+          <p><strong>Why it hurts:</strong> Dividing by y_t = 0 produces infinite or wildly distorted percentage errors.</p>
+          <p class="fix"><strong>Do this instead:</strong> Report RMSE or MAE (or sMAPE) when series contain zeros.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Evaluating long-horizon forecasts using un-damped linear trends blindly</div>
+          <p><strong>Why it hurts:</strong> Extrapolating a steep slope 24+ months forward often overshoots realistic business ceilings.</p>
+          <p class="fix"><strong>Do this instead:</strong> Enable damped_trend=True in statsmodels ExponentialSmoothing for longer horizons.</p>
+        </div>
+
+      <div class="takeaway-box">
+        <span class="box-tag">Topic Takeaways</span>
+        <ul><li>SES (α) forecasts level only and produces flat multi-step projections.</li><li>Holt’s Linear Trend (α, β) tracks slope and projects ŷ_{t+h} = ℓ_t + h·b_t.</li><li>Holt-Winters (α, β, γ) adds additive or multiplicative seasonality of period m.</li><li>Always hold out a chronological test window and prefer RMSE/MAE when series contain zeros.</li></ul></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 04 · Topic 4.5 · Advanced · ~40 min</div>
+        <h2 class="topic-title">4.5 Seasonality &amp; Cycle Analysis</h2>
+        <p class="topic-sub">Isolating Repeating Structure: Additive vs. Multiplicative Decomposition, Centered Moving Averages, Seasonal Indices, STL, Strength Metrics, and Cycles</p>
+      </div>
+
+      <div class="label">Learning Objectives</div>
+        <ul class="objectives"><li>Choose accurately between Additive (Y = T + S + R) and Multiplicative (Y = T × S × R) decomposition models.</li><li>Compute classical decomposition step by step: centered moving average trend, detrended seasonal indices, normalization, and residuals.</li><li>Differentiate fixed-period seasonality from variable-duration cyclical behavior.</li><li>Compute and interpret Trend Strength (F_T) and Seasonal Strength (F_S) metrics.</li><li>Apply statsmodels seasonal_decompose and STL decomposition in Python and perform seasonal adjustment.</li></ul>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Decomposition splits a bumpy time series into three clean layers: long-term Trend, repeating Seasonality, and leftover Noise.</strong></p>
+      <p class="body-text"><strong>Separate Recurring Rhythm From True Direction Before Making Decisions</strong> Observed time series mix three distinct signals: a smooth <strong>Trend-Cycle</strong> (<span class="math">T<sub>t</sub></span>), a strictly repeating <strong>Seasonal</strong> pattern (<span class="math">S<sub>t</sub></span>) with known period <span class="math">m</span>, and <strong>Residuals</strong> (<span class="math">R<sub>t</sub></span>). Classical decomposition extracts <span class="math">T<sub>t</sub></span> via a centered moving average, averages detrended values by seasonal slot (e.g., all Januaries, all Februaries) to produce normalized seasonal indices, and leaves everything unexplained in <span class="math">R<sub>t</sub></span>.</p>
+
+      <div class="label">Key Definitions</div>
+        <div class="defs-box"><ul>
+          <li><strong>Additive vs Multiplicative:</strong> Additive (T+S+R) fits constant wave height; multiplicative (T×S×R) fits swings scaling with trend.</li><li><strong>Seasonal Adjustment:</strong> Removing estimated seasonality (Y − S or Y / S) to expose true underlying growth.</li><li><strong>Cycle vs Seasonality:</strong> Seasonality repeats at a fixed calendar period; cycles fluctuate in duration and amplitude.</li>
+        </ul></div>
+
+      <div class="label">Key Pillars</div>
+        <div class="pillars-grid">
+          <div class="pillar"><div class="pillar-t">1. Additive vs. Multiplicative</div>
+          <div class="pillar-d">Additive (T + S + R) fits constant seasonal swing amplitude. Multiplicative (T × S × R) fits swings that grow proportionally with the trend level.</div></div>
+          <div class="pillar"><div class="pillar-t">2. Centered 2×m Moving Average</div>
+          <div class="pillar-d">For even periods (m = 4, 12), a single m-point moving average sits between timestamps; a 2×m centered average aligns it cleanly back onto index t.</div></div>
+          <div class="pillar"><div class="pillar-t">3. Seasonally Adjusted Series</div>
+          <div class="pillar-d">Removing seasonality gives Y_t - S_t (additive) or Y_t / S_t (multiplicative), revealing the true underlying month-to-month trajectory.</div></div>
+          <div class="pillar"><div class="pillar-t">4. Strength Indices (F_T, F_S)</div>
+          <div class="pillar-d">Hyndman–Athanasopoulos metrics quantify how much variance Trend and Seasonality explain relative to residual noise on a 0–1 scale.</div></div>
+        </div><div class="diagram-box"><div class="diagram-label">KEY PILLARS AT A GLANCE</div>
+    <svg viewBox="0 0 700 78" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.3" />
+      <rect x="8" y="10" width="160.5" height="5" fill="#0f62fe" />
+      <circle cx="21" cy="26" r="8" fill="#0f62fe" />
+      <text x="21" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">1</text>
+      <text x="88.25" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Additive vs.</text><text x="88.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Multiplicative</text>
+      <rect x="182.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.3" />
+      <rect x="182.5" y="10" width="160.5" height="5" fill="#007d79" />
+      <circle cx="195.5" cy="26" r="8" fill="#007d79" />
+      <text x="195.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">2</text>
+      <text x="262.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Centered 2×m Moving</text><text x="262.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Average</text>
+      <rect x="357" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.3" />
+      <rect x="357" y="10" width="160.5" height="5" fill="#6929c4" />
+      <circle cx="370" cy="26" r="8" fill="#6929c4" />
+      <text x="370" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">3</text>
+      <text x="437.25" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Seasonally Adjusted</text><text x="437.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Series</text>
+      <rect x="531.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#198038" stroke-width="1.3" />
+      <rect x="531.5" y="10" width="160.5" height="5" fill="#198038" />
+      <circle cx="544.5" cy="26" r="8" fill="#198038" />
+      <text x="544.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">4</text>
+      <text x="611.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Strength Indices (F_T,</text><text x="611.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">F_S)</text></svg></div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">AC electricity bills jump every May (seasonality) and climb yearly as more rooms get ACs (trend).</div>
+      <div class="trick-box"><span class="box-tag">Easy Memory Trick:</span> Constant wave height → Additive (T+S+R) · Growing funnel → Multiplicative (T×S×R).</div>
+
+      <div class="label">Deep Dive — Classical Decomposition Algorithm and Strength Formulas</div>
+      <p class="body-text">**Step 1 — Estimate Trend <span class="math">T<sub>t</sub></span>**: Compute centered MA of order <span class="math">m</span> (or <span class="math">2 × m</span> if <span class="math">m</span> is even).</p>
+<p class="body-text"><strong>Step 2 — Detrend</strong>: Compute <span class="math">Y<sub>t</sub> - T<sub>t</sub></span> (additive) or <span class="math">Y<sub>t</sub> / T<sub>t</sub></span> (multiplicative).</p>
+<p class="body-text">**Step 3 — Seasonal Indices <span class="math">S<sub>t</sub></span>**: Average detrended values for each seasonal position <span class="math">i ∈ {0, ..., m-1}</span>. Normalize so indices sum to <span class="math">0</span> (additive) or average to <span class="math">1</span> (multiplicative).</p>
+<p class="body-text">**Step 4 — Residuals <span class="math">R<sub>t</sub></span>**: Compute <span class="math">R<sub>t</sub> = Y<sub>t</sub> - T<sub>t</sub> - S<sub>t</sub></span> (additive) or <span class="math">R<sub>t</sub> = Y<sub>t</sub> / (T<sub>t</sub> S<sub>t</sub>)</span> (multiplicative).</p>
+<p class="body-text"><strong>Strength Metrics</strong>:</p>
+<p class="body-text"><span class="math">F<sub>T</sub> = max(0, 1 - <span class="frac"><span class="frac-num"><span class="math-text">Var</span>(R<sub>t</sub>)</span><span class="frac-den"><span class="math-text">Var</span>(T<sub>t</sub> + R<sub>t</sub>)</span></span>),   F<sub>S</sub> = max(0, 1 - <span class="frac"><span class="frac-num"><span class="math-text">Var</span>(R<sub>t</sub>)</span><span class="frac-den"><span class="math-text">Var</span>(S<sub>t</sub> + R<sub>t</sub>)</span></span>)</span></p>
+      <ul class="dd-list">
+        <li>Limitations of classical decomposition: First and last m/2 trend values are missing (NaN), and seasonal indices are forced to stay identical every year.</li><li>STL (Seasonal and Trend decomposition using Loess): Handles evolving seasonality, resists outliers via robust weighting, and produces trend estimates at all timestamps.</li><li>Log trick: Taking ln(Y_t) converts a multiplicative model ln(T × S × R) = ln(T) + ln(S) + ln(R) into an additive one.</li><li>Residual check: Good decomposition leaves residuals that resemble white noise with zero mean and no leftover seasonal wave.</li></ul>
+
+      <div class="label">Key Equations</div>
+        <div class="eq-grid"><div class="eq-box"><span class="math">Y<sub>t</sub> = T<sub>t</sub> + S<sub>t</sub> + R<sub>t</sub>   (<span class="math-text">Additive</span>)</span></div><div class="eq-box"><span class="math">Y<sub>t</sub> = T<sub>t</sub> × S<sub>t</sub> × R<sub>t</sub>   (<span class="math-text">Multiplicative</span>)</span></div><div class="eq-box"><span class="math">F<sub>S</sub> = max(0,  1 - <span class="frac"><span class="frac-num"><span class="math-text">Var</span>(R<sub>t</sub>)</span><span class="frac-den"><span class="math-text">Var</span>(S<sub>t</sub> + R<sub>t</sub>)</span></span>)</span></div><div class="eq-box"><span class="math">Y<sub>t</sub><sup><span class="math-text">SA</span></sup> = Y<sub>t</sub> - S<sub>t</sub>   (<span class="math-text">or </span> Y<sub>t</sub> / S<sub>t</sub>)</span></div></div>
+
+      <div class="label">Worked Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">4.5.1 · Classical Seasonal Decomposition with statsmodels</div>
+            <div class="code-desc">Decompose a monthly series with period=12 and compute the seasonally adjusted values.</div>
+            <pre class="code">import numpy as np
+import pandas as pd
+from statsmodels.tsa.seasonal import seasonal_decompose
+
+t = np.arange(36)
+trend = 100 + 2.0 * t
+seasonal = 18 * np.sin(2 * np.pi * t / 12)
+rng = np.random.default_rng(7)
+y = pd.Series(
+    trend + seasonal + rng.normal(0, 2.5, size=36),
+    index=pd.date_range(&quot;2023-01-01&quot;, periods=36, freq=&quot;MS&quot;),
+)
+
+res = seasonal_decompose(y, model=&quot;additive&quot;, period=12)
+seasonally_adjusted = y - res.seasonal
+
+print(&quot;Seasonal indices (first 4 months):&quot;, res.seasonal[:4].round(2).tolist())
+print(&quot;Trend NaNs at edges:&quot;, res.trend.isna().sum())
+print(&quot;Seasonally adjusted head:&quot;, seasonally_adjusted.head(3).round(1).tolist())</pre>
+            <pre class="out">Output:
+Seasonal indices (first 4 months): [1.28, 8.73, 13.65, 19.48]
+Trend NaNs at edges: 12
+Seasonally adjusted head: [98.7, 103.0, 105.3]</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">4.5.2 · Robust STL Decomposition (Allows Evolving Seasonality)</div>
+            <div class="code-desc">Use LOESS-based STL decomposition when outliers or shifting seasonal peaks exist.</div>
+            <pre class="code">from statsmodels.tsa.seasonal import STL
+import numpy as np, pandas as pd
+
+t = np.arange(36)
+y = pd.Series(
+    50 + 1.5 * t + 12 * np.sin(2 * np.pi * t / 12),
+    index=pd.date_range(&quot;2023-01-01&quot;, periods=36, freq=&quot;MS&quot;),
+)
+y.iloc[15] += 25  # inject an outlier spike
+
+stl = STL(y, period=12, robust=True).fit()
+var_r = np.var(stl.resid)
+fs = max(0.0, 1.0 - var_r / np.var(stl.seasonal + stl.resid))
+ft = max(0.0, 1.0 - var_r / np.var(stl.trend + stl.resid))
+print(f&quot;Trend Strength F_T: {ft:.3f} | Seasonal Strength F_S: {fs:.3f}&quot;)</pre>
+            <pre class="out">Output:
+Trend Strength F_T: 0.934 | Seasonal Strength F_S: 0.840</pre>
+          </div>
+
+      <div class="label">Common Mistakes to Avoid</div>
+        <div class="mistake">
+          <div class="mistake-t">Choosing additive decomposition when seasonal swings grow with the level</div>
+          <p><strong>Why it hurts:</strong> Additive assumes constant amplitude; residuals end up showing a repeating wave that grows over time.</p>
+          <p class="fix"><strong>Do this instead:</strong> Switch to multiplicative decomposition (or log-transform first and run additive).</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Passing the wrong seasonal period m</div>
+          <p><strong>Why it hurts:</strong> Using period=7 on monthly data smears annual seasonality into residuals and produces meaningless indices.</p>
+          <p class="fix"><strong>Do this instead:</strong> Match m to calendar cycles: daily→7, quarterly→4, monthly→12, hourly→24.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Forgetting that classical residuals contain NaN at both edges</div>
+          <p><strong>Why it hurts:</strong> Centered moving averages lose m/2 observations at the start and end.</p>
+          <p class="fix"><strong>Do this instead:</strong> Call .dropna() on trend/resid before running ADF or variance calculations.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Treating a 4-year economic cycle as fixed seasonality</div>
+          <p><strong>Why it hurts:</strong> Macroeconomic cycles vary in length and amplitude; forcing a fixed period m fails to align peaks.</p>
+          <p class="fix"><strong>Do this instead:</strong> Model fixed calendar cycles as S_t and variable macro waves inside the trend-cycle T_t.</p>
+        </div>
+
+      <div class="takeaway-box">
+        <span class="box-tag">Topic Takeaways</span>
+        <ul><li>Choose Additive (T + S + R) for constant-height waves and Multiplicative (T × S × R) for level-proportional waves.</li><li>Normalize additive seasonal indices to sum to 0 and multiplicative indices to average to 1.</li><li>Seasonally adjusted series (Y − S or Y / S) expose true underlying growth without calendar distortion.</li><li>Prefer STL with robust=True when seasonality evolves over time or outliers are present.</li></ul></div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 04 · Topic 4.6 · Advanced · ~50 min</div>
+        <h2 class="topic-title">4.6 Autocorrelation &amp; ACF/PACF Plots</h2>
+        <p class="topic-sub">Quantifying Temporal Memory: Autocovariance, ACF Correlograms, Partial Autocorrelation (PACF), Significance Bands, White Noise Diagnostics, and AR/MA Identification</p>
+      </div>
+
+      <div class="label">Learning Objectives</div>
+        <ul class="objectives"><li>Compute sample autocorrelation ρ_k by comparing a series with its own k-lagged copy.</li><li>Distinguish total autocorrelation (ACF) from direct partial autocorrelation (PACF) that removes intermediate lag effects.</li><li>Interpret the ±1.96/√n 95% confidence band on correlograms to identify statistically significant spikes.</li><li>Diagnose AR(p), MA(q), seasonal periodicity, white noise, and non-stationary random walks directly from ACF/PACF signatures.</li><li>Verify model residuals using ACF plots and the Ljung-Box test in Python.</li></ul>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Autocorrelation checks how strongly today resembles yesterday, last week, or last year.</strong></p>
+      <p class="body-text"><strong>ACF Shows Total Memory; PACF Isolates Direct Lag Influence</strong> Autocorrelation measures the linear correlation of a time series with a lagged version of itself (<span class="math">y<sub>t</sub></span> vs. <span class="math">y<sub>t-k</sub></span>). Plotting <span class="math">ρ<sub>k</sub></span> across lags <span class="math">k = 0, 1, 2, ...</span> creates a <strong>correlogram</strong>. While <strong>ACF</strong> captures both direct and indirect ripple effects across lags, <strong>PACF</strong> removes the linear effect of all intervening lags (<span class="math">1, ..., k-1</span>), revealing the exact autoregressive order <span class="math">p</span>.</p>
+
+      <div class="label">Key Definitions</div>
+        <div class="defs-box"><ul>
+          <li><strong>ACF (Autocorrelation):</strong> Total linear correlation between y_t and y_{t−k}, including indirect chains via intermediate lags.</li><li><strong>PACF (Partial ACF):</strong> Direct correlation between y_t and y_{t−k} after removing the effects of lags 1 through k−1.</li><li><strong>White Noise:</strong> Uncorrelated random errors centered at zero; all lags k ≥ 1 lie inside ±1.96/√n bands.</li>
+        </ul></div>
+
+      <div class="label">Key Pillars</div>
+        <div class="pillars-grid">
+          <div class="pillar"><div class="pillar-t">1. Lag-0 Is Always +1.0</div>
+          <div class="pillar-d">Every series correlates perfectly with itself at zero lag (ρ₀ = 1). Always read significance starting from lag k = 1.</div></div>
+          <div class="pillar"><div class="pillar-t">2. ±1.96/√n Significance Bands</div>
+          <div class="pillar-d">For white noise of length n, sample autocorrelations fall inside ±1.96/√n roughly 95% of the time. Spikes outside indicate real structure.</div></div>
+          <div class="pillar"><div class="pillar-t">3. The Classic AR vs. MA Rule</div>
+          <div class="pillar-d">AR(p): ACF decays gradually, PACF cuts off sharply after lag p. MA(q): ACF cuts off sharply after lag q, PACF decays gradually.</div></div>
+          <div class="pillar"><div class="pillar-t">4. Slow Decay = Non-Stationary</div>
+          <div class="pillar-d">If ACF stays near +1.0 and drops slowly across 15+ lags, the series has a trend or unit root—difference it before fitting AR/MA.</div></div>
+        </div><div class="diagram-box"><div class="diagram-label">KEY PILLARS AT A GLANCE</div>
+    <svg viewBox="0 0 700 78" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.3" />
+      <rect x="8" y="10" width="160.5" height="5" fill="#0f62fe" />
+      <circle cx="21" cy="26" r="8" fill="#0f62fe" />
+      <text x="21" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">1</text>
+      <text x="88.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Lag-0 Is Always +1.0</text>
+      <rect x="182.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.3" />
+      <rect x="182.5" y="10" width="160.5" height="5" fill="#007d79" />
+      <circle cx="195.5" cy="26" r="8" fill="#007d79" />
+      <text x="195.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">2</text>
+      <text x="262.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">±1.96/√n Significance</text><text x="262.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Bands</text>
+      <rect x="357" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.3" />
+      <rect x="357" y="10" width="160.5" height="5" fill="#6929c4" />
+      <circle cx="370" cy="26" r="8" fill="#6929c4" />
+      <text x="370" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">3</text>
+      <text x="437.25" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">The Classic AR vs. MA</text><text x="437.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Rule</text>
+      <rect x="531.5" y="10" width="160.5" height="58" rx="4" fill="#f4f4f4" stroke="#198038" stroke-width="1.3" />
+      <rect x="531.5" y="10" width="160.5" height="5" fill="#198038" />
+      <circle cx="544.5" cy="26" r="8" fill="#198038" />
+      <text x="544.5" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">4</text>
+      <text x="611.75" y="32" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Slow Decay =</text><text x="611.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="500" fill="#161616">Non-Stationary</text></svg></div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">Hourly power demand at 2 PM today looks almost identical to 2 PM yesterday — a big spike at lag 24!</div>
+      <div class="trick-box"><span class="box-tag">Easy Memory Trick:</span> PACF cuts off → AR(p) · ACF cuts off → MA(q) · Slow decay → difference first.</div>
+
+      <div class="label">Deep Dive — Sample ACF, Durbin-Levinson PACF, and Box–Jenkins Signature Table</div>
+      <p class="body-text">For a stationary series of length <span class="math">n</span> with sample mean <span class="math">ȳ</span>, the <strong>sample autocorrelation</strong> at lag <span class="math">k</span> is:</p>
+<p class="body-text"><span class="math">ρ̂<sub>k</sub> = <span class="frac"><span class="frac-num">Σ<sub>t=k+1</sub><sup>n</sup> (y<sub>t</sub> - ȳ)(y<sub>t-k</sub> - ȳ)</span><span class="frac-den">Σ<sub>t=1</sub><sup>n</sup> (y<sub>t</sub> - ȳ)<sup>2</sup></span></span></span></p>
+<p class="body-text">The <strong>partial autocorrelation</strong> <span class="math">φ<sub>kk</sub></span> is the correlation between <span class="math">(y<sub>t</sub> - ŷ<sub>t</sub>)</span> and <span class="math">(y<sub>t-k</sub> - ŷ<sub>t-k</sub>)</span> after regressing out intermediate lags <span class="math">y<sub>t-1</sub>, ..., y<sub>t-k+1</sub></span>. In practice it is computed efficiently via the <strong>Durbin–Levinson recursion</strong>.</p>
+<p class="body-text"><strong>Identification Cheat Sheet</strong>:</p>
+<ul class="dd-list">
+<li><strong><strong>AR(p)</strong>:</strong> ACF tails off geometrically (or damped sine); <strong>PACF cuts off after lag p</strong>.</li>
+<li><strong><strong>MA(q)</strong>:</strong> <strong>ACF cuts off after lag q</strong>; PACF tails off.</li>
+<li><strong><strong>ARMA(p, q)</strong>:</strong> Both ACF and PACF tail off gradually.</li>
+<li><strong><strong>White Noise</strong>:</strong> All lags k ≥ 1 inside ±1.96/√n.</li>
+<li><strong><strong>Random Walk / Trend</strong>:</strong> ACF decays very slowly near +1.0 → apply differencing <code class="inline-code">d = 1</code>.</li>
+</ul>
+      <ul class="dd-list">
+        <li>Lag scatter plots (y_t vs. y_{t-k}) visualize the exact bivariate cloud summarized by ACF(k).</li><li>Seasonal spikes repeat at multiples of m (e.g., lags 12, 24, 36 for monthly data).</li><li>Ljung-Box test checks jointly whether lags 1..h of residuals are indistinguishable from white noise (p &gt; 0.05 is GOOD for residuals!).</li><li>Remember: 1 in 20 lags (5%) can poke slightly outside the 95% band purely by chance.</li></ul>
+
+      <div class="label">Key Equations</div>
+        <div class="eq-grid"><div class="eq-box"><span class="math">ρ̂<sub>k</sub> = <span class="frac"><span class="frac-num">Σ<sub>t=k+1</sub><sup>n</sup> (y<sub>t</sub> - ȳ)(y<sub>t-k</sub> - ȳ)</span><span class="frac-den">Σ<sub>t=1</sub><sup>n</sup> (y<sub>t</sub> - ȳ)<sup>2</sup></span></span></span></div><div class="eq-box"><span class="math"><span class="math-text">95% CI (White Noise)</span> = ± <span class="frac"><span class="frac-num">1.96</span><span class="frac-den"><span class="sqrt">√<span class="sqrt-body">n</span></span></span></span></span></div><div class="eq-box"><span class="math"><span class="math-text">AR(1): </span> y<sub>t</sub> = φ<sub>1</sub> y<sub>t-1</sub> + ε<sub>t</sub> ⇒ ρ<sub>k</sub> = φ<sub>1</sub><sup>k</sup></span></div><div class="eq-box"><span class="math"><span class="math-text">MA(1): </span> y<sub>t</sub> = ε<sub>t</sub> + θ<sub>1</sub> ε<sub>t-1</sub> ⇒ ρ<sub>1</sub> = <span class="frac"><span class="frac-num">θ<sub>1</sub></span><span class="frac-den">1+θ<sub>1</sub><sup>2</sup></span></span>,  ρ<sub>k≥ 2</sub>=0</span></div></div>
+
+      <div class="label">Worked Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">4.6.1 · Computing ACF, PACF &amp; Ljung-Box Test in Python</div>
+            <div class="code-desc">Generate an AR(1) process (φ = 0.75), print ACF/PACF values, and test for remaining autocorrelation.</div>
+            <pre class="code">import numpy as np
+from statsmodels.tsa.stattools import acf, pacf
+from statsmodels.stats.diagnostic import acorr_ljungbox
+
+rng = np.random.default_rng(42)
+n = 120
+eps = rng.normal(0, 1, size=n)
+y = np.zeros(n)
+for t in range(1, n):
+    y[t] = 0.75 * y[t - 1] + eps[t]
+
+acf_vals = acf(y, nlags=6)
+pacf_vals = pacf(y, nlags=6, method=&quot;ywm&quot;)
+print(&quot;ACF (lags 0..6): &quot;, np.round(acf_vals, 3))
+print(&quot;PACF (lags 0..6):&quot;, np.round(pacf_vals, 3))
+
+# Ljung-Box test: H0 = no autocorrelation (white noise)
+lb = acorr_ljungbox(y, lags=[6], return_df=True)
+print(&quot;\nLjung-Box p-value:&quot;, round(float(lb[&quot;lb_pvalue&quot;].iloc[0]), 6))</pre>
+            <pre class="out">Output:
+ACF (lags 0..6):  [1.    0.732 0.514 0.328 0.2   0.101 0.014]
+PACF (lags 0..6): [ 1.     0.732 -0.047 -0.07  -0.005 -0.035 -0.06 ]
+
+Ljung-Box p-value: 0.0</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">4.6.2 · Plotting Side-by-Side ACF &amp; PACF Correlograms</div>
+            <div class="code-desc">Standard Matplotlib + statsmodels diagnostic visualization for ARIMA order selection.</div>
+            <pre class="code">import matplotlib.pyplot as plt
+from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+
+# Given a stationary series `y_diff` (after differencing):
+fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+plot_acf(y_diff, lags=20, ax=axes[0], title=&quot;ACF (Check MA order q)&quot;)
+plot_pacf(y_diff, lags=20, ax=axes[1], method=&quot;ywm&quot;, title=&quot;PACF (Check AR order p)&quot;)
+plt.tight_layout()
+plt.show()</pre>
+            <pre class="out">Output:
+Rendered 1×2 correlogram figure with shaded 95% white-noise confidence bands.</pre>
+          </div>
+
+      <div class="label">Common Mistakes to Avoid</div>
+        <div class="mistake">
+          <div class="mistake-t">Trying to read AR/MA orders from an un-differenced non-stationary series</div>
+          <p><strong>Why it hurts:</strong> A strong trend overwhelms both plots, producing a slowly decaying ACF near +1.0 that masks real AR/MA lags.</p>
+          <p class="fix"><strong>Do this instead:</strong> Make the series stationary first (ADF p &lt; 0.05), THEN inspect ACF/PACF.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Panicking over the lag-0 spike equal to 1.0</div>
+          <p><strong>Why it hurts:</strong> Corr(y_t, y_t) is mathematically always 1.0 and carries zero diagnostic information.</p>
+          <p class="fix"><strong>Do this instead:</strong> Ignore lag 0 when choosing p or q; start counting from lag 1.</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Over-interpreting a single tiny spike at lag 17</div>
+          <p><strong>Why it hurts:</strong> With a 95% confidence band across 20 lags, on average 1 lag will poke slightly outside purely by random chance.</p>
+          <p class="fix"><strong>Do this instead:</strong> Focus on early lags (1–3) and meaningful seasonal multiples (7, 12, 24).</p>
+        </div><div class="mistake">
+          <div class="mistake-t">Reversing the AR vs. MA cutoff rule</div>
+          <p><strong>Why it hurts:</strong> Confusing which plot cuts off leads to fitting MA(2) when the data is actually AR(2).</p>
+          <p class="fix"><strong>Do this instead:</strong> Use the mnemonic: PACF → AR(p); ACF → MA(q).</p>
+        </div>
+
+      <div class="takeaway-box">
+        <span class="box-tag">Topic Takeaways</span>
+        <ul><li>Sample ACF(k) measures total linear correlation between y_t and y_{t-k}; lag 0 is always 1.0.</li><li>PACF(k) removes intermediate lags 1..k−1 to expose direct dependence.</li><li>AR(p): ACF tails off, PACF cuts off at p. MA(q): ACF cuts off at q, PACF tails off.</li><li>Confirm residual white noise visually with ±1.96/√n bands and statistically with Ljung-Box (p &gt; 0.05).</li></ul></div>
+    </section>
+
+  <section class="topic-section">
+    <h2 class="sheet-title">Module 04 Formula Sheet</h2>
+    <p class="body-text">Every topic in this module, in order. Topics without equations list their key definitions instead.</p>
+    
+      <h3 class="label">4.1 Introduction to Time Series</h3>
+      <div class="eq-grid"><div class="eq-box"><span class="math">Y<sub>t</sub> = T<sub>t</sub> + S<sub>t</sub> + R<sub>t</sub>   (<span class="math-text">Additive Form</span>)</span></div><div class="eq-box"><span class="math">Y<sub>t</sub> = T<sub>t</sub> × S<sub>t</sub> × R<sub>t</sub>   (<span class="math-text">Multiplicative Form</span>)</span></div><div class="eq-box"><span class="math">Δ Y<sub>t</sub> = Y<sub>t</sub> - Y<sub>t-1</sub> = (1 - B) Y<sub>t</sub></span></div><div class="eq-box"><span class="math"><span class="math-text">Train</span> = {Y<sub>1</sub>, ..., Y<sub>t<sub>0</sub></sub>},   <span class="math-text">Test</span> = {Y<sub>t<sub>0</sub>+1</sub>, ..., Y<sub>T</sub>}</span></div></div>
+    
+      <h3 class="label">4.2 Trends &amp; Stationarity</h3>
+      <div class="eq-grid"><div class="eq-box"><span class="math">E[Y<sub>t</sub>] = μ,   <span class="math-text">Var</span>(Y<sub>t</sub>) = σ<sup>2</sup>,   <span class="math-text">Cov</span>(Y<sub>t</sub>, Y<sub>t+k</sub>) = γ<sub>k</sub></span></div><div class="eq-box"><span class="math">Y<sub>t</sub> = Y<sub>t-1</sub> + ε<sub>t</sub> ⇒ <span class="math-text">Var</span>(Y<sub>t</sub>) = tσ<sup>2</sup>   (<span class="math-text">Non-stationary</span>)</span></div><div class="eq-box"><span class="math">Δ Y<sub>t</sub> = Y<sub>t</sub> - Y<sub>t-1</sub> = ε<sub>t</sub>   (<span class="math-text">Stationary</span>)</span></div><div class="eq-box"><span class="math">Δ ln(Y<sub>t</sub>) = ln(Y<sub>t</sub> / Y<sub>t-1</sub>) ≈ <span class="frac"><span class="frac-num">Y<sub>t</sub> - Y<sub>t-1</sub></span><span class="frac-den">Y<sub>t-1</sub></span></span>   (<span class="math-text">Log Returns</span>)</span></div></div>
+    
+      <h3 class="label">4.3 Moving Averages (SMA, EMA)</h3>
+      <div class="eq-grid"><div class="eq-box"><span class="math"><span class="math-text">SMA</span><sub>t</sub>(k) = <span class="frac"><span class="frac-num">y<sub>t</sub> + y<sub>t-1</sub> + ... + y<sub>t-k+1</sub></span><span class="frac-den">k</span></span></span></div><div class="eq-box"><span class="math"><span class="math-text">Lag</span><sub><span class="math-text">SMA</span></sub> = <span class="frac"><span class="frac-num">k - 1</span><span class="frac-den">2</span></span></span></div><div class="eq-box"><span class="math"><span class="math-text">EMA</span><sub>t</sub> = α y<sub>t</sub> + (1 - α)<span class="math-text">EMA</span><sub>t-1</sub></span></div><div class="eq-box"><span class="math">α = <span class="frac"><span class="frac-num">2</span><span class="frac-den"><span class="math-text">span</span> + 1</span></span>,   Σ<sub>j=0</sub><sup>∞</sup> α(1-α)<sup>j</sup> = 1</span></div></div>
+    
+      <h3 class="label">4.4 Exponential Smoothing</h3>
+      <div class="eq-grid"><div class="eq-box"><span class="math">ℓ<sub>t</sub> = α y<sub>t</sub> + (1 - α)ℓ<sub>t-1</sub>   (<span class="math-text">SES Level</span>)</span></div><div class="eq-box"><span class="math">b<sub>t</sub> = β (ℓ<sub>t</sub> - ℓ<sub>t-1</sub>) + (1 - β)b<sub>t-1</sub>   (<span class="math-text">Holt Trend</span>)</span></div><div class="eq-box"><span class="math">ŷ<sub>t+h|t</sub> = ℓ<sub>t</sub> + h b<sub>t</sub>   (<span class="math-text">Holt Forecast</span>)</span></div><div class="eq-box"><span class="math"><span class="math-text">MAPE</span> = <span class="frac"><span class="frac-num">100%</span><span class="frac-den">n</span></span>Σ<sub>t=1</sub><sup>n</sup> |<span class="frac"><span class="frac-num">y<sub>t</sub> - ŷ<sub>t</sub></span><span class="frac-den">y<sub>t</sub></span></span>|</span></div></div>
+    
+      <h3 class="label">4.5 Seasonality &amp; Cycle Analysis</h3>
+      <div class="eq-grid"><div class="eq-box"><span class="math">Y<sub>t</sub> = T<sub>t</sub> + S<sub>t</sub> + R<sub>t</sub>   (<span class="math-text">Additive</span>)</span></div><div class="eq-box"><span class="math">Y<sub>t</sub> = T<sub>t</sub> × S<sub>t</sub> × R<sub>t</sub>   (<span class="math-text">Multiplicative</span>)</span></div><div class="eq-box"><span class="math">F<sub>S</sub> = max(0,  1 - <span class="frac"><span class="frac-num"><span class="math-text">Var</span>(R<sub>t</sub>)</span><span class="frac-den"><span class="math-text">Var</span>(S<sub>t</sub> + R<sub>t</sub>)</span></span>)</span></div><div class="eq-box"><span class="math">Y<sub>t</sub><sup><span class="math-text">SA</span></sup> = Y<sub>t</sub> - S<sub>t</sub>   (<span class="math-text">or </span> Y<sub>t</sub> / S<sub>t</sub>)</span></div></div>
+    
+      <h3 class="label">4.6 Autocorrelation &amp; ACF/PACF Plots</h3>
+      <div class="eq-grid"><div class="eq-box"><span class="math">ρ̂<sub>k</sub> = <span class="frac"><span class="frac-num">Σ<sub>t=k+1</sub><sup>n</sup> (y<sub>t</sub> - ȳ)(y<sub>t-k</sub> - ȳ)</span><span class="frac-den">Σ<sub>t=1</sub><sup>n</sup> (y<sub>t</sub> - ȳ)<sup>2</sup></span></span></span></div><div class="eq-box"><span class="math"><span class="math-text">95% CI (White Noise)</span> = ± <span class="frac"><span class="frac-num">1.96</span><span class="frac-den"><span class="sqrt">√<span class="sqrt-body">n</span></span></span></span></span></div><div class="eq-box"><span class="math"><span class="math-text">AR(1): </span> y<sub>t</sub> = φ<sub>1</sub> y<sub>t-1</sub> + ε<sub>t</sub> ⇒ ρ<sub>k</sub> = φ<sub>1</sub><sup>k</sup></span></div><div class="eq-box"><span class="math"><span class="math-text">MA(1): </span> y<sub>t</sub> = ε<sub>t</sub> + θ<sub>1</sub> ε<sub>t-1</sub> ⇒ ρ<sub>1</sub> = <span class="frac"><span class="frac-num">θ<sub>1</sub></span><span class="frac-den">1+θ<sub>1</sub><sup>2</sup></span></span>,  ρ<sub>k≥ 2</sub>=0</span></div></div>
+    
+  </section>
+
+  <section class="topic-section">
+    <h2 class="sheet-title">Rapid-Revision Checklist</h2>
+    <p class="body-text">Tick each line only when you can explain it aloud without looking.</p>
+    
+      <h3 class="label">4.1 Introduction to Time Series</h3>
+      <ul class="checklist">
+        <li>Time series observations are chronologically ordered and temporally dependent; never shuffle them.</li><li>Decompose mental models into four components: Trend (T), Seasonality (S), Cyclical (C), and Residual noise (R).</li><li>Always parse timestamps into a sorted DatetimeIndex and run asfreq() to surface missing periods.</li>
+        <li>Memory trick: Never randomly shuffle time series when splitting train and test.</li>
+      </ul>
+      <h3 class="label">4.2 Trends &amp; Stationarity</h3>
+      <ul class="checklist">
+        <li>Weak stationarity requires constant mean, constant variance, and lag-dependent autocovariance.</li><li>In the ADF test, p-value &lt; 0.05 rejects the unit root null hypothesis, confirming stationarity.</li><li>Stabilize growing variance first (log transform), then remove trend mean (differencing d = 1).</li>
+        <li>Memory trick: ADF p &lt; 0.05 = stationary! Fix trend with diff(), growing spread with log().</li>
+      </ul>
+      <h3 class="label">4.3 Moving Averages (SMA, EMA)</h3>
+      <ul class="checklist">
+        <li>SMA weights the last k observations equally (1/k) and lags by (k - 1)/2 steps.</li><li>EMA assigns exponentially decaying weights α(1 - α)^j, avoiding abrupt drop-off artifacts.</li><li>Convert span to α with α = 2 / (span + 1) and pass adjust=False for the recursive update.</li>
+        <li>Memory trick: SMA = equal weights (lags by (k−1)/2) · EMA = recent days matter more.</li>
+      </ul>
+      <h3 class="label">4.4 Exponential Smoothing</h3>
+      <ul class="checklist">
+        <li>SES (α) forecasts level only and produces flat multi-step projections.</li><li>Holt’s Linear Trend (α, β) tracks slope and projects ŷ_{t+h} = ℓ_t + h·b_t.</li><li>Holt-Winters (α, β, γ) adds additive or multiplicative seasonality of period m.</li>
+        <li>Memory trick: Level only → SES · +Trend → Holt · +Season → Holt-Winters.</li>
+      </ul>
+      <h3 class="label">4.5 Seasonality &amp; Cycle Analysis</h3>
+      <ul class="checklist">
+        <li>Choose Additive (T + S + R) for constant-height waves and Multiplicative (T × S × R) for level-proportional waves.</li><li>Normalize additive seasonal indices to sum to 0 and multiplicative indices to average to 1.</li><li>Seasonally adjusted series (Y − S or Y / S) expose true underlying growth without calendar distortion.</li>
+        <li>Memory trick: Constant wave height → Additive (T+S+R) · Growing funnel → Multiplicative (T×S×R).</li>
+      </ul>
+      <h3 class="label">4.6 Autocorrelation &amp; ACF/PACF Plots</h3>
+      <ul class="checklist">
+        <li>Sample ACF(k) measures total linear correlation between y_t and y_{t-k}; lag 0 is always 1.0.</li><li>PACF(k) removes intermediate lags 1..k−1 to expose direct dependence.</li><li>AR(p): ACF tails off, PACF cuts off at p. MA(q): ACF cuts off at q, PACF tails off.</li>
+        <li>Memory trick: PACF cuts off → AR(p) · ACF cuts off → MA(q) · Slow decay → difference first.</li>
+      </ul>
+  </section>
+
+  <section class="topic-section">
+    <h2 class="sheet-title">Practice Questions with Model Answers</h2>
+    <p class="body-text">Unit 4 — Time Series and Trend Analysis — attempt each question before reading its model-answer points.</p>
+    
+    <h3 class="label">Part A — Short Answers</h3>
+    
+      <div class="practice-q">
+        <div class="q">1. Define a time series. How does it differ from cross-sectional data?
+          <span class="meta">[3 marks · 4.1 Introduction to Time Series]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> A time series is a chronologically ordered sequence of observations indexed by time {y_t : t = 1, ..., T}.</p>
+        <ul><li>Temporal Dependence: Consecutive observations in a time series are autocorrelated and cannot be randomly shuffled.</li><li>Cross-Sectional Comparison: Cross-sectional data observes many entities at a single point in time (e.g., exam marks of 200 students today).</li><li>Examples: Hourly electricity load, daily closing stock prices, monthly rainfall totals.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">2. State the four fundamental components of a time series with one example each.
+          <span class="meta">[3 marks · 4.1 Introduction to Time Series]</span></div>
+        
+        <ul><li>Trend (T): Long-term upward or downward drift (e.g., rising annual smartphone adoption).</li><li>Seasonality (S): Fixed-period calendar-locked waves (e.g., weekend spikes in café sales, summer AC demand).</li><li>Cyclical (C): Variable-duration macro swings (e.g., 3–9 year economic boom/recession cycles).</li><li>Irregular / Residual (R): Unpredictable random shocks (e.g., sudden server outage or flash flood).</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">3. Why must random train_test_split(shuffle=True) NOT be used for time series forecasting?
+          <span class="meta">[3 marks · 4.1 Introduction to Time Series]</span></div>
+        
+        <ul><li>Look-Ahead Leakage: Random shuffling allows future observations to enter the training set while evaluating past points.</li><li>Inflated Metrics: Produces unrealistically high validation accuracy that collapses in real future deployment.</li><li>Correct Practice: Always perform chronological slicing (train strictly precedes test) or TimeSeriesSplit.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">4. State the three mathematical conditions for weak (covariance) stationarity.
+          <span class="meta">[3 marks · 4.2 Trends &amp; Stationarity]</span></div>
+        
+        <ul><li>Constant Mean: E[Y_t] = μ for all t (no trend or seasonal mean shifts).</li><li>Constant Finite Variance: Var(Y_t) = σ² &lt; ∞ for all t (homoscedastic spread).</li><li>Lag-Only Autocovariance: Cov(Y_t, Y_{t+k}) = γ_k depends solely on lag k, not calendar time t.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">5. State the null and alternative hypotheses of the Augmented Dickey-Fuller (ADF) test and its decision rule.
+          <span class="meta">[3 marks · 4.2 Trends &amp; Stationarity]</span></div>
+        
+        <ul><li>Null Hypothesis (H₀): The series has a unit root (non-stationary).</li><li>Alternative Hypothesis (H₁): The series does not have a unit root (stationary).</li><li>Decision Rule: If p-value &lt; 0.05 (and ADF statistic &lt; 5% critical value), reject H₀ and treat the series as stationary.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">6. Differentiate between a deterministic trend and a stochastic trend (random walk).
+          <span class="meta">[3 marks · 4.2 Trends &amp; Stationarity]</span></div>
+        
+        <ul><li>Deterministic Trend: Follows a fixed function of time (e.g., y_t = β₀ + β₁t + ε_t). Shocks are temporary; remove by detrending.</li><li>Stochastic Trend: Accumulates random shocks permanently (e.g., y_t = y_{t-1} + ε_t). Variance grows as t·σ²; remove by differencing Δy_t.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">7. Write the formula for a trailing Simple Moving Average SMA_t(k) and state its effective phase lag.
+          <span class="meta">[3 marks · 4.3 Moving Averages (SMA, EMA)]</span></div>
+        
+        <ul><li>Formula: SMA_t(k) = (1/k) · Σ_{i=0}^{k-1} y_{t-i}, assigning equal weight 1/k to the last k observations.</li><li>Phase Lag: Effective delay is (k − 1) / 2 time steps (e.g., a 7-day SMA lags by 3 days).</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">8. Convert a Pandas ewm(span=9, adjust=False) parameter into the EMA smoothing factor α and explain the meaning of α.
+          <span class="meta">[3 marks · 4.3 Moving Averages (SMA, EMA)]</span></div>
+        
+        <ul><li>Formula: α = 2 / (span + 1) = 2 / (9 + 1) = 0.20.</li><li>Interpretation: α ∈ (0, 1) controls weight on the newest observation. Larger α reacts faster to recent changes/noise; smaller α yields a smoother curve.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">9. Why must a centered moving average (center=True) NOT be used as a live forecasting feature?
+          <span class="meta">[3 marks · 4.3 Moving Averages (SMA, EMA)]</span></div>
+        
+        <ul><li>Future Data Leakage: A centered window reads observations y_{t+1}, y_{t+2}, ... that have not occurred yet at prediction time t.</li><li>Proper Use: Restrict center=True strictly to retrospective visualization and classical decomposition.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">10. Write the Simple Exponential Smoothing (SES) equation in both weighted-average and error-correction forms.
+          <span class="meta">[3 marks · 4.4 Exponential Smoothing]</span></div>
+        
+        <ul><li>Weighted-Average Form: ℓ_t = α·y_t + (1 − α)·ℓ_{t-1}.</li><li>Error-Correction Form: ℓ_t = ℓ_{t-1} + α·(y_t − ℓ_{t-1}), adjusting the prior level by α times the forecast error.</li><li>Multi-step Forecast: ŷ_{t+h|t} = ℓ_t (flat horizontal line for all h ≥ 1).</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">11. Why does Simple Exponential Smoothing under-forecast a steadily rising time series?
+          <span class="meta">[3 marks · 4.4 Exponential Smoothing]</span></div>
+        
+        <ul><li>Missing Trend State: SES tracks only the level ℓ_t and has no slope term b_t.</li><li>Flat Projection: Its multi-step forecast remains constant at the last level, falling further behind with every horizon step h.</li><li>Remedy: Use Holt’s Linear Trend method (Double Exponential Smoothing).</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">12. Match each smoothing parameter (α, β, γ) in Holt-Winters to the component it controls.
+          <span class="meta">[3 marks · 4.4 Exponential Smoothing]</span></div>
+        
+        <ul><li>α (alpha): Controls smoothing of the Level component (ℓ_t).</li><li>β (beta): Controls smoothing of the Trend / Slope component (b_t).</li><li>γ (gamma): Controls smoothing of the Seasonal component (s_t).</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">13. Distinguish between additive and multiplicative time series decomposition.
+          <span class="meta">[3 marks · 4.5 Seasonality &amp; Cycle Analysis]</span></div>
+        
+        <ul><li>Additive (Y_t = T_t + S_t + R_t): Used when seasonal swing amplitude stays roughly constant regardless of trend level; seasonal indices sum to 0.</li><li>Multiplicative (Y_t = T_t × S_t × R_t): Used when seasonal swings grow proportionally with the trend level; seasonal indices average to 1.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">14. What is a seasonally adjusted time series and how is it computed?
+          <span class="meta">[3 marks · 4.5 Seasonality &amp; Cycle Analysis]</span></div>
+        
+        <ul><li>Definition: The original series with recurring seasonal fluctuations removed so underlying trend-cycle and shocks become clear.</li><li>Additive: Y_t^SA = Y_t − S_t.</li><li>Multiplicative: Y_t^SA = Y_t / S_t.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">15. Write the formula for Seasonal Strength (F_S) and interpret a value close to 1.0.
+          <span class="meta">[3 marks · 4.5 Seasonality &amp; Cycle Analysis]</span></div>
+        
+        <ul><li>Formula: F_S = max(0, 1 − Var(R_t) / Var(S_t + R_t)).</li><li>Interpretation: F_S near 1.0 indicates very strong, dominant seasonality explaining almost all detrended variance; near 0 indicates negligible seasonality.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">16. Define sample autocorrelation ρ_k. Why is ρ₀ always equal to 1.0?
+          <span class="meta">[3 marks · 4.6 Autocorrelation &amp; ACF/PACF]</span></div>
+        
+        <ul><li>Definition: Sample autocorrelation ρ_k measures the linear correlation between y_t and its lagged copy y_{t-k}.</li><li>Lag 0: At k = 0, every observation is paired with itself (y_t vs. y_t), yielding perfect positive correlation ρ₀ = 1.0.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">17. For a white noise series of length n = 144, compute the approximate 95% ACF confidence band.
+          <span class="meta">[3 marks · 4.6 Autocorrelation &amp; ACF/PACF]</span></div>
+        
+        <ul><li>Formula: ±1.96 / √n.</li><li>Calculation: ±1.96 / √144 = ±1.96 / 12 ≈ ±0.163.</li><li>Interpretation: Spikes outside [−0.163, +0.163] at lags k ≥ 1 are statistically significant at the 5% level.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">18. Contrast the ACF and PACF signatures of an AR(p) process versus an MA(q) process.
+          <span class="meta">[3 marks · 4.6 Autocorrelation &amp; ACF/PACF]</span></div>
+        
+        <ul><li>AR(p): ACF decays gradually (geometrically or damped sine); PACF cuts off sharply after lag p.</li><li>MA(q): ACF cuts off sharply after lag q; PACF decays gradually.</li></ul>
+        
+        
+        
+      </div>
+    
+    <h3 class="label">Part B — Long Answers</h3>
+    
+      <div class="practice-q">
+        <div class="q">1. Hourly café sales over 4 hours are [10, 12, 14, 16] units and hourly temperature readings are [30, 32, 34, 36] °C. Resample both to a single 4-hour value, choosing the correct aggregation for each, and justify the choice.
+          <span class="meta">[5 marks · 4.1 Introduction to Time Series]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> Flow variables accumulate over time and are summed; stock/level variables are snapshots and are averaged (or taken last).</p>
+        <ul><li>Sales is a flow: total units sold in 4 hours = 10 + 12 + 14 + 16 = 52 units (resample with sum()).</li><li>Temperature is a stock/level: mean temperature = (30 + 32 + 34 + 36) / 4 = 33 °C (resample with mean(); last() = 36 °C if only the latest reading matters).</li><li>Summing temperature (132 °C) or averaging sales (13 units) would both be physically meaningless.</li><li>Rule: ask &quot;does the quantity accumulate over the interval?&quot; — yes → sum (sales, rainfall); no → mean/last (price, temperature, inventory).</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">2. For the daily series y = [100, 104, 103, 108, 112], construct the lag-1 feature column, state which rows are usable for training, and explain why shift(-1) would leak the future.
+          <span class="meta">[5 marks · 4.1 Introduction to Time Series]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> shift(1) pulls yesterday into today’s row; shift(-1) pulls tomorrow in — information unavailable at prediction time.</p>
+        <ul><li>lag_1 = y.shift(1) gives [NaN, 100, 104, 103, 108]: each row now carries the previous day’s value.</li><li>The first row has no lag (NaN) and must be dropped, leaving 4 usable training rows.</li><li>shift(-1) would give [104, 103, 108, 112, NaN] — tomorrow’s actual value as a feature, which cannot exist when forecasting today.</li><li>Leakage inflates validation scores and collapses in deployment; always use positive shifts only, then split chronologically.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">3. An ADF test on monthly revenue gives p = 0.32; after first differencing it gives p = 0.001. Interpret both results and state what series you would model.
+          <span class="meta">[5 marks · 4.2 Trends &amp; Stationarity]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> ADF null hypothesis is a unit root (non-stationary): large p keeps it, small p rejects it.</p>
+        <ul><li>Raw series: p = 0.32 &gt; 0.05, fail to reject H₀ — revenue behaves like a non-stationary series with a unit root/trend.</li><li>Differenced series: p = 0.001 &lt; 0.05, reject H₀ — month-to-month changes Δy_t are stationary.</li><li>Model the differenced series (e.g., ARIMA with d = 1), then integrate forecasts back to levels.</li><li>Caution: difference only until stationary; extra differencing induces a spurious −0.5 lag-1 autocorrelation (over-differencing).</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">4. For y = [100, 104, 103, 108, 112], compute the first differences and the approximate percentage changes using log differences. Why are log differences preferred for growing series?
+          <span class="meta">[5 marks · 4.2 Trends &amp; Stationarity]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> Differencing removes a stochastic trend; log differencing also stabilises variance and reads as percentage change.</p>
+        <ul><li>First differences Δy = [4, −1, 5, 4].</li><li>Log differences Δln(y) ≈ [+3.92%, −0.97%, +4.74%, +3.64%] (e.g., ln(104/100) = 0.0392).</li><li>For small changes Δln(y_t) ≈ (y_t − y_{t−1}) / y_{t−1}, i.e. the proportional growth rate.</li><li>Log first, then difference: converts multiplicative growth into additive changes with roughly constant variance, helping stationarity.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">5. Compute the trailing 3-day SMA for the series [12, 15, 14, 18, 20] wherever it is defined, and state the phase lag of this smoother.
+          <span class="meta">[5 marks · 4.3 Moving Averages (SMA, EMA)]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> A trailing k-day SMA averages the last k values equally and lags turning points by (k − 1)/2 steps.</p>
+        <ul><li>Day 3: (12 + 15 + 14) / 3 = 13.67.</li><li>Day 4: (15 + 14 + 18) / 3 = 15.67.</li><li>Day 5: (14 + 18 + 20) / 3 = 17.33. Days 1–2 are undefined (NaN) — the window is not yet full.</li><li>Phase lag = (k − 1) / 2 = 1 day: the SMA reacts to a level shift one day late, the price of its noise reduction.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">6. An EMA uses span = 4. Find α, write the weights on the three most recent observations, and explain how EMA memory differs from an SMA window.
+          <span class="meta">[5 marks · 4.3 Moving Averages (SMA, EMA)]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> EMA weights decay geometrically, α(1 − α)^j, giving infinite but fading memory in O(1) storage.</p>
+        <ul><li>α = 2 / (span + 1) = 2 / 5 = 0.40.</li><li>Weights: today α = 0.400, yesterday α(1 − α) = 0.240, two days ago α(1 − α)² = 0.144; the first three already sum to 0.784.</li><li>Unlike an SMA, which drops observations abruptly after k steps, EMA never fully forgets — weights just decay toward zero.</li><li>Larger α (smaller span) tracks recent changes faster but admits more noise; smaller α smooths more and lags more.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">7. Simple Exponential Smoothing has level ℓ = 50 and α = 0.3. New observations 58 and then 60 arrive. Update the level after each and give the 3-step-ahead forecast.
+          <span class="meta">[5 marks · 4.4 Exponential Smoothing]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> SES corrects the level by α times the forecast error; its multi-step forecast is flat at the final level.</p>
+        <ul><li>After y = 58: ℓ = 50 + 0.3 × (58 − 50) = 52.4.</li><li>After y = 60: ℓ = 52.4 + 0.3 × (60 − 52.4) = 52.4 + 2.28 = 54.68.</li><li>Forecasts ŷ_{t+1} = ŷ_{t+2} = ŷ_{t+3} = 54.68 — SES has no trend term, so the horizon path is horizontal.</li><li>If the series is genuinely rising, SES will systematically under-forecast; switch to Holt’s method.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">8. A Holt model ends with level ℓ = 100 and trend b = 3 per period. Give forecasts for h = 1, 2, 3, then repeat with damped trend φ = 0.8 and explain the difference.
+          <span class="meta">[5 marks · 4.4 Exponential Smoothing]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> Holt extrapolates ℓ + h·b; damping shrinks the trend contribution geometrically toward a flat asymptote.</p>
+        <ul><li>Undamped: ŷ = 100 + 3h → h = 1: 103, h = 2: 106, h = 3: 109.</li><li>Damped: ŷ = ℓ + (φ + φ² + ... + φ^h)·b → h = 1: 100 + 0.8×3 = 102.40; h = 2: 100 + 1.44×3 = 104.32; h = 3: 100 + 1.952×3 = 105.86.</li><li>Damping assumes trends fade rather than continue forever, avoiding unrealistic straight-line extrapolation at long horizons.</li><li>As h → ∞ the damped forecast approaches ℓ + φb/(1 − φ) = 100 + 12 = 112, a ceiling the undamped line blows past.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">9. Raw additive seasonal indices for four quarters are [−6, +2, +10, −4]. Normalise them, verify the constraint, and state the corresponding constraint for multiplicative indices.
+          <span class="meta">[5 marks · 4.5 Seasonality &amp; Cycle Analysis]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> Additive indices must sum to zero over a full cycle; subtract their mean from each to enforce it.</p>
+        <ul><li>Raw sum = −6 + 2 + 10 − 4 = +2, mean = +0.5 — seasonality would add +2 net per year, stealing from the trend.</li><li>Normalised indices = raw − 0.5 = [−6.5, +1.5, +9.5, −4.5].</li><li>Check: −6.5 + 1.5 + 9.5 − 4.5 = 0 ✓ — over a full year seasonality contributes nothing net.</li><li>Multiplicative analogue: indices must average to 1 (sum to m), e.g. 1.20 means 20% above trend.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">10. August sales are 124 with seasonal index +18; September sales are 103 with seasonal index −6 (additive). Compare raw and seasonally adjusted month-to-month change and interpret.
+          <span class="meta">[5 marks · 4.5 Seasonality &amp; Cycle Analysis]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> Seasonal adjustment (Y − S) removes the calendar effect so underlying growth can be compared fairly.</p>
+        <ul><li>Raw change: (103 − 124) / 124 = −16.9% — looks like a collapse.</li><li>Adjusted values: August 124 − 18 = 106; September 103 − (−6) = 109.</li><li>Adjusted change: (109 − 106) / 106 = +2.8% — the business actually grew.</li><li>Most of the raw drop was the predictable end-of-summer seasonal dip, not lost demand; decisions should use adjusted figures.</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">11. An AR(1) process has φ = 0.8. Compute its theoretical ACF at lags 1–4, describe its PACF, and state how you would recognise this process from sample plots.
+          <span class="meta">[5 marks · 4.6 Autocorrelation &amp; ACF/PACF]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> AR(1) autocorrelation decays geometrically as ρ_k = φ^k while the PACF cuts off after lag 1.</p>
+        <ul><li>ρ₁ = 0.8, ρ₂ = 0.8² = 0.64, ρ₃ = 0.8³ = 0.512, ρ₄ = 0.8⁴ ≈ 0.410.</li><li>PACF: φ₁₁ = 0.8 at lag 1, then ≈ 0 for all lags ≥ 2 — lag 2 acts only through lag 1.</li><li>Recognition: ACF tailing off smoothly + single PACF spike ⇒ AR(1).</li><li>Memory half-life: ρ_k falls below 0.5 by lag 3–4, so shocks fade within a few periods (unlike a random walk).</li></ul>
+        
+        
+        
+      </div>
+      <div class="practice-q">
+        <div class="q">12. Residuals from a fitted model (n = 100) have r₁ = 0.30 and r₂ = 0.10. Compute the Ljung–Box Q statistic for h = 2 and test at the 5% level (χ²₂ critical value 5.99).
+          <span class="meta">[5 marks · 4.6 Autocorrelation &amp; ACF/PACF]</span></div>
+        <p class="body-text" style="margin:3pt 0 0;"><span class="answer-label">Model answer:</span> Ljung–Box Q aggregates squared residual autocorrelations; for residuals, failing to reject white noise is the goal.</p>
+        <ul><li>Q = n(n + 2) · [r₁²/(n − 1) + r₂²/(n − 2)] = 100 × 102 × [0.09/99 + 0.01/98].</li><li>Q = 10200 × (0.000909 + 0.000102) = 10200 × 0.001011 ≈ 10.31.</li><li>Q = 10.31 &gt; 5.99, so reject H₀ (white noise) at 5% — significant autocorrelation remains in the residuals.</li><li>The model has left predictable structure unexploited (mainly lag 1); add an AR/MA term and re-check until p &gt; 0.05.</li></ul>
+        
+        
+        
+      </div>
+    
+      <h3 class="label">Part C — Case / Application Questions (attempt in writing)</h3>
+      <ul class="dd-list"><li><strong>1.</strong> Explain the complete workflow of preparing a raw time series dataset for analysis in Python. Cover DatetimeIndex parsing, missing timestamp detection, resampling (flow vs. stock metrics), lag/diff feature engineering, and leakage-free chronological splitting. <span class="meta">[14 marks · 4.1 Introduction to Time Series]</span></li><li><strong>2.</strong> What is stationarity and why is it essential for classical time series modeling? Explain the Augmented Dickey-Fuller (ADF) test, spurious correlation, and the step-by-step transformation pipeline (log transform + differencing) to stationarize a growing seasonal series. <span class="meta">[14 marks · 4.2 Trends &amp; Stationarity]</span></li><li><strong>3.</strong> Given the 6-day demand series [40, 44, 42, 48, 50, 46], calculate (a) the trailing 3-day SMA for days 3–6, (b) the recursive EMA with α = 0.5 initialized at y₁ = 40, and (c) evaluate one-step-ahead MAE and RMSE for both methods. Discuss the smoothness-vs-lag tradeoff. <span class="meta">[14 marks · 4.3 Moving Averages (SMA, EMA)]</span></li><li><strong>4.</strong> Compare Simple Exponential Smoothing (SES), Holt’s Linear Trend, and Holt-Winters Triple Exponential Smoothing. Write the update and h-step forecast equations for each, and demonstrate how to select and fit the right model in Python. <span class="meta">[14 marks · 4.4 Exponential Smoothing]</span></li><li><strong>5.</strong> Describe the classical time series decomposition algorithm step by step for both additive and multiplicative models. Explain why a 2×m centered moving average is needed for even periods, contrast classical decomposition with STL, and explain Trend/Seasonal strength metrics. <span class="meta">[14 marks · 4.5 Seasonality &amp; Cycle Analysis]</span></li><li><strong>6.</strong> Explain Autocorrelation (ACF) and Partial Autocorrelation (PACF) with their mathematical definitions and confidence bands. Show how to use ACF/PACF correlograms to diagnose white noise, random walks, AR(p), MA(q), and seasonal periodicity, and how the Ljung-Box test validates model residuals. <span class="meta">[14 marks · 4.6 Autocorrelation &amp; ACF/PACF]</span></li></ul>
+  </section>
+</body>
+</html>

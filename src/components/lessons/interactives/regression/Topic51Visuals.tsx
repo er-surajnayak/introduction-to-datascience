@@ -218,7 +218,7 @@ function Scatter({
         </text>
       ))}
       <text x={(padL + W - padR) / 2} y={H - 4} fill={C.muted} fontSize={10.5} textAnchor="middle">{xLabel}</text>
-      <text x={12} y={padT + 2} fill={C.muted} fontSize={10.5}>marks y ↑</text>
+      <text x={12} y={Math.max(11, padT - 6)} fill={C.muted} fontSize={10.5}>marks y ↑</text>
       <g clipPath={`url(#clip-${uid})`}>
         {squares && ys.map((y, i) => {
           const side = Math.abs(y - preds[i]) * yPx;
@@ -255,8 +255,8 @@ function Scatter({
         ))}
       </g>
       {optimum && (
-        <text x={W - padR - 4} y={Math.max(padT + 12, sy(B0 + B1 * xmax) - 8)}
-          fill={C.emerald} fontSize={10.5} textAnchor="end" fontFamily={C.mono}>{optimumLabel}</text>
+        <text x={W - padR - 8} y={Math.max(12, Math.min(padT - 6, sy(B0 + B1 * xmax) - 10))}
+          fill={C.emerald} fontSize={10} textAnchor="end" fontFamily={C.mono}>{optimumLabel}</text>
       )}
     </svg>
   );

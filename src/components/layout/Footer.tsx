@@ -120,9 +120,9 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#quick-access" style={{ color: 'var(--ds-text-secondary)' }}>
-                  Quiz Arena <Tag size="sm" type="cool-gray">Soon</Tag>
-                </a>
+                <Link href="/quiz-arena" style={{ color: 'var(--ds-text-secondary)', textDecoration: 'none' }}>
+                  Quiz Arena <Tag size="sm" type="cyan">Live</Tag>
+                </Link>
               </li>
               <li>
                 <Link href="/ask-di" style={{ color: 'var(--ds-text-secondary)', textDecoration: 'none' }}>
@@ -130,9 +130,9 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#quick-access" style={{ color: 'var(--ds-text-secondary)' }}>
-                  Real-World Tasks <Tag size="sm" type="cool-gray">Soon</Tag>
-                </a>
+                <Link href="/real-world-tasks" style={{ color: 'var(--ds-text-secondary)', textDecoration: 'none' }}>
+                  Real-World Tasks <Tag size="sm" type="cyan">Live</Tag>
+                </Link>
               </li>
             </ul>
           </div>

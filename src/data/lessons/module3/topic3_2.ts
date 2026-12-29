@@ -32,33 +32,18 @@ export const topic3_2: LessonContent = {
     'Matplotlib Preview',
   ],
   objectives: [
-    'Explain the central EDA axiom: "Statistics summarize the numbers. Distributions reveal how the numbers behave."',
-    'Differentiate why datasets with identical means and standard deviations can exhibit radically divergent patterns.',
-    'Deconstruct the 4 foundational pillars of any distribution: Center, Spread, Shape, and Unusual Observations.',
-    'Construct and interpret Frequency and Relative Frequency tables for discrete and continuous observations.',
-    'Explain class intervals, bin boundaries, bin widths, and why continuous grouping requires unambiguous interval conventions.',
-    'Distinguish between Histograms (continuous numerical intervals, adjacent touching bins) and Bar Charts (discrete categorical bins).',
-    'Demonstrate how altering histogram bin widths changes visual interpretation without altering underlying raw observations.',
-    'Identify and categorize core distribution shapes: Symmetric, Right-Skewed, Left-Skewed, Uniform, Unimodal, Bimodal, and Multimodal.',
-    'Quantify and interpret Skewness as directional tail asymmetry, explaining why mean > median is a tendency rather than an absolute rule.',
-    'Analyze Peaks and Modality to formulate data-generating hypotheses (e.g., investigating mixed cohorts without assuming proof of two populations).',
-    'Contrast an isolated outlier from an inherently long-tailed distribution, establishing that extreme observations should not be blindly deleted.',
-    'Distinguish between Empirical Distributions (observed sample data) and Theoretical Distributions (mathematical probability models).',
-    'Develop rigorous intuition for the Normal Distribution: symmetry, mean-median-mode coincidence, unit area, and the 68–95–99.7 rule.',
-    'Compute and interpret Cumulative Frequency and ogive step curves to answer threshold queries ("How many fall at or below X?").',
-    'Write runnable Python (NumPy, Pandas, Matplotlib) scripts to compute frequencies and generate production histograms.',
-    'Solve real-world diagnostic case studies across exams, tech salaries, food delivery latency, and web traffic spikes.',
-    'Complete the Campus Placement Mystery capstone challenge by auditing claims made by an institution.',
-    'Prepare for Topic 3.3: Data Visualization using Matplotlib & Seaborn.',
+    'Read any distribution by center, spread, shape, and unusual values.',
+    'Build frequency, relative-frequency, and cumulative-frequency tables; proportions sum to one.',
+    'Choose histogram bins deliberately; distinguish histograms from categorical bar charts.',
+    'Classify symmetry, skew direction, uniformity, and modality from distribution shape.',
+    'Quantify skewness and kurtosis; treat mean–median ordering as tendency, not law.',
+    'Apply normal-curve intuition: symmetry, unit area, and 68–95–99.7 rule.',
   ],
   hook: {
     title: 'The Mystery of Two Classrooms: Same Average, Completely Different Realities',
-    story:
-      'Imagine two engineering sections, Class A and Class B, take the exact same Midterm Examination in Data Science. The department head proudly announces: "Both classrooms performed at an identical average of 50.0 marks!" Hearing this, parents and administrators assume the two sections performed identically. But when you inspect the raw score sheets, a startling revelation emerges. In Class A, students scored [45, 47, 49, 50, 50, 51, 53, 55]—every single student hovered tightly between 45 and 55. In Class B, students scored [10, 20, 30, 40, 60, 70, 80, 90]—half the class failed miserably while the other half scored near perfection. Both classes share a mean of 50.0, but their educational realities are worlds apart. Summary statistics told you where the center was; the distribution revealed how the numbers actually behaved.',
-    analogy:
-      'Imagine a scout reporting that the average depth of a river is 3 feet. A traveler who cannot swim steps into the water and drowns, because the river is 6 inches deep across 95% of its width, but contains a sudden 25-foot trench in the middle. The average was mathematically accurate (3 feet), but the distribution of depth was life-critical. In data science, relying solely on an average without inspecting the distribution is like wading into an uncharted river based on its mean depth.',
-    realWorldImpact:
-      'In tech infrastructure, a cloud engineering team tracks server response latency. If the average response time is reported as 120 ms, everything seems healthy. However, plotting the distribution reveals a severe right skew: 98% of queries finish in 25 ms, while 2% encounter a database lock and take 4,800 ms (nearly 5 seconds). The average concealed the fact that 20,000 customers every hour were experiencing intolerable frozen screens. Distributions reveal what averages hide.',
+    story: 'Two sections take the same midterm and both average exactly 50.0 marks. Class A scored [45, 47, 49, 50, 50, 51, 53, 55] — everyone clustered tightly. Class B scored [10, 20, 30, 40, 60, 70, 80, 90] — half failed, half excelled. Same mean, opposite realities: the average located the center, but only the distribution revealed how the numbers behaved.',
+    analogy: 'A scout reports a river averaging 3 feet deep. A non-swimmer wades in and drowns: it is 6 inches deep across most of its width, with one sudden 25-foot trench. The average was accurate; the distribution was life-critical.',
+    realWorldImpact: 'A team reports mean latency 120 ms and declares the service healthy. The distribution is right-skewed: 98% of queries finish in 25 ms, but 2% hit a database lock and take 4,800 ms — thousands of frozen screens hidden inside one average.',
   },
   coreConcept: {
     headline: 'Statistics Summarize the Numbers. Distributions Reveal How the Numbers Behave.',
@@ -90,54 +75,7 @@ export const topic3_2: LessonContent = {
   interactiveType: 'distribution-lab',
   technicalExplanation: {
     title: 'Mathematical Rigor, Binning Mechanics, Shape Diagnostics, and Theoretical Density',
-    deepDive:
-      '1. What Is a Distribution?\n' +
-      'A distribution maps every possible value (or interval of values) of a random variable to its corresponding count or probability of occurrence.\n\n' +
-      '2. Frequency & Relative Frequency:\n' +
-      '• Frequency (f_i): The absolute count of times a specific value x_i occurs in sample S = {x_1, x_2, ..., x_n}.\n' +
-      '• Relative Frequency (rf_i = f_i / n): The empirical proportion of observations belonging to value x_i, where 0 ≤ rf_i ≤ 1 and Σ rf_i = 1.0 (100%).\n' +
-      'Example: In S = [60, 70, 70, 80, 80, 80, 90], n = 7.\n' +
-      'Value 80 appears 3 times. Frequency = 3. Relative Frequency = 3/7 ≈ 0.4286 (42.86%).\n\n' +
-      '3. Grouped Frequency Distributions & Binning:\n' +
-      'When working with large continuous datasets, listing distinct values produces a sparse, noisy table. We partition the domain [min, max] into k contiguous class intervals or bins: [b_0, b_1), [b_1, b_2), ..., [b_{k-1}, b_k].\n' +
-      '• Bin Width w = (max - min) / k for uniform bins.\n' +
-      '• Boundary Rule: A single documented convention must be applied (typically left-closed, right-open [a, b), with the final bin [a, b] inclusive of the maximum value) so that every observation belongs to exactly one bin.\n\n' +
-      '4. Histograms vs. Bar Charts:\n' +
-      '• Histogram: Represents the frequency distribution of a continuous numerical variable. The horizontal axis represents ordered numeric intervals; adjacent rectangles touch because the numerical space is continuous.\n' +
-      '• Bar Chart: Compares discrete, unordered categorical groups (e.g., Department, City). Bars have deliberate spaces between them because categories do not form a continuous metric continuum.\n' +
-      '• Frequency vs Density: For equal bin widths, bar height directly represents frequency. For unequal bin widths, bar height must represent frequency density = (Relative Frequency / Bin Width), ensuring that rectangle area represents probability.\n\n' +
-      '5. Distribution Shapes & Modality:\n' +
-      '• Symmetric: Balanced evenly on both sides of the center. Mean ≈ Median ≈ Mode.\n' +
-      '• Right-Skewed (Positive Skew): Bulk of observations are low, with a prolonged right tail stretching toward extreme high values. Tail pulls the Mean > Median.\n' +
-      '• Left-Skewed (Negative Skew): Bulk of observations are high, with an extended left tail stretching toward extreme low values. Tail pulls the Mean < Median.\n' +
-      '• Uniform: Approximately equal frequency across all intervals. Flat profile.\n' +
-      '• Modality: Unimodal (one dominant peak), Bimodal (two distinct prominent peaks), Multimodal (multiple peaks). Two peaks suggest a hypothesis of two mixed sub-populations, but do not prove it.\n\n' +
-      '6. Quantifying Skewness:\n' +
-      '• Directional Rule: Skewness describes where the tail stretches, not where the peak sits.\n' +
-      '• Fisher-Pearson Standardized Moment Coefficient:\n' +
-      '  G_1 = [n / ((n - 1)(n - 2))] × Σ [(x_i - x̄) / s]³\n' +
-      '  - G_1 > 0: Right-skewed (positive)\n' +
-      '  - G_1 < 0: Left-skewed (negative)\n' +
-      '  - G_1 ≈ 0: Near-zero skewness (approx. symmetric)\n\n' +
-      '7. Outliers vs. Long Tails:\n' +
-      '• An Outlier is an individual observation that appears atypical under a diagnostic rule (e.g., Tukey 1.5×IQR fence).\n' +
-      '• A Long Tail is an inherent structural property of the distribution where extreme values naturally occur with decreasing, non-zero probability (e.g., Power law, Pareto, Exponential).\n' +
-      '• Outlier detection does not equate to automatic deletion; genuine extreme phenomena (e.g., unicorn startup valuation, earthquake intensity) must be modeled, not erased.\n\n' +
-      '8. Empirical vs. Theoretical Distributions:\n' +
-      '• Empirical Distribution: Constructed strictly from observed, sampled real-world data points.\n' +
-      '• Theoretical Distribution: A clean mathematical probability model defined by an analytical equation with fixed parameters (e.g., Normal Distribution N(μ, σ²)).\n\n' +
-      '9. The Normal Distribution (Gaussian Curve):\n' +
-      'Probability Density Function: f(x) = [1 / (σ√(2π))] × exp[-0.5 × ((x - μ) / σ)²]\n' +
-      '• Perfect symmetry around μ.\n' +
-      '• Mean = Median = Mode at x = μ.\n' +
-      '• Total area under the density curve is strictly 1.0.\n' +
-      '• The 68–95–99.7 Empirical Rule:\n' +
-      '  - Approx. 68.27% of observations fall within μ ± 1σ.\n' +
-      '  - Approx. 95.45% of observations fall within μ ± 2σ.\n' +
-      '  - Approx. 99.73% of observations fall within μ ± 3σ.\n\n' +
-      '10. Cumulative Frequency:\n' +
-      'Counts the total number of observations at or below a specified threshold X: F(X) = Σ_{x_i ≤ X} f_i.\n' +
-      'Forms a monotonically non-decreasing ogive/step curve, terminating strictly at sample size n.',
+    deepDive: '1. A distribution is the full anatomy, not one number.\n• Four pillars: center, spread, shape, unusual values\n• Classes A and B both average 50.0, yet sample SDs are 3.16 vs 29.28\n• Statistics summarise numbers; distributions reveal how numbers behave\n\n2. Frequency, relative frequency, binning.\n• Frequency fᵢ counts occurrences; relative frequency rfᵢ = fᵢ/n sums to 1.0 — 80 is 3/7 ≈ 42.86% of [60, 70, 70, 80, 80, 80, 90]\n• Continuous data groups into k bins, width w = (max − min)/k, conventionally [a, b), last bin closed\n• Changing bin width changes the picture, never the data; unequal widths must plot density so area stays honest\n\n3. Histogram vs bar chart.\n• Histogram: continuous intervals, bars touch because the axis is a continuum\n• Bar chart: discrete categories with gaps — no numeric between\n• Too few bins hide structure, too many invent noise; check neighbouring counts\n\n4. Shape and modality: name the tail, count peaks.\n• Symmetric: mean ≈ median ≈ mode. Uniform: near-equal frequency, flat profile\n• Right-skewed: bulk low, long right tail, mean typically above median; left-skewed mirrors it\n• Unimodal/bimodal/multimodal count peaks; two peaks suggest mixed subgroups — hypothesis, not proof\n\n5. Skewness and kurtosis: measuring shape.\n• Fisher–Pearson G₁ = [n/((n−1)(n−2))]·Σ[(xᵢ−x̄)/s]³; sign gives tail direction, ≈0 near-symmetric\n• Marks [45…95]: skewness +0.65 (mean 65.5 > median 62.5); symmetric Class A: 0.00\n• Excess kurtosis: tail weight vs normal — 0 normal-like, positive heavier, negative flatter\n• Marks +0.24, Class A −0.05; SciPy bias=False matches Pandas .skew()/.kurt()\n\n6. Outliers, long tails, empirical vs theoretical.\n• Outlier: one atypical point (Tukey fence). Long tail: structural, extremes expected, decaying smoothly\n• Investigate flagged extremes, never blindly delete genuine rare events\n• Empirical distributions come from samples; theoretical ones are equations, like Normal N(μ, σ²)\n\n7. Normal curve and cumulative frequency.\n• f(x) = [1/(σ√(2π))]·exp(−½((x−μ)/σ)²): symmetric, mean = median = mode, area 1.0\n• Empirical rule: 68.27% within μ±1σ, 95.45% within μ±2σ, 99.73% within μ±3σ\n• z = (x−μ)/σ standardises position: mark 95 is z = +1.97, ≈97.5th normal percentile\n• Cumulative F(X) counts observations ≤ X: non-decreasing ogive ending at n\n\nRaw values → frequency table → bins/histogram → shape, skew, modality → outlier vs tail → normal model → threshold answers',
     bulletPoints: [
       'Statistics summarize the numbers; distributions reveal how those numbers are arranged.',
       'A distribution is fully characterized by 4 dimensions: Center, Spread, Shape, and Unusual Values.',
@@ -246,6 +184,79 @@ Frequency Distribution Table:
 75          1            0.1         8
 80          1            0.1         9
 95          1            0.1        10`,
+    },
+    {
+      title: 'Quantifying Shape: Skewness and Excess Kurtosis with SciPy and Pandas',
+      description:
+        'Measure tail direction and tail weight on the Example 1 marks, contrasted with symmetric Class A.',
+      language: 'python',
+      code: `import numpy as np
+import pandas as pd
+from scipy import stats
+
+# Same 10 marks as Example 1, plus the tight symmetric Class A
+marks = np.array([45, 50, 55, 60, 60, 65, 70, 75, 80, 95], dtype=float)
+class_a = np.array([45, 47, 49, 50, 50, 51, 53, 55], dtype=float)
+
+# bias=False applies the sample correction (matches pandas .skew()/.kurt())
+print(f"marks:   mean = {marks.mean():.1f}, median = {np.median(marks):.1f}")
+print(f"marks:   skewness = {stats.skew(marks, bias=False):+.3f} (right tail)")
+print(f"marks:   excess kurtosis = {stats.kurtosis(marks, bias=False):+.3f}")
+print(f"pandas:  skew = {pd.Series(marks).skew():+.3f}, kurt = {pd.Series(marks).kurt():+.3f}")
+print(f"Class A: skewness = {stats.skew(class_a, bias=False):+.3f} (symmetric)")
+print(f"Class A: excess kurtosis = {stats.kurtosis(class_a, bias=False):+.3f}")`,
+      lineExplanations: [
+        { line: 6, text: 'Reuse the 10 marks from Example 1 so shape numbers connect to the earlier mean 65.5 and median 62.5.' },
+        { line: 7, text: 'Class A from the hook is perfectly symmetric around 50 — the zero-skewness reference case.' },
+        { line: 10, text: 'stats.skew with bias=False applies the Fisher–Pearson sample correction: +0.653 confirms the right tail.' },
+        { line: 11, text: 'Excess kurtosis +0.235 means slightly heavier tails than a normal curve (which scores 0).' },
+        { line: 12, text: 'Pandas .skew() and .kurt() use the same sample corrections, so they must agree with SciPy exactly.' },
+        { line: 13, text: 'Symmetric data gives skewness +0.000; Class A excess kurtosis −0.052 is flatter than normal.' },
+      ],
+      output: `marks:   mean = 65.5, median = 62.5
+marks:   skewness = +0.653 (right tail)
+marks:   excess kurtosis = +0.235
+pandas:  skew = +0.653, kurt = +0.235
+Class A: skewness = +0.000 (symmetric)
+Class A: excess kurtosis = -0.052`,
+    },
+    {
+      title: 'Empirical Rule and z-Scores: Where Does the Top Mark Sit?',
+      description:
+        'Check the 68–95–99.7 rule on the observed marks, then standardise 95 into a z-score and normal percentile.',
+      language: 'python',
+      code: `import numpy as np
+from scipy import stats
+
+marks = np.array([45, 50, 55, 60, 60, 65, 70, 75, 80, 95], dtype=float)
+mean, sd = marks.mean(), marks.std(ddof=1)   # 65.5, sample SD 14.99
+
+# Empirical rule check on the observed sample
+for k in (1, 2):
+    inside = np.sum(np.abs(marks - mean) <= k * sd)
+    print(f"within {k} SD: {inside}/10 = {inside / 10:.0%}")
+
+# z-score: how many SDs above the mean is the top mark, 95?
+z_top = (95 - mean) / sd
+print(f"z(95) = {z_top:+.2f} -> normal percentile {stats.norm.cdf(z_top):.1%}")
+
+# Theoretical normal areas behind the 68-95-99.7 rule
+for k in (1, 2, 3):
+    area = stats.norm.cdf(k) - stats.norm.cdf(-k)
+    print(f"P(|Z| <= {k}) = {area:.2%}")`,
+      lineExplanations: [
+        { line: 5, text: 'Sample mean 65.5 and sample SD 14.99 (ddof=1) — the same figures Example 1 printed.' },
+        { line: 8, text: 'Count marks within k SDs of the mean: 7/10 within 1 SD, all 10 within 2 SDs.' },
+        { line: 12, text: 'z = (95 − 65.5)/14.99 = +1.97: the top mark sits almost 2 SDs above the mean.' },
+        { line: 13, text: 'stats.norm.cdf converts z to a normal percentile: +1.97 is about the 97.5th percentile.' },
+        { line: 16, text: 'Theoretical normal areas 68.27%, 95.45%, 99.73% — the empirical rule, computed exactly.' },
+      ],
+      output: `within 1 SD: 7/10 = 70%
+within 2 SD: 10/10 = 100%
+z(95) = +1.97 -> normal percentile 97.5%
+P(|Z| <= 1) = 68.27%
+P(|Z| <= 2) = 95.45%
+P(|Z| <= 3) = 99.73%`,
     },
   ],
   commonMistakes: [

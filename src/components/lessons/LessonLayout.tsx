@@ -380,6 +380,8 @@ import { T53Early1, T53Early2, T53Mid1, T53Mid2, T53MainLab, T53Mid3, T53Mid4, T
 import { TrainTestSplitAnimator, PolynomialOverfitLab, TrainTestCurveCrossingLab, BiasVarianceDartboardLab, BiasVarianceDecompLab, KFoldRotationLab, DataLeakageTrapLab, LearningCurveSimulator, RegularizationShrinkageLab, OverfitDetectiveChecklist } from './interactives/module5/Topic54Visuals';
 import { PredictionLineBuilder, ResidualAnatomyVisualizer, ResidualMorphGallery, NormalityQQPlotLab, LeverageAndOutlierLab, RSquaredDecompositionLab, AdjRSquaredPenaltyLab, CoefficientInterpreterLab, ConfidenceVsPredictionBandLab, ErrorMetricsComparatorLab } from './interactives/module5/Topic55Visuals';
 import { SklearnApiLifecycleLab, XyShapeValidatorLab, FitTransformVsTransformLab, PipelineAssemblerLab, ColumnTransformerRouterLab, EstimatorSwapLab, HyperparameterGridExplorer, ModelPersistenceFlowLab, ScoringMetricsSwitchLab, SklearnEstimatorCheatSheet } from './interactives/module5/Topic56Visuals';
+// Module 2 Visual Summaries
+import { Topic21Summary, Topic22Summary, Topic23Summary, Topic24Summary, Topic25Summary, Topic26Summary, Topic27Summary } from './interactives/module2/TopicSummaries';
 
 export function LessonLayout({ lesson }: { lesson: LessonContent }) {
   const pathname = usePathname();
@@ -1092,6 +1094,14 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic3_4 && <CorrelationTopicSummary />}
 
             <TopicSummary lesson={lesson} />
+            {/* Module 2 Visual Summaries */}
+            {isTopic2_1 && <Topic21Summary />}
+            {isTopic2_2 && <Topic22Summary />}
+            {isTopic2_3 && <Topic23Summary />}
+            {isTopic2_4 && <Topic24Summary />}
+            {isTopic2_5 && <Topic25Summary />}
+            {isTopic2_6 && <Topic26Summary />}
+            {isTopic2_7 && <Topic27Summary />}
 
             {/* Topics 3.5-3.11 Visual Summaries */}
             {isTopic3_5 && <T35Summary />}

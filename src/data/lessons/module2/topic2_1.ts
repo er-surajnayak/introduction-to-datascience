@@ -11,27 +11,21 @@ export const topic2_1: LessonContent = {
   difficulty: 'Intermediate',
   tags: ['APIs', 'REST', 'Requests', 'JSON', 'Endpoints', 'Data Streams', 'Streaming vs Batch', 'Data Ingestion'],
   objectives: [
-    'Explain what an API is and why it is the primary engine for real-world automated data collection.',
-    'Master the Request-Response lifecycle and the client-server interaction model.',
-    'Identify what an API endpoint is and how URL paths expose specific resources.',
-    'Understand the HTTP GET method and why it is the dominant method for Data Science ingestion.',
-    'Construct and interpret query parameters to request targeted subsets of data.',
-    'Recognize JSON as the universal structured data exchange format and inspect keys, values, and types.',
-    'Translate external API responses into native Python dictionaries using requests.get() and .json().',
-    'Aggregate multiple individual API responses into structured multi-row datasets for analysis.',
-    'Diagnose essential HTTP status codes (200, 400, 401, 404, 429, 500) and handle failures gracefully.',
-    'Understand API authentication and strictly protect secret API keys from public exposure.',
-    'Distinguish between discrete batch processing and continuous, real-time data streams.',
-    'Compare official APIs with Web Scraping to choose the most reliable data collection strategy.',
+    'Explain APIs as the standard engine for automated, real-world data collection.',
+    'Trace the request–response lifecycle: client, endpoint, query parameters, JSON payload.',
+    'Use HTTP GET with requests.get() and .json() to build Python datasets.',
+    'Diagnose status codes 200, 400, 401, 404, 429, 500; handle failures gracefully.',
+    'Protect API keys via environment variables; never commit secrets to GitHub.',
+    'Contrast batch vs streaming ingestion, and official APIs vs web scraping.',
   ],
   hook: {
     title: 'When Your Weather App Shows 28°C, Did Someone Manually Type It In?',
     story:
-      'Imagine waking up on a cloudy morning. You tap your weather app and immediately see: "28°C, 72% Humidity, Belagavi". Did a meteorologist sit at a desk and manually type that number into millions of smartphone screens before sunrise? Of course not. Your weather app sent an automated electronic message across the web to a remote meteorological server, requested the latest sensor telemetry for your location, received a structured data payload back in 40 milliseconds, and displayed it. In Module 1, you learned how to manipulate variables, loops, functions, and NumPy arrays on your local computer. But in the real world, data does not originate inside your computer—it resides in databases, cloud services, satellites, and sensors scattered across the globe. Before you can clean, transform, or analyze data, you have to collect it. That is where APIs enter the story.',
+      'You tap your weather app and instantly see "28°C, 72% humidity, Belagavi". No meteorologist typed that into millions of phones before sunrise: the app sent an automated request to a remote weather server, asked for the latest sensor readings for your location, and got a structured payload back in about 40 milliseconds. Module 1 manipulated data already on your computer — real data lives elsewhere, so collecting it is step one.',
     analogy:
-      'Think of an API like a professional waiter in a busy restaurant. You (the client application) sit at a dining table. You cannot walk directly into the kitchen (the private database and server) to forage through the refrigerators or fiddle with the stove. Instead, you look at the menu (the API documentation), pick what you want, and give your order to the waiter (the API). The waiter carries your specific request into the kitchen, the chefs prepare your meal (data retrieval and computation), and the waiter carries the finished plate (the JSON response) back to your table. The waiter is not the kitchen, not the chef, and not the food—the waiter is the standardized communication interface.',
+      'An API is a waiter in a restaurant. You (the client) cannot enter the kitchen (the private database); you read the menu (documentation), order via the waiter (the API), and receive the plate (the JSON response) — the waiter is the interface.',
     realWorldImpact:
-      'Over 80% of enterprise data workflows rely on APIs. Financial algorithms query market APIs (Bloomberg, AlphaVantage) every millisecond; autonomous vehicle fleets stream telematics to cloud navigation APIs; e-commerce platforms ingest live inventory from logistics APIs; and AI systems consume training feeds via streaming endpoints. Understanding APIs connects your Python code to the living, breathing global internet.',
+      'Finance, vehicles, e-commerce and AI ingest live data via APIs — over 80% of enterprise workflows rely on them. APIs connect Python to the living internet.',
   },
   coreConcept: {
     headline: 'The Structured Bridge Between Remote Services and Python Data Pipelines',
@@ -64,7 +58,7 @@ export const topic2_1: LessonContent = {
   technicalExplanation: {
     title: 'The Architecture of Data Ingestion: Requests, JSON Payloads & Streaming Telemetry',
     deepDive:
-      'The foundational mental model of modern data collection follows an unbroken pipeline:\n\nQUESTION → API REQUEST → API SERVER → RESPONSE (JSON) → PYTHON DATA → DATASET → ANALYSIS\n\n1. The HTTP Request: When a Python script or client application queries an API, it issues an HTTP request across the network. The request includes a Uniform Resource Identifier (URI), an HTTP method (such as `GET` to retrieve data or `POST` to send data), optional request headers for authentication credentials, and optional query parameters.\n\n2. Endpoints: An API exposes specific resources at dedicated paths called endpoints. For example, a single weather service might expose `/v1/current` for real-time readings, `/v1/forecast` for multi-day predictions, and `/v1/air-quality` for pollution indices. Each endpoint acts as a distinct doorway.\n\n3. Query Parameters: Appended to the URL after a question mark `?`, query parameters filter and customize the request. In `https://api.example.com/weather?city=Belagavi&units=metric`, the server parses two parameters: `city="Belagavi"` and `units="metric"`.\n\n4. The HTTP Response & Status Codes: The server responds with metadata and a body. The three-digit status code immediately informs the client of the outcome:\n   • 200 OK: Request succeeded; data payload is attached in the response body.\n   • 400 Bad Request: The client sent malformed syntax or unrecognized parameters.\n   • 401 Unauthorized: The request lacks valid authentication credentials (e.g. missing API key).\n   • 404 Not Found: The requested endpoint URL or resource does not exist on the server.\n   • 429 Too Many Requests: The client exceeded rate limits; the server demands a backoff period.\n   • 500 Internal Server Error: The remote server crashed while trying to process the request.\n\n5. JSON to Python: The response body is almost universally serialized as JSON (JavaScript Object Notation). Using Python\'s `requests` library, invoking `response.json()` deserializes the text string directly into native Python dictionaries and lists. From there, standard key indexing like `data["temperature"]` allows immediate mathematical processing or conversion into Pandas DataFrames.\n\n6. Data Streams: Traditional analytics work with static, bounded files (like CSVs loaded from disk). However, many modern data sources—such as stock exchanges, IoT weather stations, and social media feeds—produce data continuously. A data stream is an infinite, unbounded sequence of data items delivered over time, requiring real-time consumption and rolling sliding-window aggregation.',
+      '1. The HTTP request: a structured question.\n• Client: your Python script. Server: the remote service holding the data\n• Request = method + URL + headers (authentication) + query parameters\n• GET retrieves without changing server state — the data-science default; POST sends data\n\n2. Endpoints: one doorway per resource.\n• /v1/current, /v1/forecast, /v1/air-quality — distinct paths, distinct resources\n• Query parameters filter the slice: ?city=Belagavi&units=metric\n• In requests, pass params={...} as a dict; it builds the ?key=value string for you\n\n3. Status codes: read the verdict before the payload.\n• 200 OK: success, data attached. 400 Bad Request: malformed parameters\n• 401 Unauthorized: missing or invalid API key\n• 404 Not Found: endpoint or resource does not exist\n• 429 Too Many Requests: rate limit hit — back off, then retry\n• 500 Internal Server Error: the server crashed processing your request\n\n4. JSON → Python.\n• Response body is JSON text: objects {key: value} and arrays [ ... ]\n• response.json() deserialises it: object → dict, array → list\n• Index nested keys — data["current_weather"]["temperature"] — then loop over entities, collect row dicts, and build a DataFrame\n\n5. Authentication and key safety.\n• Keys travel in headers (Authorization: Bearer ...) or as parameters\n• Never hardcode or commit keys; load them from environment variables (os.getenv)\n• Leaked keys mean stolen quota and bills — bots scan public repos for them\n\n6. Batch vs streaming.\n• Batch: bounded blocks at intervals (a daily sales dump) — simple, reproducible\n• Stream: unbounded events as they occur (a sensor every 2 s) — keep a sliding window, aggregate on the fly, bound your memory\n• API first, scraping last: a structured contract beats fragile HTML parsing (Topic 2.2)\n\nQuestion → GET endpoint + params → status check (200?) → JSON payload → .json() dict/list → row dicts → DataFrame → analysis',
     bulletPoints: [
       '`HTTP GET` is the standard method for data scientists because it retrieves data without altering server state.',
       'Endpoints function like URL doorways; query parameters (`?key=value&key2=val2`) filter and customize the query.',
@@ -74,6 +68,13 @@ export const topic2_1: LessonContent = {
       'API Key Security: Never commit raw API secrets into git repositories or frontend code; store them in server-side environment variables.',
       'Batch vs Streaming: Batch processes accumulated snapshots (e.g. daily sales reports); Streaming processes continuous event sequences (e.g. sensor readings every second).',
       'API vs Web Scraping: APIs provide structured, intended, contract-backed data access; web scraping parses raw HTML and is fragile to layout changes.',
+    ],
+    equations: [
+      '\\text{URL} = \\text{base} + \\text{endpoint} + \\text{?key}_1\\text{=value}_1\\text{\\&key}_2\\text{=value}_2',
+      '\\text{requests per minute} \\le \\text{rate limit} \\;\\Rightarrow\\; \\text{else } 429 \\text{ (back off and retry)}',
+      '\\text{latency} = t_{\\text{response}} - t_{\\text{request}}',
+      '\\text{JSON object} \\rightarrow \\text{Python dict}, \\qquad \\text{JSON array} \\rightarrow \\text{Python list}',
+      '\\text{sliding-window mean: } \\bar{x}_t = \\frac{1}{w}\\sum_{i=0}^{w-1} x_{t-i}',
     ],
   },
   codeExamples: [

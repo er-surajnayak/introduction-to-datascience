@@ -49,7 +49,7 @@ export interface QuickAccessItem {
   title: string;
   description: string;
   category: string;
-  status: 'available' | 'coming-soon';
+  status: 'available';
   iconType: 'document' | 'quiz' | 'chat' | 'task';
   badge: string;
 }

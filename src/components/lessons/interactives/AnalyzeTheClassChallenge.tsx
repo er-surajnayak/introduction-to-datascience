@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Tag, Button } from '@carbon/react';
+import { Topic14VisualSuite } from './module1/Module1Upgrades';
 import {
   Chemistry,
   PlayFilledAlt,
@@ -35,6 +36,7 @@ export function AnalyzeTheClassChallenge() {
   };
 
   return (
+    <>
     <div
       className="ds-glass-panel"
       style={{
@@ -287,5 +289,7 @@ distinction_count = (marks_arr >= 80).sum() # 3`}
         )}
       </AnimatePresence>
     </div>
+      <Topic14VisualSuite />
+    </>
   );
 }

@@ -22,33 +22,21 @@ export const topic2_4: LessonContent = {
     'Data Cleaning Validation',
   ],
   objectives: [
-    'Explain what missing data is and recognize common representations (NaN, None, NULL, blanks, sentinel values).',
-    'Understand why missing does NOT mean zero and recognize the catastrophic mathematical errors caused by conflating the two.',
-    'Identify real-world causes of missingness: human entry omissions, sensor dropouts, skipped survey items, unapplicable fields, and privacy refusals.',
-    'Develop an intuitive conceptual understanding of missingness mechanisms: MCAR (Completely at Random), MAR (At Random), and MNAR (Not at Random).',
-    'Detect missing values programmatically in Pandas using df.isna(), df.notna(), and compute column-level counts with df.isna().sum().',
-    'Calculate and interpret missing-value percentages using df.isna().mean() * 100 to evaluate the severity of data loss.',
-    'Evaluate the 4 core response strategies: Drop, Fill (Impute), Keep (Indicator), and Investigate.',
-    'Understand the mechanics and severe risks of dropping data via df.dropna() (sample shrinkage, selection bias).',
-    'Apply Mean Imputation for symmetric numerical features and evaluate how it reduces sample variance.',
-    'Apply Median Imputation for skewed numerical features containing extreme values or outliers.',
-    'Apply Mode Imputation for categorical features and recognize the risk of inflating the majority class.',
-    'Apply Forward Fill (ffill) and Backward Fill (bfill) for time-ordered chronological series and sensor streams.',
-    'Evaluate column-level missingness thresholds without relying on rigid, arbitrary percentage cutoffs.',
-    'Recognize that missingness can itself be highly informative (e.g. unfiled insurance claims, undisclosed high incomes).',
-    'Distinguish between observed (empirically measured) values and imputed (statistically estimated) values.',
-    'Perform rigorous post-imputation validation checks on distributions, bounds, null counts, and row integrity.',
-    'Formulate contextual reasoning for missing data treatments rather than blindly executing generic library functions.',
-    'Prepare for downstream Outlier Detection & Treatment in Topic 2.5.',
+    'Recognise missingness (NaN, None, NULL, sentinels) — missing never means zero.',
+    'Diagnose mechanisms: MCAR, MAR, MNAR, and their bias consequences.',
+    'Detect and measure gaps with isna(), isna().sum(), isna().mean() × 100.',
+    'Choose drop vs impute vs indicator vs investigate, by mechanism and stakes.',
+    'Impute: mean (symmetric), median (skewed), mode (categorical), ffill/bfill (time-ordered).',
+    'Validate after filling: null counts, bounds, row integrity, variance shrinkage.',
   ],
   hook: {
     title: 'Priya\'s Exam Score is NaN. Did She Score 0/100?',
     story:
-      'Imagine you are the Lead Data Scientist for a university examination board. You ingest a raw tabular dataset containing 5,000 student records. In the row for Priya, the Marks column displays "NaN". If an automated cleaning script blindly replaces all missing values with 0, Priya\'s Grade Point Average plummets from 9.2 to 2.1, triggering academic probation and cancelling her scholarship. But what if Priya didn\'t fail the exam? What if she was hospitalized and approved for a makeup test next week? What if her answer sheet was still being digitized in the scanner room? In Topic 2.3, you learned that every column possesses distinct semantic meaning. Now we confront the reality of the physical world: raw data is almost never complete. Before changing, deleting, or filling a single missing cell, you must understand WHY it is missing and what that absence represents.',
+      'You lead data science for an exam board with 5,000 student records. Priya\'s Marks cell says NaN. A script that blindly fills missing with 0 crashes her GPA from 9.2 to 2.1 and cancels her scholarship — yet she may have been hospitalised with an approved makeup test, or her answer sheet may still be scanning. Before filling any cell, ask why it is empty.',
     analogy:
-      'Think of a dataset like a patient\'s medical chart in an intensive care hospital. If the chart has a blank box next to "Penicillin Allergy", a doctor cannot assume the patient has zero allergies and administer penicillin—doing so could be fatal. The blank box means the allergy status is UNKNOWN. Conversely, if a heart rate monitor momentarily disconnects for 2 seconds, the missing heart rate was not 0 bpm (cardiac arrest); it was a temporary sensor transmission dropout. Missing does not mean zero, nor does it mean bad. Missing data is simply a question mark that demands investigative reasoning.',
+      'A dataset is a patient\'s medical chart. A blank "Penicillin Allergy" box does not mean zero allergies — administering penicillin on that assumption could be fatal. A heart monitor disconnecting for 2 seconds is not 0 bpm. Missing means unknown: a question mark demanding investigation.',
     realWorldImpact:
-      'In clinical drug trials, dropping all patients who missed a follow-up appointment (listwise deletion) can create deadly survival bias, causing toxic drugs to appear deceptively safe. In algorithmic lending, filling missing income fields with the median income can result in millions of dollars in predatory loan defaults. Proper missing data diagnosis and imputation is a core ethical and technical requirement for production machine learning.',
+      'Dropping trial patients who missed follow-ups creates survival bias that makes toxic drugs look safe; median-filling missing incomes misprices loans. Missing-data handling is an ethical as well as technical duty.',
   },
   coreConcept: {
     headline: 'The Missing Data Diagnostic Framework: From Detection to Validated Imputation',
@@ -81,7 +69,7 @@ export const topic2_4: LessonContent = {
   technicalExplanation: {
     title: 'The Theory and Practice of Missing Data Treatment in Data Science',
     deepDive:
-      'The foundational mental model of missing data treatment follows an unbroken diagnostic workflow:\n\nRAW DATASET → DETECT (isna) → MEASURE (% missing) → DIAGNOSE MECHANISM (MCAR/MAR/MNAR) → SELECT STRATEGY (Drop/Impute/Keep) → APPLY TREATMENT → VALIDATE → CLEAN DATASET\n\n1. What is Missing Data?\nMissing data occurs when an expected observation is unavailable, unrecorded, or corrupted. In computing environments, missing values are serialized as `NaN` (Not a Number in IEEE floating-point standard), `None` (Python object), `NULL` (SQL databases), or custom sentinel codes like `-999` or `"N/A"`. Crucially, missingness indicates *unavailability*, not numerical zero.\n\n2. Why Does Data Go Missing?\n• Mechanical / Sensor Failure: Hardware loss, power blips, network packet drops.\n• Human / Operational Omissions: Survey respondents skipping questions, clerk typing errors.\n• Domain Non-Applicability: A "Number of Pregnancies" column is legitimately not applicable for male patients.\n• Privacy & Sensitive Refusal: High-earning individuals refusing to declare tax income on public surveys.\n• Data Pipeline Merges: Left-joining two relational tables where non-matching foreign keys generate NULL columns.\n\n3. Missingness Mechanisms (Rubin\'s Taxonomy):\n• MCAR (Missing Completely At Random): The probability of missingness is completely independent of both observed variables and unobserved values. Example: A postal worker accidentally drops and destroys 5 random survey envelopes. Dropping MCAR data causes loss of sample size, but does NOT introduce systematic statistical bias.\n• MAR (Missing At Random): The probability of missingness depends systematically on other *observed* variables, but not on the missing value itself. Example: In a student survey, 1st-year students are less likely to report their high school GPA than 4th-year students, but within 1st-year students, missingness is random. MAR can be handled safely using multivariate or conditional imputation.\n• MNAR (Missing Not At Random): The probability of missingness depends directly on the unobserved missing value itself. Example: Students with failing marks (>90% failure) intentionally skip submitting their grade reports. Imputing MNAR with simple mean/median severely biases the dataset and conceals the true failure rate.\n\n4. Detection & Measurement in Pandas:\n• `df.isna()` / `df.isnull()`: Returns a boolean DataFrame where `True` indicates a missing cell.\n• `df.notna()`: Returns the logical inversion (`True` where data is present).\n• `df.isna().sum()`: Sums boolean `True` (treated as 1) column-wise, returning the exact count of missing values per column.\n• `df.isna().mean() * 100`: Calculates the missingness percentage per column.\n\n5. Treatment Strategies: Drop vs. Impute:\n• Dropping Rows (`df.dropna()`): Removes any row containing at least one NaN. Safe ONLY when missingness is tiny (< 3-5%) and MCAR. In high-dimensional datasets with 50 columns each missing 2%, dropna() can delete over 60% of all rows!\n• Dropping Columns (`df.dropna(axis=1)`): Removes entire features. Justified when a column is missing >70-90% of its data AND is not vital to the core analytical question.\n• Mean Imputation (`df[col].fillna(df[col].mean())`): Replaces missing values with the arithmetic mean of observed values. Best for symmetric, bell-shaped numerical distributions without outliers. Warning: artificially reduces variance and standard error.\n• Median Imputation (`df[col].fillna(df[col].median())`): Replaces missing values with the 50th percentile. Highly recommended when the column is skewed or contains extreme outliers.\n• Mode Imputation (`df[col].fillna(df[col].mode()[0])`): Replaces missing values with the most frequent category. Standard for nominal/ordinal categorical features.\n• Forward / Backward Fill (`df[col].ffill()`, `df[col].bfill()`): Propagates the last valid observation forward or next valid observation backward. Highly effective for time-series, financial ticker tapes, and IoT sensor streams.\n\n6. Observed vs. Imputed Values & Post-Validation:\nImputed values are *synthetic statistical estimates*, not ground-truth physical measurements. Every imputation introduces mathematical assumptions. After cleaning, data scientists must always run post-validation audits: verify `df.isna().sum().sum() == 0`, check that minimum and maximum bounds were respected, and confirm that category ratios were not distorted.',
+      '1. What missing means.\n• An expected observation is unavailable or unrecorded — unavailability, not zero\n• Representations: NaN (NumPy/Pandas), None (Python), NULL (SQL), blanks, sentinels like -999 or "N/A" (convert sentinels to NaN first)\n\n2. Why data goes missing.\n• Sensor/hardware failure, network drops; human omissions and skipped survey items\n• Non-applicability ("pregnancies" for male patients); privacy refusals (high earners hiding income)\n• Pipeline merges: left joins generate NULLs for unmatched keys\n\n3. Mechanisms (Rubin\'s taxonomy) decide the treatment.\n• MCAR: missingness independent of everything (5 envelopes destroyed at random) — dropping loses size, adds no bias\n• MAR: depends on observed variables (1st-years report GPA less than 4th-years) — conditional/multivariate imputation works\n• MNAR: depends on the missing value itself (failing students hide marks) — mean/median filling conceals the truth; investigate, add indicators\n\n4. Detect and measure in Pandas.\n• df.isna() boolean matrix; df.notna() its inverse\n• df.isna().sum(): missing count per column; df.isna().mean() * 100: percentage — judge severity, no rigid cutoff\n\n5. Strategies: drop, fill, keep, investigate.\n• Drop rows (dropna()): only when missingness is tiny (< 3–5%) and MCAR — 50 columns at 2% each can delete over 60% of rows\n• Drop columns (dropna(axis=1)): only if > 70–90% missing and not vital to the question\n• Mean fill: symmetric numeric; shrinks variance. Median fill: skewed/outlier-prone numeric\n• Mode fill: categorical (watch majority-class inflation). ffill/bfill: time-ordered series and sensor streams\n• Keep an indicator column when missingness itself is informative (unfiled claims, undisclosed income)\n\n6. Observed vs imputed, then validate.\n• Imputed values are estimates with assumptions, not measurements — never present them as observed\n• Audit: isna().sum().sum() == 0, row count unchanged, values inside domain bounds (marks 0–100), category ratios sane\n\nRaw data → detect (isna) → measure (% missing) → diagnose mechanism → drop / impute / indicator → validate → clean data',
     bulletPoints: [
       'Missing data indicates unavailability or unrecorded state—it is mathematically distinct from zero.',
       'Representations vary across platforms: `NaN` in NumPy/Pandas, `None` in Python, `NULL` in SQL, empty blanks in CSVs.',
@@ -93,6 +81,13 @@ export const topic2_4: LessonContent = {
       'Missingness can be informative: an unrecorded feature may indicate non-applicability, non-occurrence, or privacy refusal.',
       'Imputed values are estimated, not observed; always validate row counts, ranges, and distribution variance after cleaning.',
       'Proper missing data treatment prepares clean, uncorrupted feature matrices for Outlier Detection in Topic 2.5.',
+    ],
+    equations: [
+      '\\text{missing \\%} = \\frac{\\text{df.isna().sum()}}{n} \\times 100 = \\text{df.isna().mean()} \\times 100',
+      '\\hat{x}_{\\text{mean}} = \\bar{x}_{\\text{observed}}, \\qquad \\hat{x}_{\\text{median}} = \\text{median}(x_{\\text{observed}}), \\qquad \\hat{x}_{\\text{mode}} = \\text{mode}(x_{\\text{observed}})',
+      'P(\\text{row dropped by dropna}) = 1 - \\prod_{j=1}^{p}(1 - m_j) \\quad \\text{(50 cols at 2\\%} \\Rightarrow \\approx 64\\% \\text{ lost)}',
+      '\\text{Var after mean-imputation} \\approx (1 - m)\\,\\text{Var}_{\\text{observed}} \\quad (m = \\text{missing fraction})',
+      '\\text{MCAR: } P(\\text{missing}) \\perp (x_{\\text{obs}}, x_{\\text{mis}}); \\quad \\text{MAR: depends on } x_{\\text{obs}}; \\quad \\text{MNAR: depends on } x_{\\text{mis}}',
     ],
   },
   codeExamples: [
@@ -203,7 +198,14 @@ print(df[["marks_imputed", "salary_imputed", "city_imputed", "temp_imputed"]])`,
       language: 'python',
       code: `import pandas as pd
 
-# Assume clean_df is our imputed dataframe
+# Standalone setup: Example 2's imputed frame, rebuilt so this runs as-is
+clean_df = pd.DataFrame({
+    "marks_imputed": [80.0, 90.0, 75.0, 70.0, 60.0],
+    "salary_imputed": [25000.0, 28000.0, 29000.0, 30000.0, 450000.0],
+    "city_imputed": ["Pune", "Mumbai", "Pune", "Pune", "Delhi"],
+    "temp_imputed": [28.0, 28.0, 29.0, 29.0, 30.5],
+})
+
 # 1. Check total remaining nulls across the entire DataFrame
 remaining_nulls = clean_df.isna().sum().sum()
 assert remaining_nulls == 0, f"Error: {remaining_nulls} missing values remain!"
@@ -217,9 +219,9 @@ assert clean_df["marks_imputed"].between(0, 100).all(), "Error: Impossible mark 
 
 print("✓ Validation Succeeded: 0 remaining nulls, full row retention, and valid domain boundaries.")`,
       lineExplanations: [
-        { line: 5, text: 'df.isna().sum().sum() sums all missing flags across the entire matrix into a single scalar.' },
-        { line: 6, text: 'assert verifies programmatically that missingness has been 100% resolved.' },
-        { line: 13, text: '.between(0, 100).all() confirms that no imputed value fell outside realistic physical boundaries.' },
+        { line: 12, text: 'df.isna().sum().sum() sums all missing flags across the entire matrix into a single scalar.' },
+        { line: 13, text: 'assert verifies programmatically that missingness has been 100% resolved.' },
+        { line: 20, text: '.between(0, 100).all() confirms that no imputed value fell outside realistic physical boundaries.' },
       ],
       output: `✓ Validation Succeeded: 0 remaining nulls, full row retention, and valid domain boundaries.`,
     },

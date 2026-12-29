@@ -33,28 +33,21 @@ export const topic2_7: LessonContent = {
     'Data Pipelines',
   ],
   objectives: [
-    'Understand the distinct roles of NumPy (fast multidimensional numerical computing) and Pandas (labeled 2D tabular manipulation).',
-    'Perform element-by-element vectorized arithmetic on NumPy ndarrays without writing manual Python loops.',
-    'Master the concept of axis in 2D arrays: axis=0 operates down rows (per column), and axis=1 operates across columns (per row).',
-    'Inspect Pandas DataFrames using .head(), .tail(), .shape, .columns, .dtypes, .info(), and .describe().',
-    'Differentiate between label-based indexing (.loc) and integer position-based indexing (.iloc).',
-    'Construct single and compound Boolean masks using bitwise operators (&, |, ~) with explicit parentheses.',
-    'Sort DataFrames by single and multiple columns in ascending or descending order.',
-    'Engineer new computed and conditional columns using direct arithmetic and np.where() logic.',
-    'Understand the split-apply-combine mental model behind df.groupby() and perform multi-metric aggregations.',
-    'Differentiate between .value_counts() (frequency distribution), .unique() (distinct elements), and .nunique() (distinct count).',
-    'Combine relational tables using key-matching joins (pd.merge()) versus axis stacking (pd.concat()).',
-    'Bridge Pandas Series and NumPy arrays using .to_numpy() for specialized numerical routines.',
-    'Construct end-to-end data processing pipelines transitioning raw data into actionable insights for Module 3 (EDA).',
+    'Split roles: NumPy for vectorized numerics, Pandas for labeled tabular work.',
+    'Run elementwise ndarray arithmetic; aggregate with axis=0 vs axis=1 correctly.',
+    'Inspect DataFrames: head, shape, columns, dtypes, info, describe.',
+    'Select with .loc (labels) vs .iloc (positions); filter with boolean masks.',
+    'Sort, engineer columns with arithmetic and np.where(); count via value_counts/unique/nunique.',
+    'Groupby split-apply-combine; merge on keys vs concat along an axis.',
   ],
   hook: {
     title: 'From Clean Cells to Live Analytical Intelligence',
     story:
-      'Imagine you run the academic analytics division for an engineering university with 5,000 enrolled students. In Topics 2.1 to 2.3, you gathered data from portal APIs and database tables. In Topics 2.4 to 2.6, you imputed missing marks, investigated outlier attendance records, and standardized student names and date formats. Your dataset is pristine and error-free—but right now, it is just a static grid of text and numbers. The Dean walks in and asks: "Which departments in Mumbai have an average exam score above 85 among students with at least 80% attendance, and how does that compare to Pune?" Without high-performance manipulation tools, you would be writing hundreds of nested loops and dictionary accumulators. With NumPy and Pandas, you answer that complex question in two lines of clean, expressive code.',
+      'Your 5,000-student dataset is finally clean: collected via APIs and scraping, types understood, missing values imputed, outliers investigated, formats standardised. But a pristine grid answers nothing by itself. The Dean asks which Mumbai departments average above 85 among students with at least 80% attendance, and how that compares with Pune. Hundreds of nested loops and dictionary accumulators could answer it — NumPy and Pandas do it in two expressive lines.',
     analogy:
-      'Think of clean raw data like freshly quarried, perfectly cut granite stones. Having clean stones is essential, but they are not yet a bridge or a temple. NumPy and Pandas are the precision cranes, laser-guided cutters, and architectural scaffolding that allow you to assemble, shape, slice, and join those stones into a magnificent analytical structure.',
+      'Clean data is freshly quarried, perfectly cut granite: essential, but not yet a bridge or a temple. NumPy and Pandas are the precision cranes, laser-guided cutters and scaffolding that slice, shape, filter and join those stones into an analytical structure.',
     realWorldImpact:
-      'High-frequency trading firms, weather forecasting centers, and recommendation systems at Netflix and Spotify process billions of rows every hour. They rely on vectorized array memory and Pandas relational operations to filter anomalies, compute moving aggregates, and merge customer behavior streams in real time.',
+      'Trading firms, weather centres and Netflix/Spotify recommenders process billions of rows hourly on vectorized arrays and Pandas relational operations — the same tools, at your scale.',
   },
   coreConcept: {
     headline: 'The Data Transformation Life Cycle: Inspect ➔ Select ➔ Filter ➔ Transform ➔ Group ➔ Aggregate ➔ Combine ➔ Insight',
@@ -87,7 +80,7 @@ export const topic2_7: LessonContent = {
   technicalExplanation: {
     title: 'Under the Hood: Vectorization, Dimensional Axes, and Relational Relays',
     deepDive:
-      'NumPy arrays (ndarrays) store elements of a single data type in contiguous memory blocks (strided memory buffers). When an operation like `arr * 2` is invoked, NumPy delegates computation directly to precompiled C/Fortran SIMD (Single Instruction, Multiple Data) CPU vector registers. Pandas builds directly on top of NumPy arrays by attaching row Index objects and column labels. A Pandas DataFrame is essentially an aligned dictionary of 1D Pandas Series, where each Series wraps a 1D NumPy array or ExtensionArray. \n\nUnderstanding `axis` is foundational for 2D operations: `axis=0` operates along the row dimension (collapsing rows to yield one aggregate per column), while `axis=1` operates along the column dimension (collapsing columns to yield one aggregate per row). In relational operations, `pd.merge()` implements relational algebra equijoins using hash tables on key columns with $O(N + M)$ average time complexity, while `pd.concat()` performs array reallocation along the requested axis.',
+      '1. NumPy ndarrays: one type, contiguous, vectorized.\n• Elements share a dtype in a strided memory buffer; arr + 5 runs in precompiled C/SIMD, no Python loop\n• Broadcasting applies scalars and compatible shapes elementwise: marks + 5 curves every mark at once\n• np.std defaults to population std (ddof=0): curved marks [83, 90, 97, 72, 79] give mean 84.20, std 8.66 — Pandas .std() uses ddof=1, so expect a larger number there\n\n2. Pandas: labels on top of NumPy.\n• A Series is a 1D labeled array (index + dtype); a DataFrame is aligned Series sharing one row Index\n• .to_numpy() bridges back to raw arrays for specialised numerics\n\n3. Axis: the direction you collapse.\n• axis=0 aggregates down rows → one value per column; axis=1 across columns → one per row\n• scores [[80,85,90],[70,75,80],[90,95,100]]: axis=0 subject means [80, 85, 90]; axis=1 student means [85, 75, 95]\n\n4. Inspect before you manipulate.\n• .head()/.tail(), .shape, .columns, .dtypes, .info(), .describe() — know the grid before querying it\n• .loc[row_label, col_label] selects by label; .iloc[row_idx, col_idx] by zero-based position\n\n5. Boolean masks and new columns.\n• df[df["Marks"] >= 85] keeps rows where the mask is True\n• Combine with & (AND), | (OR), ~ (NOT) — parentheses around every comparison, always\n• Engineer features by arithmetic or np.where(cond, "Distinction", "Regular"); sort with sort_values\n\n6. Counting and groupby.\n• value_counts(): frequency per category. unique(): distinct values. nunique(): how many\n• Groupby = split by key → apply aggregation (mean/count/max) → combine into a compact frame\n• City means from Example 3: Mumbai 81.5, Pune 94.0 — split-apply-combine in one line\n\n7. Merge vs concat.\n• pd.merge(): relational equijoin on key values, hash-based, average O(N + M); how="inner" keeps matched keys only\n• pd.concat(): stacks frames along an axis (more rows, or more columns) — no key matching\n\nClean grid → inspect → select/filter (loc, iloc, masks) → engineer columns → groupby/merge → insight for Module 3 EDA',
     bulletPoints: [
       'NumPy ndarray: Homogeneous data type, fixed dimensions, contiguous memory allocation, vectorized broadcasting.',
       'Pandas Series: 1D labeled array wrapping a NumPy array; possesses index labels and dtype.',
@@ -149,7 +142,7 @@ print("Student Averages (axis=1):", student_means)`,
       ],
       output: `Original Marks: [78 85 92 67 74]
 Curved Marks (+5): [83 90 97 72 79]
-Mean: 84.20, Max: 97, Std: 9.04
+Mean: 84.20, Max: 97, Std: 8.66
 Subject Averages (axis=0): [80. 85. 90.]
 Student Averages (axis=1): [85. 75. 95.]`,
     },
@@ -256,16 +249,17 @@ print("\\n--- Merged Enrolment Matrix ---\\n", merged_df[["StudentID", "Name", "
         { line: 25, text: 'Performs relational inner equijoin on common key StudentID.' },
       ],
       output: `City Counts:
- Mumbai    2
+ City
+Mumbai    2
 Pune      2
-Name: City, dtype: int64
+Name: count, dtype: int64
 Unique Cities: ['Mumbai' 'Pune'] | Total: 2
 
 --- City Score Summary ---
-          mean  count  max
-City                     
-Mumbai  81.50      2   85
-Pune    94.00      2   96
+         mean  count  max
+City                    
+Mumbai  81.5      2   85
+Pune    94.0      2   96
 
 --- Merged Enrolment Matrix ---
     StudentID   Name        Department    City  Score
@@ -503,7 +497,7 @@ Pune    94.00      2   96
     title: '2.6 Data Formatting & Normalization',
   },
   nextTopic: {
-    slug: 'descriptive-statistics',
+    slug: '../module-3/descriptive-statistics',
     title: '3.1 Descriptive Statistics',
   },
 };
