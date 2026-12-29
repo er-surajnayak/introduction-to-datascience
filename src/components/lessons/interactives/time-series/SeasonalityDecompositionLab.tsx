@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Button, Slider, Tag } from '@carbon/react';
 import {
   buildPolylinePath,
@@ -73,6 +73,22 @@ export function SeasonalityDecompositionLab() {
   const [period, setPeriod] = useState<number>(12);
   const [seasonAmp, setSeasonAmp] = useState<number>(18);
   const [noiseAmp, setNoiseAmp] = useState<number>(4);
+  const [revealStage, setRevealStage] = useState<number>(4);
+  const [isAnimating, setIsAnimating] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isAnimating) return;
+    const id = setInterval(() => {
+      setRevealStage((prev) => {
+        if (prev >= 4) {
+          setIsAnimating(false);
+          return 4;
+        }
+        return prev + 1;
+      });
+    }, 950);
+    return () => clearInterval(id);
+  }, [isAnimating]);
 
   const decomposition = useMemo(() => {
     const n = 48;
@@ -118,12 +134,22 @@ export function SeasonalityDecompositionLab() {
         Toggle between <strong>Additive</strong> (constant seasonal swing) and <strong>Multiplicative</strong> (swing scales with trend), adjust period <code>m</code> and noise, and inspect how centered moving averages separate Trend, Seasonality, and Residuals.
       </p>
 
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '1rem' }}>
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '1rem', alignItems: 'center' }}>
         <Button size="sm" kind={model === 'additive' ? 'primary' : 'tertiary'} onClick={() => setModel('additive')}>
           Additive: T + S + R
         </Button>
         <Button size="sm" kind={model === 'multiplicative' ? 'primary' : 'tertiary'} onClick={() => setModel('multiplicative')}>
           Multiplicative: T × S × R
+        </Button>
+        <Button
+          size="sm"
+          kind={isAnimating ? 'danger' : 'secondary'}
+          onClick={() => {
+            if (!isAnimating) setRevealStage(1);
+            setIsAnimating((a) => !a);
+          }}
+        >
+          {isAnimating ? 'Pause Reveal' : 'Animate Peel-Apart'}
         </Button>
       </div>
 
@@ -170,20 +196,28 @@ export function SeasonalityDecompositionLab() {
 
       {/* 2x2 Synchronized Panels */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.85rem', marginBottom: '1rem' }}>
-        <MiniPanel title="1. Observed Series (Y_t)" values={decomposition.observed} color="var(--ds-cyan)" />
-        <MiniPanel title="2. Trend Component (T_t — Centered MA)" values={decomposition.trend} color="var(--ds-teal)" />
-        <MiniPanel
-          title={`3. Seasonal Component (S_t, period m=${period})`}
-          values={decomposition.seasonal}
-          color="var(--ds-purple)"
-          zeroLine={model === 'additive' ? 0 : 1}
-        />
-        <MiniPanel
-          title="4. Residual / Remainder (R_t)"
-          values={decomposition.residual}
-          color="var(--ds-amber)"
-          zeroLine={model === 'additive' ? 0 : 1}
-        />
+        <div style={{ opacity: revealStage >= 1 ? 1 : 0.18, transition: 'opacity 0.45s ease' }}>
+          <MiniPanel title="1. Observed Series (Y_t)" values={decomposition.observed} color="var(--ds-cyan)" />
+        </div>
+        <div style={{ opacity: revealStage >= 2 ? 1 : 0.18, transition: 'opacity 0.45s ease' }}>
+          <MiniPanel title="2. Trend Component (T_t — Centered MA)" values={decomposition.trend} color="var(--ds-teal)" />
+        </div>
+        <div style={{ opacity: revealStage >= 3 ? 1 : 0.18, transition: 'opacity 0.45s ease' }}>
+          <MiniPanel
+            title={`3. Seasonal Component (S_t, period m=${period})`}
+            values={decomposition.seasonal}
+            color="var(--ds-purple)"
+            zeroLine={model === 'additive' ? 0 : 1}
+          />
+        </div>
+        <div style={{ opacity: revealStage >= 4 ? 1 : 0.18, transition: 'opacity 0.45s ease' }}>
+          <MiniPanel
+            title="4. Residual / Remainder (R_t)"
+            values={decomposition.residual}
+            color="var(--ds-amber)"
+            zeroLine={model === 'additive' ? 0 : 1}
+          />
+        </div>
       </div>
 
       {/* Strength Indices */}

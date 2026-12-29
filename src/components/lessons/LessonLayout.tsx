@@ -282,12 +282,24 @@ import {
 
 // Module 4: Time Series Interactives Suite
 import {
+  TimeSeriesVsCrossSectionCards,
   TimeSeriesExplorerLab,
+  ComponentsAnatomyLab,
+  SpuriousCorrelationDemo,
   TrendStationarityLab,
+  AdfDecisionFlowLab,
+  SlidingWindowAnimator,
   MovingAveragesLab,
+  SmaVsEmaQuickCompare,
+  ErrorCorrectionStepper,
   ExponentialSmoothingLab,
+  SmoothingMethodSelector,
+  AdditiveVsMultiplicativeLab,
   SeasonalityDecompositionLab,
+  SeasonalAdjustmentDemo,
+  LagShiftVisualizer,
   AutocorrelationLab,
+  ArMaSignatureMatcher,
 } from './interactives/time-series';
 
 export function LessonLayout({ lesson }: { lesson: LessonContent }) {
@@ -406,13 +418,13 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic3_4 && <StrengthComparatorLab />}
             {isTopic3_4 && <PerfectCorrelationVisualizer />}
 
-            {/* Module 4 Interactive Time Series Labs */}
-            {isTopic4_1 && <TimeSeriesExplorerLab />}
-            {isTopic4_2 && <TrendStationarityLab />}
-            {isTopic4_3 && <MovingAveragesLab />}
-            {isTopic4_4 && <ExponentialSmoothingLab />}
-            {isTopic4_5 && <SeasonalityDecompositionLab />}
-            {isTopic4_6 && <AutocorrelationLab />}
+            {/* Module 4 Early Visual & Animated Openers (before ConceptSection) */}
+            {isTopic4_1 && <TimeSeriesVsCrossSectionCards />}
+            {isTopic4_2 && <SpuriousCorrelationDemo />}
+            {isTopic4_3 && <SlidingWindowAnimator />}
+            {isTopic4_4 && <ErrorCorrectionStepper />}
+            {isTopic4_5 && <AdditiveVsMultiplicativeLab />}
+            {isTopic4_6 && <LagShiftVisualizer />}
 
             {/* Topic 2.1 Interactive 1: The Restaurant Analogy */}
             {isTopic2_1 && <ApiRestaurantAnalogy />}
@@ -611,6 +623,14 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic3_4 && <RestaurantAnalyticsCaseStudy />}
             {isTopic3_4 && <StatisticsDetectiveChallenge />}
 
+            {/* Module 4 Core Interactive Labs (after ConceptSection) */}
+            {isTopic4_1 && <TimeSeriesExplorerLab />}
+            {isTopic4_2 && <TrendStationarityLab />}
+            {isTopic4_3 && <MovingAveragesLab />}
+            {isTopic4_4 && <ExponentialSmoothingLab />}
+            {isTopic4_5 && <SeasonalityDecompositionLab />}
+            {isTopic4_6 && <AutocorrelationLab />}
+
             {/* Topic 1.1 Interactive 2: 9-Stage Iterative Lifecycle */}
             {isTopic1_1 && <LifecycleExplorer />}
 
@@ -779,6 +799,14 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
 
             {/* Topic 3.4 Capstone Challenge */}
             {isTopic3_4 && <StudentSuccessChallenge />}
+
+            {/* Module 4 Post-Code Visual Guides & Case Studies */}
+            {isTopic4_1 && <ComponentsAnatomyLab />}
+            {isTopic4_2 && <AdfDecisionFlowLab />}
+            {isTopic4_3 && <SmaVsEmaQuickCompare />}
+            {isTopic4_4 && <SmoothingMethodSelector />}
+            {isTopic4_5 && <SeasonalAdjustmentDemo />}
+            {isTopic4_6 && <ArMaSignatureMatcher />}
 
             <CommonMistakes mistakes={lesson.commonMistakes} />
             <ThinkingApproach strategies={lesson.thinkingStrategies} />

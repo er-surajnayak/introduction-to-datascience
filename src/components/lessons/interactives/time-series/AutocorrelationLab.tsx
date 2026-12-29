@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Button, Slider, Tag } from '@carbon/react';
 import {
   computeACF,
@@ -123,6 +123,21 @@ export function AutocorrelationLab() {
   const [coef, setCoef] = useState<number>(0.75);
   const [maxLag, setMaxLag] = useState<number>(16);
   const [selectedLag, setSelectedLag] = useState<number>(1);
+  const [isPlayingLag, setIsPlayingLag] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isPlayingLag) return;
+    const id = setInterval(() => {
+      setSelectedLag((prev) => {
+        if (prev >= maxLag) {
+          setIsPlayingLag(false);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 550);
+    return () => clearInterval(id);
+  }, [isPlayingLag, maxLag]);
 
   const { series, acf, pacf, band } = useMemo(() => {
     const n = 96;
@@ -204,12 +219,22 @@ export function AutocorrelationLab() {
         Pick a stochastic process, tune the parameter <code>φ / θ</code>, and click any bar or drag the lag slider to inspect how <code>y_t</code> correlates with <code>y_{'{t−k}'}</code> in the lag scatter plot.
       </p>
 
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '1rem' }}>
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '1rem', alignItems: 'center' }}>
         {(Object.keys(PROCESS_META) as ProcessType[]).map((key) => (
           <Button key={key} size="sm" kind={process === key ? 'primary' : 'tertiary'} onClick={() => setProcess(key)}>
             {PROCESS_META[key].label}
           </Button>
         ))}
+        <Button
+          size="sm"
+          kind={isPlayingLag ? 'danger' : 'secondary'}
+          onClick={() => {
+            if (!isPlayingLag && selectedLag >= maxLag) setSelectedLag(0);
+            setIsPlayingLag((p) => !p);
+          }}
+        >
+          {isPlayingLag ? 'Pause Lag Sweep' : 'Play Lag Decay'}
+        </Button>
       </div>
 
       <div

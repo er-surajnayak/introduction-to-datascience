@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Button, Slider, Tag } from '@carbon/react';
 import {
   buildPolylinePath,
@@ -40,6 +40,22 @@ export function MovingAveragesLab() {
   const [datasetKey, setDatasetKey] = useState<MaDatasetKey>('retail');
   const [windowSize, setWindowSize] = useState<number>(5);
   const [alpha, setAlpha] = useState<number>(0.35);
+  const [isSweeping, setIsSweeping] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isSweeping) return;
+    const id = setInterval(() => {
+      setAlpha((prev) => {
+        const next = Number((prev + 0.05).toFixed(2));
+        if (next >= 0.95) {
+          setIsSweeping(false);
+          return 0.95;
+        }
+        return next;
+      });
+    }, 180);
+    return () => clearInterval(id);
+  }, [isSweeping]);
 
   const ds = MA_DATASETS[datasetKey];
   const values = ds.values;
@@ -112,12 +128,22 @@ export function MovingAveragesLab() {
         Drag the SMA window <code>k</code> and EMA smoothing factor <code>α</code> to see the smoothness-vs-responsiveness tradeoff in real time. Notice how the retail sales spike creates a delayed echo in SMA.
       </p>
 
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '1rem' }}>
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '1rem', alignItems: 'center' }}>
         {(Object.keys(MA_DATASETS) as MaDatasetKey[]).map((key) => (
           <Button key={key} size="sm" kind={datasetKey === key ? 'primary' : 'tertiary'} onClick={() => setDatasetKey(key)}>
             {MA_DATASETS[key].name}
           </Button>
         ))}
+        <Button
+          size="sm"
+          kind={isSweeping ? 'danger' : 'secondary'}
+          onClick={() => {
+            if (!isSweeping && alpha >= 0.95) setAlpha(0.05);
+            setIsSweeping((s) => !s);
+          }}
+        >
+          {isSweeping ? 'Pause α Sweep' : 'Animate α Sweep'}
+        </Button>
       </div>
 
       <div
@@ -212,6 +238,7 @@ export function MovingAveragesLab() {
                     background: 'var(--ds-amber)',
                     borderRadius: '2px 2px 0 0',
                     opacity: 0.9 - lag * 0.08,
+                    transition: 'height 0.25s ease',
                   }}
                   title={`Lag ${lag}: ${(w * 100).toFixed(1)}%`}
                 />
