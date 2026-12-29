@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Tag, Button } from '@carbon/react';
+import { Topic13VisualSuite } from './module1/Module1Upgrades';
 import {
   User,
   CheckmarkOutline,
@@ -41,6 +42,7 @@ export function StudentProfileBuilder() {
   };
 
   return (
+    <>
     <div
       className="ds-glass-panel"
       style={{
@@ -259,5 +261,7 @@ export function StudentProfileBuilder() {
         )}
       </AnimatePresence>
     </div>
+      <Topic13VisualSuite />
+    </>
   );
 }

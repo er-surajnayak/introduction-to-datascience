@@ -66,6 +66,11 @@ export const topic1_6: LessonContent = {
       'Last expression auto-display: In a Jupyter code cell, the result of the final line is automatically printed without needing an explicit print() call.',
       'Restarting clears everything: Restarting the Kernel is like wiping a whiteboard clean—all variable names and imported modules vanish from RAM.',
     ],
+    equations: [
+      '\\text{Reproducibility} \\iff \\text{Restart \\& Run All} \\equiv \\text{Same Output}',
+      '\\text{RNG Seed: } \\text{rng} = \\text{np.random.default\\_rng}(42)',
+      '\\bar{x} = \\frac{1}{n}\\sum x_i = \\frac{340.0}{5} = 68.0',
+    ],
   },
   codeExamples: [
     {
@@ -101,7 +106,35 @@ lowest_score = min(marks)
         { line: 17, text: 'In Jupyter, the last evaluated expression is automatically rendered in the output box.' },
         { line: 20, text: 'Markdown cell closing the analysis with structured insights and recommendations.' },
       ],
-      output: 'Loaded records for 10 students.\n(78.2, 95, 61)',
+      output: 'Loaded records for 10 students.',
+    },
+    {
+      title: 'Deterministic Random Seeds for Reproducible Notebooks',
+      description: 'Verify two fresh RNG instances with seed 42 produce identical samples.',
+      language: 'python',
+      code: `import numpy as np
+rng = np.random.default_rng(42)
+a1 = rng.normal(70, 10, size=5).round(1).tolist()
+rng2 = np.random.default_rng(42)
+a2 = rng2.normal(70, 10, size=5).round(1).tolist()
+print("seed match:", a1 == a2, "vals:", a1)
+print("sum:", round(sum(a1), 1), "mean:", round(sum(a1)/len(a1), 2))`,
+      lineExplanations: [
+        { line: 2, text: 'default_rng(42) creates an isolated, reproducible generator.' },
+      ],
+      output: 'seed match: True vals: [73.0, 59.6, 77.5, 79.4, 50.5]\nsum: 340.0 mean: 68.0',
+    },
+    {
+      title: 'Verifying Environment Package Versions',
+      description: 'Document exact library versions at the top of shared notebooks.',
+      language: 'python',
+      code: `import numpy, pandas
+print("numpy ok:", len(numpy.__version__) > 0)
+print("pandas ok:", len(pandas.__version__) > 0)`,
+      lineExplanations: [
+        { line: 2, text: 'Checking installed versions prevents silent cross-machine drift.' },
+      ],
+      output: 'numpy ok: True\npandas ok: True',
     },
   ],
   commonMistakes: [
@@ -135,6 +168,16 @@ lowest_score = min(marks)
       why: 'Attempting to run downstream cells while an upstream cell is still In [*] (processing) can lead to race conditions or unexpected outputs.',
       correction: 'Look at the left margin: wait for In [*] to become a numbered In [N] before interpreting downstream results.',
     },
+    {
+      mistake: 'Sharing notebooks with hardcoded absolute desktop paths',
+      why: '/Users/alice/data.csv crashes immediately on every teammate’s laptop.',
+      correction: 'Use relative paths like data/raw.csv from the project root.',
+    },
+    {
+      mistake: 'Never clearing cell outputs with large printed DataFrames before Git commit',
+      why: 'Bloats repository history and creates unreadable JSON diffs.',
+      correction: 'Commit concise outputs or strip bulky blobs before pushing.',
+    },
   ],
   thinkingStrategies: [
     {
@@ -150,6 +193,12 @@ lowest_score = min(marks)
       reasoning:
         'A great notebook follows the 8-stage storytelling flow: 1. Objective Header (Markdown) → 2. Imports & Configuration → 3. Load & Inspect Raw Data → 4. Data Cleaning → 5. Exploratory Computations → 6. Visualizations → 7. Statistical Findings → 8. Business Decision / Conclusion.',
       ruleOfThumb: 'Every code block should have a purpose, and every output should have an observation.',
+    },
+    {
+      question: 'Is this notebook ready to send to my professor or team?',
+      context: 'Finishing an EDA exploration.',
+      reasoning: 'Stale kernel state is the #1 silent notebook bug.',
+      ruleOfThumb: 'Always run Kernel → Restart & Run All before sharing.',
     },
   ],
   quiz: [

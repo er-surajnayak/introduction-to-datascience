@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Tag, Button } from '@carbon/react';
+import { Topic16VisualSuite } from './module1/Module1Upgrades';
 import {
   Chemistry,
   PlayFilledAlt,
@@ -23,6 +24,7 @@ export function NotebookDesignChallenge() {
   const aboveAvgCount = challengeDataset.filter((m) => m >= avg).length;
 
   return (
+    <>
     <div
       className="ds-glass-panel"
       style={{
@@ -263,5 +265,7 @@ export function NotebookDesignChallenge() {
         )}
       </AnimatePresence>
     </div>
+      <Topic16VisualSuite />
+    </>
   );
 }

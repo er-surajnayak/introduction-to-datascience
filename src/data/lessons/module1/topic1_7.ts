@@ -69,6 +69,11 @@ export const topic1_7: LessonContent = {
       'Aggregations: `np.mean(arr)`, `np.sum(arr)`, `np.min(arr)`, `np.max(arr)`, `np.std(arr)`.',
       'Reshaping: `arr.reshape(rows, cols)` restructures the grid without altering the total number of elements (rows * cols must equal size).',
     ],
+    equations: [
+      '\\mathbf{y} = \\alpha \\mathbf{x} + \\beta \\quad (\\text{vectorized elementwise math})',
+      '\\text{axis}=0 \\rightarrow \\text{collapse rows (column stats)};\\; \\text{axis}=1 \\rightarrow \\text{collapse cols (row stats)}',
+      '\\sigma_{\\text{pop}} = \\sqrt{\\frac{1}{n}\\sum (x_i - \\mu)^2} \\quad (\\text{NumPy default } \\text{ddof}=0)',
+    ],
   },
   codeExamples: [
     {
@@ -104,7 +109,7 @@ print("Top Performers (>=85):", top_performers) # [90, 97]`,
         { line: 15, text: 'np.mean, np.max, np.min, and np.std calculate summary statistics across the array.' },
         { line: 21, text: 'Boolean indexing curved_arr >= 85 filters elements matching the condition without an if statement.' },
       ],
-      output: 'Curved List (with loop): [83, 90, 97, 72, 79]\nCurved Array (vectorized): [83 90 97 72 79]\nClass Mean: 84.2\nHighest Score: 97\nLowest Score: 72\nStandard Deviation: 8.86\nTop Performers (>=85): [90 97]',
+      output: 'Curved List (with loop): [83, 90, 97, 72, 79]\nCurved Array (vectorized): [83 90 97 72 79]\nClass Mean: 84.2\nHighest Score: 97\nLowest Score: 72\nStandard Deviation: 8.657944328765346\nTop Performers (>=85): [90 97]',
     },
     {
       title: '2D Matrix Indexing, Slicing & Axis Operations',
@@ -144,6 +149,22 @@ print("Student Averages (axis=1):", student_averages)  # [80.0, 73.33, 91.67]`,
       ],
       output: 'Shape: (3, 3)\nDimensions: 2\nStudent 0 Physics: 90\nMath & Physics Subgrid:\n [[80 90]\n [60 75]\n [92 88]]\nSubject Averages (axis=0): [77.33333333 84.33333333 83.33333333]\nStudent Averages (axis=1): [80.         73.33333333 91.66666667]',
     },
+    {
+      title: 'Axis Aggregations & Row/Column Broadcasting',
+      description: 'Verify axis=0 column means, axis=1 row means, and broadcasting shapes.',
+      language: 'python',
+      code: `import numpy as np
+M = np.array([[78, 82, 80], [90, 88, 94], [65, 70, 72]])
+print("shape:", M.shape, "col_mean:", np.round(M.mean(axis=0), 2).tolist(), "row_mean:", np.round(M.mean(axis=1), 2).tolist())
+base = np.array([[10, 20, 30], [40, 50, 60], [70, 80, 90]])
+print("row_bcast[0]:", (base + np.array([1, 2, 3]))[0].tolist())
+print("col_bcast[:,0]:", (base + np.array([[1], [2], [3]]))[:, 0].tolist())`,
+      lineExplanations: [
+        { line: 3, text: 'axis=0 averages down each column; axis=1 averages across each row.' },
+        { line: 5, text: '(3,) broadcasts across columns; (3,1) broadcasts down rows.' },
+      ],
+      output: 'shape: (3, 3) col_mean: [77.67, 80.0, 82.0] row_mean: [80.0, 90.67, 69.0]\nrow_bcast[0]: [11, 22, 33]\ncol_bcast[:,0]: [11, 42, 73]',
+    },
   ],
   commonMistakes: [
     {
@@ -176,6 +197,16 @@ print("Student Averages (axis=1):", student_averages)  # [80.0, 73.33, 91.67]`,
       why: 'Iterating over an ndarray with for x in arr destroys performance by dropping back into the slow Python interpreter loop on every step.',
       correction: 'Always write vectorized expressions directly: arr = arr * 2 or arr += 10.',
     },
+    {
+      mistake: 'Confusing np.std() default ddof=0 with Pandas std() default ddof=1',
+      why: 'Population vs sample denominator changes values noticeably on small n.',
+      correction: 'Pass ddof=1 explicitly to np.std() when estimating sample SD.',
+    },
+    {
+      mistake: 'Forgetting that NumPy slices return views, not copies',
+      why: 'Mutating sub = arr[:2]; sub[0] = 999 modifies the original array too.',
+      correction: 'Call arr[:2].copy() when you need an independent slice.',
+    },
   ],
   thinkingStrategies: [
     {
@@ -191,6 +222,12 @@ print("Student Averages (axis=1):", student_averages)  # [80.0, 73.33, 91.67]`,
       reasoning:
         'Python Variables -> Python Lists -> NumPy Arrays -> Vectorized Math -> Pandas DataFrames -> Matplotlib Visualizations -> Scikit-Learn Models. NumPy is the mathematical computational engine that powers every analytical tool above it.',
       ruleOfThumb: 'NumPy gives us the arrays; Pandas gives us the labels and tables; Matplotlib gives us the charts.',
+    },
+    {
+      question: 'Why did my matrix addition throw a ValueError?',
+      context: 'Adding shape (3, 3) with shape (3, 2).',
+      reasoning: 'Broadcasting aligns trailing dimensions: sizes must match OR one must equal 1.',
+      ruleOfThumb: 'Print .shape on both arrays before broadcasting.',
     },
   ],
   quiz: [

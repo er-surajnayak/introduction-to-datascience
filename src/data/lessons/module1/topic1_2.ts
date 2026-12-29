@@ -16,6 +16,7 @@ export const topic1_2: LessonContent = {
     'Recognize that real-world roles often overlap and collaborate dynamically across the project lifecycle.',
     'Understand the exact problem each major Data Science tool (Python, NumPy, Pandas, SQL, Jupyter, Scikit-learn, etc.) was designed to solve.',
     'Trace how a single business initiative flows from business requirement to deployed machine learning product.',
+    'Map each role to its primary deliverables and core tools across a real team handoff.',
   ],
   hook: {
     title: 'The Food-Delivery at Scale Problem',
@@ -72,6 +73,11 @@ export const topic1_2: LessonContent = {
       'SQL — Relational database querying: Filters, joins, and aggregates gigabytes of structured records inside the database before exporting to Python.',
       'Scikit-Learn — Standard Machine Learning: High-level, consistent API for classical regression, classification, clustering, and feature preprocessing.',
       'Git & GitHub — Version control & team collaboration: Tracks iterative experimental changes, enables branch reviews, and prevents code loss.',
+    ],
+    equations: [
+      '\\text{Lifecycle Handoff: } \\text{DE} \\rightarrow \\text{DA} \\rightarrow \\text{DS} \\rightarrow \\text{MLE}',
+      '\\text{Data Readiness} = \\frac{\\text{Valid Records}}{\\text{Total Records}} \\times 100\\%',
+      '\\text{Avg SQL Score} = \\frac{95 + 85 + 65 + 60}{4} = 76.25',
     ],
   },
   codeExamples: [
@@ -136,7 +142,39 @@ print("Production API output:", predict_delay_risk(6.5, 24, True))`,
         { line: 30, text: 'Scikit-Learn trains optimal decision boundaries using gradient optimization.' },
         { line: 36, text: 'ML Engineering packages the trained model into a low-latency production function.' },
       ],
-      output: 'Rain delay rate: 100%\nProduction API output: {\'delay_probability\': 0.942, \'high_risk_alert\': True, \'recommended_buffer_minutes\': 15}',
+      output: 'Rain delay rate: 100%\nProduction API output: {\'delay_probability\': 0.948, \'high_risk_alert\': True, \'recommended_buffer_minutes\': 15}',
+    },
+    {
+      title: 'Comparing Core Role Skill Profiles in Pandas',
+      description: 'Inspect SQL vs Python emphasis across Data Engineer, Analyst, Scientist, and ML Engineer.',
+      language: 'python',
+      code: `import pandas as pd
+
+df = pd.DataFrame({
+    "role": ["DE", "DA", "DS", "MLE"],
+    "sql": [95, 85, 65, 60],
+    "py": [80, 55, 90, 95],
+})
+print(df.to_string(index=False))
+print("top_py:", df.loc[df["py"].idxmax(), "role"])
+print("avg_sql:", df["sql"].mean())`,
+      lineExplanations: [
+        { line: 3, text: 'Builds a compact role-by-skill table.' },
+        { line: 9, text: 'idxmax() finds the row with the highest Python emphasis.' },
+      ],
+      output: 'role  sql  py\n  DE   95  80\n  DA   85  55\n  DS   65  90\n MLE   60  95\ntop_py: MLE\navg_sql: 76.25',
+    },
+    {
+      title: 'Pipeline Stage Ownership Lookup',
+      description: 'Use a Python dictionary to map each lifecycle stage to its primary role owner.',
+      language: 'python',
+      code: `owners = {"ingest": "DE", "dashboard": "DA", "model": "DS", "deploy": "MLE"}
+print("Total stages:", len(owners))
+print("Model owner:", owners["model"])`,
+      lineExplanations: [
+        { line: 1, text: 'Maps each deliverable directly to the accountable team role.' },
+      ],
+      output: 'Total stages: 4\nModel owner: DS',
     },
   ],
   commonMistakes: [
@@ -165,6 +203,21 @@ print("Production API output:", predict_delay_risk(6.5, 24, True))`,
       why: 'Descriptive analytics, data governance, metric definitions, and causal statistical inference frequently deliver higher ROI to executives than predictive models.',
       correction: 'Value every stage of the data lifecycle equally: high quality analysis saves companies millions without training a single model.',
     },
+    {
+      mistake: 'Expecting one junior hire to master DE, DA, DS, and MLE equally',
+      why: 'The mythical "unicorn" creates burnout and fragile systems.',
+      correction: 'Build T-shaped skills: deep in one role, literate in adjacent handoffs.',
+    },
+    {
+      mistake: 'Skipping SQL to jump straight into deep learning',
+      why: 'Nearly every industry dataset lives in relational warehouses first.',
+      correction: 'Master SQL joins, aggregations, and window functions alongside Python.',
+    },
+    {
+      mistake: 'Ignoring MLOps and deployment constraints during modeling',
+      why: 'A model that takes 4 seconds per request cannot power real-time scoring.',
+      correction: 'Align latency, memory, and monitoring targets with MLE early.',
+    },
   ],
   thinkingStrategies: [
     {
@@ -180,6 +233,12 @@ print("Production API output:", predict_delay_risk(6.5, 24, True))`,
       reasoning:
         'Jupyter Notebooks are experimentation sandboxes, not production servers. When a model needs to handle thousands of concurrent API requests, maintain <20ms latency, monitor for data drift, and automatically failover, ML Engineering practices are essential.',
       ruleOfThumb: 'Data Science validates "Can we build a useful model?"; ML Engineering solves "Can this model run reliably for 1,000,000 users?"',
+    },
+    {
+      question: 'Which role should own this blocker?',
+      context: 'A stakeholder reports a stale dashboard number.',
+      reasoning: 'Trace backwards: broken UI → DA, wrong metric logic → DS/DA, missing table load → DE.',
+      ruleOfThumb: 'Fix data quality upstream at the source layer.',
     },
   ],
   quiz: [
@@ -290,6 +349,13 @@ print("Production API output:", predict_delay_risk(6.5, 24, True))`,
       ],
       correctIndex: 1,
       explanation: 'Selecting tools based on problem requirements prevents over-engineering and ensures data projects deliver fast, robust, and maintainable business value.',
+    },
+    {
+      id: 'q1-2-10',
+      question: 'Which tool is primarily associated with automated ETL orchestration?',
+      options: ['Seaborn', 'Apache Airflow', 'Matplotlib', 'Jupyter Markdown'],
+      correctIndex: 1,
+      explanation: 'Airflow schedules and monitors multi-step data engineering pipelines.',
     },
   ],
   summary: {
