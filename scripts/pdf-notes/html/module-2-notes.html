@@ -129,6 +129,16 @@
       font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 3pt;
     }
 
+    /* Key Definitions Box */
+    .defs-box {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #6929c4;
+      background: #fafafa; padding: 5pt 8pt; margin-bottom: 6pt; break-inside: avoid;
+    }
+    .defs-box ul { margin: 0; padding-left: 11pt; font-size: 7.9pt; line-height: 1.4; color: #262626; }
+    .defs-box li { margin-bottom: 2pt; }
+    .defs-box li:last-child { margin-bottom: 0; }
+    .defs-box strong { color: #161616; }
+
     /* Example / Real-world snippet */
     .example-box {
       border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #007d79;
@@ -253,6 +263,15 @@
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>An API is a safe digital waiter that lets your program request live data from another app without seeing its database.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>REST API:</strong> An HTTP-based interface allowing software to request or send resources using URLs and methods (GET, POST).</li><li><strong>JSON:</strong> A lightweight, human-readable text format storing data as key-value pairs and lists.</li><li><strong>Data Stream:</strong> Continuous, real-time flow of event records (e.g., stock ticks or IoT readings) arriving sequentially.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -395,6 +414,15 @@ for row in weather_records:
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Web scraping reads public webpage HTML to pull out structured tables or lists when no official API exists.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Web Scraping:</strong> Automated extraction of structured information from HTML web pages using parsers like BeautifulSoup.</li><li><strong>DOM Tree:</strong> The hierarchical tree representation of HTML tags (html → body → div → table) inside a webpage.</li><li><strong>robots.txt:</strong> A site file specifying which paths automated bots and scrapers are allowed or disallowed to access.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -561,6 +589,15 @@ for item in movies_dataset:
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Different kinds of data need different math: you can average heights, not pin codes or T-shirt colors.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Nominal vs Ordinal:</strong> Nominal labels have no order (city, color); ordinal categories have a ranked order (low/medium/high).</li><li><strong>Discrete vs Continuous:</strong> Discrete takes countable integer values (orders); continuous can take any real value (height, temp).</li><li><strong>Structured vs Unstructured:</strong> Structured fits fixed rows/columns (SQL/CSV); unstructured lacks a schema (images, free text, audio).</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -710,6 +747,15 @@ Discounted 10%: ₹40,500.00</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Real datasets always have blanks; you decide whether to fill them smartly (impute) or remove them based on why they are missing.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Imputation:</strong> Replacing missing values (NaN) with reasoned estimates such as mean, median, mode, or forward-fill.</li><li><strong>MCAR / MAR / MNAR:</strong> Three missingness mechanisms: completely random, linked to observed columns, or linked to the missing value itself.</li><li><strong>Sentinel Value:</strong> A fake placeholder like -1 or 999 used to denote missing data that must be converted to NaN first.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -879,6 +925,15 @@ print(df[[&quot;marks_imputed&quot;, &quot;salary_imputed&quot;, &quot;city_impu
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Outliers are extreme values that stick far out from the crowd — either genuine rare events or simple typing mistakes.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Outlier:</strong> An observation that deviates markedly from the rest of a dataset, either from error or genuine rarity.</li><li><strong>IQR Rule (Tukey Fences):</strong> Flags values outside [Q1 − 1.5×IQR, Q3 + 1.5×IQR] as potential outliers without assuming normality.</li><li><strong>Z-Score:</strong> Measures how many standard deviations a value lies from the mean: z = (x − μ) / σ (commonly |z| &gt; 3).</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -1033,6 +1088,15 @@ print(df[[&quot;student_id&quot;, &quot;marks&quot;, &quot;z_score&quot;, &quot;
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Formatting makes messy text, dates, and units consistent so computers treat identical things as identical.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Data Standardization (Formatting):</strong> Enforcing consistent casing, whitespace, units, data types, and date formats (ISO 8601).</li><li><strong>Min-Max Normalization:</strong> Rescaling numeric values linearly into a fixed [0, 1] range: (x − min) / (max − min).</li><li><strong>Type Casting:</strong> Converting a column’s storage type (e.g., string &quot;$120.50&quot; → float 120.5) so math operations work.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -1211,6 +1275,15 @@ dtype: object</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Pandas is Excel on steroids for Python — filter, group, join, and summarize millions of rows in a few readable lines.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Series vs DataFrame:</strong> A Series is a single labeled 1D column; a DataFrame is a 2D labeled table of columns.</li><li><strong>loc vs iloc:</strong> .loc selects rows/columns by label name; .iloc selects strictly by integer position.</li><li><strong>GroupBy (Split-Apply-Combine):</strong> Splits data into groups by a key, applies an aggregation (mean/sum), and combines the summary.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           

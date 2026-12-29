@@ -365,6 +365,16 @@ function renderStyles(modNum, modTitle) {
       font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 3pt;
     }
 
+    /* Key Definitions Box */
+    .defs-box {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #6929c4;
+      background: #fafafa; padding: 5pt 8pt; margin-bottom: 6pt; break-inside: avoid;
+    }
+    .defs-box ul { margin: 0; padding-left: 11pt; font-size: 7.9pt; line-height: 1.4; color: #262626; }
+    .defs-box li { margin-bottom: 2pt; }
+    .defs-box li:last-child { margin-bottom: 0; }
+    .defs-box strong { color: #161616; }
+
     /* Example / Real-world snippet */
     .example-box {
       border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #007d79;
@@ -473,6 +483,15 @@ function buildModuleHtml(moduleMeta, lessons) {
 
       <div class="label">In Simple Words</div>
       <p class="explain">${simple ? `<strong>${esc(simple.plain)}</strong>` : `${esc(l.coreConcept?.headline || '')}: ${formatInline(l.coreConcept?.explanation || '')}`}</p>
+
+      ${simple?.defs?.length ? `
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            ${simple.defs.map(([term, def]) => `<li><strong>${esc(term)}:</strong> ${esc(def)}</li>`).join('')}
+          </ul>
+        </div>` : ''}
+
       ${pillars.length ? `
         <div class="pillars-grid">
           ${pillars.map((p) => `

@@ -129,6 +129,16 @@
       font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 3pt;
     }
 
+    /* Key Definitions Box */
+    .defs-box {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #6929c4;
+      background: #fafafa; padding: 5pt 8pt; margin-bottom: 6pt; break-inside: avoid;
+    }
+    .defs-box ul { margin: 0; padding-left: 11pt; font-size: 7.9pt; line-height: 1.4; color: #262626; }
+    .defs-box li { margin-bottom: 2pt; }
+    .defs-box li:last-child { margin-bottom: 0; }
+    .defs-box strong { color: #161616; }
+
     /* Example / Real-world snippet */
     .example-box {
       border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #007d79;
@@ -273,6 +283,15 @@
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Descriptive statistics summarize an entire pile of numbers into a few snapshots: typical value (center) and spread.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Mean, Median, Mode:</strong> Mean is the arithmetic average; median is the middle sorted value; mode is the most frequent value.</li><li><strong>Variance &amp; Std Dev:</strong> Variance averages squared deviations from the mean; standard deviation is its square root in original units.</li><li><strong>IQR (Interquartile Range):</strong> The middle 50% spread (Q3 − Q1), robust against extreme outliers.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -417,6 +436,15 @@ Name: Marks, dtype: float64</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>A distribution shows the shape of your data — whether values cluster smoothly in the middle or stretch into a long tail.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Histogram:</strong> A chart grouping continuous values into adjacent bins to visualize frequency density and shape.</li><li><strong>Skewness:</strong> Measures asymmetry: positive skew has a long right tail (mean &gt; median); negative has a long left tail.</li><li><strong>Modality:</strong> Number of distinct peaks in a distribution (unimodal = 1 peak, bimodal = 2 peaks).</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -573,6 +601,15 @@ Frequency Distribution Table:
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Good charts make hidden patterns jump out in 2 seconds — pick the chart that matches the question you are asking.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Scatter Plot:</strong> Plots paired numerical variables (x, y) as dots to reveal correlation, clusters, and outliers.</li><li><strong>Box Plot:</strong> Compact 5-number summary showing min, Q1, median, Q3, max, and potential outliers.</li><li><strong>Heatmap:</strong> A color-coded matrix grid commonly used to inspect pairwise correlations across many features.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -709,6 +746,15 @@ plt.show()</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Correlation measures how tightly two variables move together on a clean scale from −1 to +1.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Pearson Correlation (r):</strong> Normalized measure of linear association bounded in [−1, +1]; sensitive to outliers and curvature.</li><li><strong>Spearman Rank (ρₛ):</strong> Correlation computed on ordinal ranks, capturing monotonic curved relationships robustly.</li><li><strong>Multicollinearity:</strong> High correlation between two or more input features, causing unstable regression coefficients.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -861,6 +907,15 @@ Marks            0.997       0.987       0.941      -0.970   1.000</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Covariance checks if two variables move together just like correlation, but keeps the original units (not scaled to −1..+1).</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Covariance:</strong> Expected product of deviations from the means: positive means move together, negative means move opposite.</li><li><strong>Covariance Matrix (Σ):</strong> A symmetric p×p matrix with variances on the diagonal and pairwise covariances off the diagonal.</li><li><strong>Scale Dependence:</strong> Multiplying a variable by constant c multiplies its covariance by c, unlike dimensionless correlation.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -1023,6 +1078,15 @@ Shape without rowvar=False: (6, 6)</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Feature analysis picks the columns that genuinely help predict the answer and drops noisy or duplicate ones.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Feature Selection:</strong> Choosing the most informative subset of input variables to improve generalization and simplicity.</li><li><strong>Feature Redundancy:</strong> When two features carry nearly identical information (e.g., height_cm and height_m).</li><li><strong>Leakage Feature:</strong> An input column containing future or target-derived information unavailable at prediction time.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -1198,6 +1262,15 @@ Expected under independence:
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Probability distributions model the math behind randomness — coin flips, waiting times, and natural measurements.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>PMF vs PDF:</strong> PMF gives exact probabilities for discrete outcomes; PDF gives density whose area gives continuous probability.</li><li><strong>Normal Distribution:</strong> Symmetric bell curve fully defined by mean μ and standard deviation σ (68–95–99.7 rule).</li><li><strong>Binomial &amp; Poisson:</strong> Binomial counts successes in n independent trials; Poisson counts rare events per fixed interval.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -1339,6 +1412,15 @@ Uniform density = 0.0167</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Hypothesis testing is a courtroom trial for data: assume &quot;no difference&quot; (H₀) until strong evidence proves otherwise.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Null Hypothesis (H₀):</strong> The default baseline claim of &quot;no effect&quot; or &quot;no difference&quot; assumed true until evidence rejects it.</li><li><strong>p-Value:</strong> Probability of seeing data at least as extreme as observed, assuming H₀ is actually true.</li><li><strong>Type I vs Type II Error:</strong> Type I (α): false positive (rejecting true H₀). Type II (β): false negative (missing true effect).</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -1477,6 +1559,15 @@ Cohen's d = 1.96</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>ANOVA tests whether 3 or more group averages are truly different in ONE test instead of risking false alarms with many t-tests.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>One-Way ANOVA:</strong> A statistical test comparing means across 3+ groups by testing variance between vs within groups.</li><li><strong>F-Statistic:</strong> Ratio of between-group mean square to within-group mean square (F = MS_between / MS_within).</li><li><strong>Post-Hoc Test (Tukey HSD):</strong> Follow-up comparison used after ANOVA rejects H₀ to identify which specific group pairs differ.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -1606,6 +1697,15 @@ Residual     204.0  12.0       NaN       NaN</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>A confidence interval gives a realistic range around an estimate instead of pretending one single number is exact.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Confidence Interval (95%):</strong> An interval procedure that captures the true population parameter in 95% of repeated random samples.</li><li><strong>Margin of Error:</strong> Half-width of the interval (z* · SE), controlling how tightly the estimate is bounded.</li><li><strong>Statistical vs Practical Significance:</strong> Tiny p-value means an effect is likely non-zero; effect size tells whether it actually matters.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -1733,6 +1833,15 @@ t-test vs 70: t = 2.101, p = 0.0595
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>A statistical model splits what you see into Signal (real pattern) + Noise (random wiggle), judged on fresh unseen data.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Statistical Model:</strong> Mathematical approximation y = f(x) + ε capturing predictable signal f(x) separately from noise ε.</li><li><strong>Parameter vs Estimate:</strong> Parameters (β) are unknown population truths; estimates (β̂) are values computed from sample data.</li><li><strong>AIC / BIC:</strong> Information criteria balancing goodness-of-fit against parameter count penalty (lower is better).</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           

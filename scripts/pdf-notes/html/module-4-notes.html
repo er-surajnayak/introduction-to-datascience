@@ -129,6 +129,16 @@
       font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 3pt;
     }
 
+    /* Key Definitions Box */
+    .defs-box {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #6929c4;
+      background: #fafafa; padding: 5pt 8pt; margin-bottom: 6pt; break-inside: avoid;
+    }
+    .defs-box ul { margin: 0; padding-left: 11pt; font-size: 7.9pt; line-height: 1.4; color: #262626; }
+    .defs-box li { margin-bottom: 2pt; }
+    .defs-box li:last-child { margin-bottom: 0; }
+    .defs-box strong { color: #161616; }
+
     /* Example / Real-world snippet */
     .example-box {
       border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #007d79;
@@ -248,6 +258,15 @@
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Time series data is ordered by clock or calendar — shuffling rows destroys the story, like shuffling frames of a movie.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Time Series:</strong> A chronologically ordered sequence of observations indexed by time {y_t : t = 1, …, T}.</li><li><strong>Resampling:</strong> Aggregating a time series to a coarser/finer frequency (e.g., daily sales summed to monthly totals).</li><li><strong>Lag Feature:</strong> A shifted past value y_{t−k} aligned with time t to quantify temporal memory without leakage.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -395,6 +414,15 @@ Test period:  2026-01-09 to 2026-01-10 (2 days)</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>A stationary series keeps roughly the same average and wiggle over time, so past patterns stay trustworthy.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Weak Stationarity:</strong> Constant mean E[y_t] = μ, constant variance Var(y_t) = σ², and lag-only autocovariance.</li><li><strong>Unit Root (Random Walk):</strong> A non-stationary process y_t = y_{t−1} + ε_t where random shocks accumulate permanently.</li><li><strong>ADF Test:</strong> Augmented Dickey-Fuller test evaluating H₀: unit root (non-stationary). p &lt; 0.05 confirms stationarity.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -520,6 +548,15 @@ Log-return std (H1 vs H2): 0.0199 vs 0.0213</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Moving averages smooth out bumpy noise by averaging recent days so the real direction stands out clearly.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>SMA (Simple Moving Average):</strong> Unweighted mean of the last k observations; lags behind turns by (k − 1) / 2 steps.</li><li><strong>EMA (Exponential Moving Average):</strong> Weighted recursive average giving exponentially higher weight α(1 − α)^j to recent points.</li><li><strong>Span ↔ Alpha:</strong> Mapping between Pandas span s and smoothing constant α: α = 2 / (s + 1).</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -655,6 +692,15 @@ EMA(0.4) 1-step RMSE: 12.28</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Exponential smoothing forecasts the future by blending your last guess with how wrong it just was.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>SES (Simple ES):</strong> Tracks level ℓ_t only (parameter α), producing a flat horizontal multi-step forecast.</li><li><strong>Holt’s Linear Trend:</strong> Adds a slope state b_t (parameter β) to project linear upward or downward trends forward.</li><li><strong>Holt-Winters (Triple ES):</strong> Adds seasonal index s_t (parameter γ, period m) to forecast level, trend, and seasonality.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -789,6 +835,15 @@ Next 4 quarters: [60.2, 84.3, 75.9, 62.6]</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Decomposition splits a bumpy time series into three clean layers: long-term Trend, repeating Seasonality, and leftover Noise.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Additive vs Multiplicative:</strong> Additive (T+S+R) fits constant wave height; multiplicative (T×S×R) fits swings scaling with trend.</li><li><strong>Seasonal Adjustment:</strong> Removing estimated seasonality (Y − S or Y / S) to expose true underlying growth.</li><li><strong>Cycle vs Seasonality:</strong> Seasonality repeats at a fixed calendar period; cycles fluctuate in duration and amplitude.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -919,6 +974,15 @@ print(f&quot;Trend Strength F_T: {ft:.3f} | Seasonal Strength F_S: {fs:.3f}&quot
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Autocorrelation checks how strongly today resembles yesterday, last week, or last year.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>ACF (Autocorrelation):</strong> Total linear correlation between y_t and y_{t−k}, including indirect chains via intermediate lags.</li><li><strong>PACF (Partial ACF):</strong> Direct correlation between y_t and y_{t−k} after removing the effects of lags 1 through k−1.</li><li><strong>White Noise:</strong> Uncorrelated random errors centered at zero; all lags k ≥ 1 lie inside ±1.96/√n bands.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           

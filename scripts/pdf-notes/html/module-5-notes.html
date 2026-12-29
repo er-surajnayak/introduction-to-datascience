@@ -129,6 +129,16 @@
       font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 3pt;
     }
 
+    /* Key Definitions Box */
+    .defs-box {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #6929c4;
+      background: #fafafa; padding: 5pt 8pt; margin-bottom: 6pt; break-inside: avoid;
+    }
+    .defs-box ul { margin: 0; padding-left: 11pt; font-size: 7.9pt; line-height: 1.4; color: #262626; }
+    .defs-box li { margin-bottom: 2pt; }
+    .defs-box li:last-child { margin-bottom: 0; }
+    .defs-box strong { color: #161616; }
+
     /* Example / Real-world snippet */
     .example-box {
       border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #007d79;
@@ -248,6 +258,15 @@
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Simple linear regression draws the single best straight line through scattered dots by making squared misses as small as possible.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>OLS (Ordinary Least Squares):</strong> Method choosing β₀ and β₁ that minimize the Sum of Squared Residuals (SSE).</li><li><strong>Residual (eᵢ):</strong> Signed prediction error on an observation: actual minus predicted (eᵢ = yᵢ − ŷᵢ).</li><li><strong>Gradient Descent:</strong> Iterative optimization algorithm stepping downhill opposite the loss gradient using learning rate η.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -380,6 +399,15 @@ print(f&quot;beta0 = {beta0:.4f}, beta1 = {beta1:.4f}, MSE = {mse:.4f}&quot;)</p
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Multiple regression uses several clues at once to predict one outcome, measuring each clue’s effect while holding others fixed.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Multiple Linear Regression:</strong> Models y as a linear combination of p features: ŷ = β₀ + β₁x₁ + … + βₚxₚ.</li><li><strong>Normal Equation:</strong> Closed-form matrix solution β̂ = (XᵀX)⁻¹Xᵀy yielding exact OLS weights.</li><li><strong>VIF (Variance Inflation Factor):</strong> Measures multicollinearity severity per feature: VIFⱼ = 1 / (1 − Rⱼ²).</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -524,6 +552,15 @@ Effect of +1 hour (practice fixed): 4.5 marks</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Feature scaling puts big numbers and small numbers on a fair playing field so giant units do not bully the model.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Standardization (Z-Score):</strong> Centers a feature to mean 0 and standard deviation 1: z = (x − μ) / σ.</li><li><strong>Min-Max Scaling:</strong> Rescales values linearly into [0, 1] using (x − min) / (max − min); sensitive to outliers.</li><li><strong>Robust Scaler:</strong> Scales using median and IQR, staying unaffected by extreme outlier spikes.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -672,6 +709,15 @@ Robust-scaled rows:
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Overfitting is memorizing practice questions without understanding — great score on training, poor score on the real exam.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Bias–Variance Tradeoff:</strong> Test MSE = Bias² + Variance + σ². Too simple → high bias; too complex → high variance.</li><li><strong>K-Fold Cross-Validation:</strong> Rotates the held-out validation fold K times and averages scores for reliable model selection.</li><li><strong>Ridge (L2) Regularization:</strong> Adds penalty α·Σwⱼ² to shrink large weights and tame overfitting variance.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -803,6 +849,15 @@ deg=5: CV_RMSE=5.327 +/- 5.556 | folds=[14.84, 1.17, 0.91, 1.21, 8.51]</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Residuals are the model’s leftovers (actual − predicted). Clean random crumbs mean you can trust the line; shapes mean trouble.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Heteroscedasticity:</strong> Non-constant residual variance (funnel shape) violating OLS constant-spread assumptions.</li><li><strong>R² vs Adjusted R²:</strong> R² = 1 − RSS/TSS measures variance explained; Adjusted R² penalizes useless extra features p.</li><li><strong>High Leverage Point:</strong> An observation with an extreme x value far from x̄ capable of strongly tilting the OLS slope.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
@@ -934,6 +989,15 @@ p=11 (noise=10): R2=0.9790 | Adj_R2=0.9613</pre>
 
       <div class="label">In Simple Words</div>
       <p class="explain"><strong>Scikit-learn gives every ML algorithm the exact same simple buttons: .fit(), .predict(), and .score().</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Estimator &amp; Transformer:</strong> Estimators learn targets (.fit/.predict/.score); transformers reshape features (.fit/.transform).</li><li><strong>Pipeline:</strong> Chains preprocessing steps and an estimator into one atomic, leakage-proof object.</li><li><strong>GridSearchCV:</strong> Exhaustively evaluates combinations of hyperparameters using K-fold cross-validation.</li>
+          </ul>
+        </div>
+
       
         <div class="pillars-grid">
           
