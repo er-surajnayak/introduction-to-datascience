@@ -216,6 +216,15 @@ export const quickAccessItems: QuickAccessItem[] = [
     badge: 'AI Active',
   },
   {
+    id: 'pdf-notes',
+    title: 'Module PDF Notes',
+    description: 'Downloadable IBM Carbon exam study notes for every module — objectives, deep dive, formula sheet, rapid revision and practice questions with model answers.',
+    category: 'Exam Prep',
+    status: 'available',
+    iconType: 'document',
+    badge: '5 PDFs Live',
+  },
+  {
     id: 'real-world-tasks',
     title: 'Real-World Tasks',
     description: 'Hands-on guided industry capstone datasets from fintech, healthcare, and e-commerce domains.',

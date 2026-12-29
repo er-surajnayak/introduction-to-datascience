@@ -182,6 +182,38 @@ export function QuickAccessSection() {
                     Launch Ask DI (AI Mentor)
                   </Button>
                 </Link>
+              ) : item.id === 'pdf-notes' ? (
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(52px, 1fr))',
+                    gap: '0.4rem',
+                  }}
+                >
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <a
+                      key={n}
+                      href={`/notes/module-${n}-notes.pdf`}
+                      download={`module-${n}-notes.pdf`}
+                      aria-label={`Download Module ${n} PDF notes`}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <Button
+                        kind="primary"
+                        size="md"
+                        style={{
+                          width: '100%',
+                          fontSize: '0.8rem',
+                          backgroundColor: '#0f62fe',
+                          justifyContent: 'center',
+                          paddingInline: '0.4rem',
+                        }}
+                      >
+                        {`M${n} PDF`}
+                      </Button>
+                    </a>
+                  ))}
+                </div>
               ) : (
                 <Link href="/real-world-tasks" passHref legacyBehavior>
                   <Button
