@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DS-201 Module 05: Linear Regression and Model Building</title>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+    @page {
+      size: A4;
+      margin: 18mm 14mm 17mm 14mm;
+      @top-left {
+        content: "DS-201 · MODULE 05";
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #0f62fe;
+        border-bottom: 0.75pt solid #d0d0d0;
+        padding-bottom: 3pt;
+        margin-bottom: 6pt;
+      }
+      @top-right {
+        content: "Linear Regression and Model Building";
+        font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+        font-size: 7.5pt;
+        color: #525252;
+        border-bottom: 0.75pt solid #d0d0d0;
+        padding-bottom: 3pt;
+        margin-bottom: 6pt;
+      }
+      @bottom-left {
+        content: "DI Notes — Exam Study Material  ·  ds-svu.vercel.app";
+        font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+        font-size: 7pt;
+        color: #6f6f6f;
+        border-top: 0.5pt solid #e0e0e0;
+        padding-top: 3pt;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 7pt;
+        color: #525252;
+        border-top: 0.5pt solid #e0e0e0;
+        padding-top: 3pt;
+      }
+    }
+
+    @page :first {
+      margin: 0;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #161616;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 9pt;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Cover Page */
+    .cover {
+      width: 210mm;
+      height: 296mm;
+      padding: 24mm 20mm 20mm 24mm;
+      border-left: 8mm solid #0f62fe;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      background: #ffffff;
+    }
+    .cover-eyebrow {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 10pt;
+      font-weight: 600;
+      color: #0f62fe;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10pt;
+    }
+    .cover-course {
+      font-size: 12pt;
+      color: #525252;
+      font-weight: 500;
+      margin-bottom: 4pt;
+    }
+    .cover-title {
+      font-size: 32pt;
+      font-weight: 700;
+      color: #161616;
+      line-height: 1.1;
+      margin: 8pt 0 10pt;
+      letter-spacing: -0.02em;
+    }
+    .cover-subtitle {
+      font-size: 13pt;
+      color: #0f62fe;
+      font-weight: 500;
+      line-height: 1.4;
+      margin: 0 0 16pt;
+    }
+    .cover-desc {
+      font-size: 10pt;
+      color: #393939;
+      line-height: 1.55;
+      max-width: 155mm;
+      margin: 0 0 22pt;
+    }
+    .cover-meta-row {
+      display: flex;
+      gap: 10pt;
+      flex-wrap: wrap;
+      margin-bottom: 24pt;
+    }
+    .meta-badge {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 8.5pt;
+      padding: 4pt 9pt;
+      border: 1pt solid #d0d0d0;
+      background: #f4f4f4;
+      color: #161616;
+      border-radius: 2pt;
+    }
+    .meta-badge.primary {
+      border-color: #0f62fe;
+      background: #edf5ff;
+      color: #0043ce;
+      font-weight: 600;
+    }
+    .cover-topics-title {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #525252;
+      margin-bottom: 8pt;
+      border-bottom: 1pt solid #0f62fe;
+      padding-bottom: 4pt;
+    }
+    .cover-topics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+    }
+    .cover-topics-table td {
+      padding: 6.5pt 6pt;
+      border-bottom: 0.5pt solid #e0e0e0;
+      vertical-align: top;
+    }
+    .cover-topics-table td.num {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-weight: 700;
+      color: #0f62fe;
+      width: 14mm;
+    }
+    .cover-topics-table td.time {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 8pt;
+      color: #6f6f6f;
+      text-align: right;
+      width: 22mm;
+    }
+    .cover-footer {
+      border-top: 1pt solid #e0e0e0;
+      padding-top: 12pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 9pt;
+      color: #525252;
+    }
+    .cover-footer strong { color: #161616; }
+    .cover-url {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      color: #0f62fe;
+      font-weight: 600;
+    }
+
+    /* Section Breaks */
+    .page-break { page-break-before: always; }
+
+    /* TOC */
+    .section-title {
+      font-size: 18pt;
+      font-weight: 700;
+      color: #161616;
+      border-bottom: 2.5pt solid #0f62fe;
+      padding-bottom: 5pt;
+      margin: 0 0 12pt;
+    }
+    .toc-list { width: 100%; border-collapse: collapse; margin-top: 8pt; }
+    .toc-list td {
+      padding: 7pt 6pt;
+      border-bottom: 0.5pt solid #e0e0e0;
+      font-size: 9.5pt;
+    }
+    .toc-list tr.toc-special td {
+      background: #f4f4f4;
+      font-weight: 600;
+    }
+    .toc-num {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-weight: 700;
+      color: #0f62fe;
+      width: 18mm;
+    }
+    .toc-meta {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 8pt;
+      color: #6f6f6f;
+      text-align: right;
+    }
+
+    /* Topic Header */
+    .topic-header {
+      border-top: 3.5pt solid #0f62fe;
+      background: #f4f4f4;
+      padding: 10pt 12pt;
+      margin-bottom: 10pt;
+      break-inside: avoid;
+    }
+    .topic-kicker {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #0f62fe;
+      text-transform: uppercase;
+      margin-bottom: 3pt;
+    }
+    .topic-title {
+      font-size: 17pt;
+      font-weight: 700;
+      margin: 0 0 3pt;
+      color: #161616;
+      line-height: 1.18;
+    }
+    .topic-subtitle {
+      font-size: 9pt;
+      color: #393939;
+      margin: 0;
+    }
+
+    /* Subheadings */
+    h3.subhead {
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0f62fe;
+      margin: 11pt 0 5pt;
+      border-bottom: 0.75pt solid #d0e2ff;
+      padding-bottom: 2pt;
+      break-after: avoid;
+    }
+
+    /* Objectives */
+    .objectives-box {
+      background: #edf5ff;
+      border-left: 3pt solid #0f62fe;
+      padding: 8pt 11pt;
+      margin-bottom: 9pt;
+      break-inside: avoid;
+    }
+    .objectives-box ul {
+      margin: 4pt 0 0;
+      padding-left: 14pt;
+      font-size: 8.6pt;
+    }
+    .objectives-box li { margin-bottom: 2.5pt; }
+
+    /* Hook */
+    .hook-box {
+      border: 0.75pt solid #e0e0e0;
+      border-left: 3pt solid #007d79;
+      padding: 7pt 10pt;
+      background: #fafafa;
+      margin-bottom: 9pt;
+      font-size: 8.5pt;
+      break-inside: avoid;
+    }
+    .hook-box p { margin: 3pt 0; }
+
+    /* Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6pt;
+      margin-bottom: 9pt;
+    }
+    .pillar-card {
+      border: 0.75pt solid #d0d0d0;
+      padding: 6.5pt 8.5pt;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .pillar-title {
+      font-weight: 700;
+      font-size: 8.7pt;
+      color: #161616;
+      margin-bottom: 2pt;
+    }
+    .pillar-desc { font-size: 8.1pt; color: #393939; line-height: 1.4; }
+
+    /* Deep Dive Cards */
+    .dd-card {
+      border: 0.6pt solid #e0e0e0;
+      background: #fafafa;
+      padding: 6pt 9pt;
+      margin-bottom: 5.5pt;
+      break-inside: avoid;
+    }
+    .dd-heading {
+      font-weight: 700;
+      font-size: 8.7pt;
+      color: #161616;
+      margin-bottom: 3pt;
+    }
+    .dd-list { margin: 0; padding-left: 13pt; font-size: 8.2pt; color: #262626; }
+    .dd-list li { margin-bottom: 1.8pt; }
+    .dd-para { font-size: 8.3pt; color: #262626; margin: 0 0 5pt; }
+    .pipeline-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3pt;
+      margin: 6pt 0;
+      padding: 6pt;
+      background: #f4f4f4;
+      border: 0.6pt solid #d0d0d0;
+      break-inside: avoid;
+    }
+    .pipe-step {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.4pt;
+      padding: 2pt 5pt;
+      border: 0.6pt solid #0f62fe;
+      background: #ffffff;
+      color: #0043ce;
+    }
+    .pipe-arrow { color: #0f62fe; font-weight: 700; font-size: 8pt; }
+
+    /* Equations */
+    .eq-box {
+      background: #edf5ff;
+      border: 0.75pt solid #a6c8ff;
+      border-left: 3pt solid #0f62fe;
+      padding: 5.5pt 9pt;
+      margin-bottom: 4.5pt;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 8.4pt;
+      color: #161616;
+      break-inside: avoid;
+      overflow-wrap: anywhere;
+    }
+    .inline-math { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 8.2pt; }
+    .inline-code {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.9pt;
+      background: #f4f4f4;
+      padding: 0.5pt 3pt;
+      border: 0.4pt solid #d0d0d0;
+      border-radius: 2pt;
+    }
+
+    /* Code Blocks */
+    .code-wrap {
+      border: 0.75pt solid #c6c6c6;
+      margin-bottom: 7pt;
+      break-inside: avoid;
+    }
+    .code-header {
+      background: #e0e0e0;
+      padding: 3.5pt 8pt;
+      font-size: 8pt;
+      font-weight: 700;
+      color: #161616;
+    }
+    pre.code-block {
+      margin: 0;
+      padding: 6pt 8pt;
+      background: #f4f4f4;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.1pt;
+      line-height: 1.38;
+      color: #161616;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    pre.output-block {
+      margin: 0;
+      padding: 5pt 8pt;
+      background: #defbe6;
+      border-top: 0.75pt solid #24a148;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.0pt;
+      line-height: 1.35;
+      color: #0e6027;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* Mistakes Table */
+    table.mistakes-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.8pt;
+      margin-bottom: 8pt;
+    }
+    table.mistakes-tbl th {
+      background: #161616;
+      color: #ffffff;
+      text-align: left;
+      padding: 4pt 6pt;
+      font-weight: 600;
+      font-size: 7.5pt;
+    }
+    table.mistakes-tbl td {
+      padding: 4pt 6pt;
+      border-bottom: 0.5pt solid #d0d0d0;
+      vertical-align: top;
+    }
+    table.mistakes-tbl tr { break-inside: avoid; }
+    table.mistakes-tbl tr:nth-child(even) td { background: #fafafa; }
+
+    /* Summary Box */
+    .summary-box {
+      border: 0.75pt solid #0f62fe;
+      background: #f4f4f4;
+      padding: 7pt 10pt;
+      margin-top: 7pt;
+      break-inside: avoid;
+    }
+    .summary-box ul { margin: 4pt 0 0; padding-left: 14pt; font-size: 8.2pt; }
+    .summary-box li { margin-bottom: 2pt; }
+
+    /* Checklist */
+    .checklist-item {
+      display: flex;
+      gap: 7pt;
+      padding: 3.5pt 0;
+      border-bottom: 0.4pt solid #e0e0e0;
+      font-size: 8.3pt;
+      break-inside: avoid;
+    }
+    .chk-box {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      color: #0f62fe;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Question Bank */
+    .q-card {
+      border: 0.6pt solid #d0d0d0;
+      border-left: 2.5pt solid #0f62fe;
+      padding: 6pt 9pt;
+      margin-bottom: 6pt;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .q-head { font-weight: 700; font-size: 8.5pt; margin-bottom: 3pt; color: #161616; }
+    .q-meta {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.2pt;
+      color: #0f62fe;
+      margin-bottom: 2pt;
+    }
+    .q-ans { font-size: 7.9pt; color: #393939; margin-top: 3pt; }
+    .q-ans ul { margin: 2pt 0 0; padding-left: 13pt; }
+    .q-ans li { margin-bottom: 1.5pt; }
+  </style>
+</head>
+<body>
+  
+  <section class="cover">
+    <div>
+      <div class="cover-course">Introduction to Data Science (DS-201)</div>
+      <div class="cover-eyebrow">Module 05 · Exam Study Material</div>
+      <h1 class="cover-title">Linear Regression and Model Building</h1>
+      <p class="cover-subtitle">Cost Functions, Gradient Descent &amp; Scikit-Learn Pipelines</p>
+      <p class="cover-desc">Bridge mathematics and engineering code. Formulate Ordinary Least Squares, optimize weights with gradient descent, scale features, and evaluate real predictive models.</p>
+      <div class="cover-meta-row">
+        <span class="meta-badge primary">6 Topics</span>
+        <span class="meta-badge">Advanced</span>
+        <span class="meta-badge">Est. 7-8 hrs</span>
+        <span class="meta-badge">36 Practice Qs</span>
+      </div>
+      <div class="cover-topics-title">Topics Included</div>
+      <table class="cover-topics-table">
+        
+          <tr>
+            <td class="num">5.1</td>
+            <td><strong>Linear Regression Theory &amp; Loss</strong></td>
+            <td class="time">~45 min</td>
+          </tr>
+          <tr>
+            <td class="num">5.2</td>
+            <td><strong>Multiple Linear Regression &amp; Matrix Form</strong></td>
+            <td class="time">~50 min</td>
+          </tr>
+          <tr>
+            <td class="num">5.3</td>
+            <td><strong>Feature Scaling &amp; Standardization</strong></td>
+            <td class="time">~35 min</td>
+          </tr>
+          <tr>
+            <td class="num">5.4</td>
+            <td><strong>Model Training &amp; Overfitting Checks</strong></td>
+            <td class="time">~45 min</td>
+          </tr>
+          <tr>
+            <td class="num">5.5</td>
+            <td><strong>Prediction, Residuals &amp; Interpretation</strong></td>
+            <td class="time">~40 min</td>
+          </tr>
+          <tr>
+            <td class="num">5.6</td>
+            <td><strong>Introduction to Scikit-Learn Estimators</strong></td>
+            <td class="time">~55 min</td>
+          </tr>
+      </table>
+    </div>
+    <div class="cover-footer">
+      <div>
+        <strong>DI Notes — Exam Study Material</strong><br/>
+        Print-friendly A4 Edition · IBM Carbon Design
+      </div>
+      <div class="cover-url">https://ds-svu.vercel.app</div>
+    </div>
+  </section>
+  
+  <section>
+    <h2 class="section-title">Table of Contents</h2>
+    <table class="toc-list">
+      
+        <tr>
+          <td class="toc-num">5.1</td>
+          <td>Linear Regression Theory &amp; Loss<br/><span style="font-size:7.8pt;color:#6f6f6f;">One straight line, chosen by squared error: OLS, the loss bowl, gradient descent, and honest metrics</span></td>
+          <td class="toc-meta">Advanced · ~45m</td>
+        </tr>
+        <tr>
+          <td class="toc-num">5.2</td>
+          <td>Multiple Linear Regression &amp; Matrix Form<br/><span style="font-size:7.8pt;color:#6f6f6f;">Many features, one plane: partial coefficients, the design matrix, and the normal equation</span></td>
+          <td class="toc-meta">Advanced · ~50m</td>
+        </tr>
+        <tr>
+          <td class="toc-num">5.3</td>
+          <td>Feature Scaling &amp; Standardization<br/><span style="font-size:7.8pt;color:#6f6f6f;">Same predictions, different geometry: coefficients, gradient descent, distances, and leakage</span></td>
+          <td class="toc-meta">Advanced · ~35m</td>
+        </tr>
+        <tr>
+          <td class="toc-num">5.4</td>
+          <td>Model Training &amp; Overfitting Checks<br/><span style="font-size:7.8pt;color:#6f6f6f;">Train/Test Splits, Bias–Variance Tradeoff, K-Fold Cross-Validation, Data Leakage, Learning Curves, and Ridge Regularization</span></td>
+          <td class="toc-meta">Advanced · ~45m</td>
+        </tr>
+        <tr>
+          <td class="toc-num">5.5</td>
+          <td>Prediction, Residuals &amp; Interpretation<br/><span style="font-size:7.8pt;color:#6f6f6f;">Residual Diagnostics, Heteroscedasticity, Q–Q Normality, Leverage, R² vs. Adjusted R², Coefficient Meaning, and Error Metrics</span></td>
+          <td class="toc-meta">Advanced · ~40m</td>
+        </tr>
+        <tr>
+          <td class="toc-num">5.6</td>
+          <td>Introduction to Scikit-Learn Estimators<br/><span style="font-size:7.8pt;color:#6f6f6f;">The Unified Estimator API, 2D Array Shapes, ColumnTransformer, Pipelines, GridSearchCV, Scoring Conventions, and joblib Persistence</span></td>
+          <td class="toc-meta">Advanced · ~55m</td>
+        </tr>
+      <tr class="toc-special">
+        <td class="toc-num">REF</td>
+        <td>Module 05 Formula Sheet</td>
+        <td class="toc-meta">27 equations</td>
+      </tr>
+      <tr class="toc-special">
+        <td class="toc-num">CHK</td>
+        <td>Rapid-Revision Checklist</td>
+        <td class="toc-meta">36 checkpoints</td>
+      </tr>
+      
+      <tr class="toc-special">
+        <td class="toc-num">QB</td>
+        <td>Practice Question Bank (Part A, B, C)</td>
+        <td class="toc-meta">18 A · 12 B · 6 C</td>
+      </tr>
+    </table>
+  </section>
+  
+    <section class="page-break">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.1 · Advanced · ~45 min</div>
+        <h2 class="topic-title">Linear Regression Theory &amp; Loss</h2>
+        <p class="topic-subtitle">One straight line, chosen by squared error: OLS, the loss bowl, gradient descent, and honest metrics</p>
+      </div>
+
+      <div class="objectives-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
+        <ul><li>Read y = β0 + β1x + ε term by term; separate prediction ŷ, residual e, and noise ε.</li><li>Derive OLS: slope = Cov(x, y)/Var(x), intercept = ȳ − β1x̄; line passes through (x̄, ȳ).</li><li>Score a line with SSE, MSE, RMSE, MAE, and R²; state each unit and what it rewards.</li><li>Explain the convex loss bowl: one global minimum, gradient zero exactly at OLS.</li><li>Run gradient descent by hand: update rule, learning-rate choice, divergence risk.</li><li>Guard the edges: slope units vs correlation, extrapolation, outlier pull, assumptions preview.</li></ul>
+      </div>
+
+      <div class="hook-box">
+        <p><strong>Five Students, One Question: What Does One More Hour Buy?:</strong> Five students studied 1, 2, 3, 4, 5 hours and scored 52, 55, 61, 64, 70 marks. A teacher wants one rule: expected marks for any study time, and the value of one extra hour. Linear regression answers with a single line — ŷ = 46.9 + 4.5x — chosen not by eye, but as the line whose squared misses are smallest possible.</p>
+        <p><strong>Analogy:</strong> Fitting the line is pitching a tent over five pegs: every peg pulls the canvas toward itself, and a far peg pulls hardest because its rope is squared. OLS is the exact spot where all pulls balance.</p>
+      </div>
+
+      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
+      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>OLS Picks the Line That Minimises Squared Residuals — Nothing More, Nothing Less</strong> — Assume marks = intercept + slope × hours + noise. For any candidate line, each residual e = y − ŷ measures a miss. Squaring makes misses positive and punishes big misses disproportionately. Summing gives SSE, a convex bowl over (β0, β1) with one bottom. OLS is that bottom, found in closed form; gradient descent walks downhill to the same place.</p>
+      <div class="pillars-grid">
+        
+          <div class="pillar-card">
+            <div class="pillar-title">1. Model, Prediction, Residual</div>
+            <div class="pillar-desc">y = β0 + β1x + ε is the claim about the world; ŷ = β0 + β1x is the usable prediction; e = y − ŷ is what the line missed. ε is unknowable noise, e is its observable estimate.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">2. Closed Form From Covariance</div>
+            <div class="pillar-desc">β1 = Cov(x, y)/Var(x) = 45/10 = 4.5 marks per hour. β0 = ȳ − β1x̄ = 60.4 − 13.5 = 46.9. The line always passes through the means point (3, 60.4).</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">3. Squared Loss, Convex Bowl</div>
+            <div class="pillar-desc">SSE(β0, β1) is quadratic and convex: one global minimum, no local traps. Gradient = 0 there, which is exactly where the OLS formulas come from.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">4. Metrics Answer Different Questions</div>
+            <div class="pillar-desc">MSE/RMSE/MAE measure miss size (RMSE/MAE in marks, MSE in marks²). R² = 0.987 measures variance explained vs predicting the mean. None of them proves causation or safety outside the data.</div>
+          </div>
+      </div>
+
+      <h3 class="subhead">Mathematical Foundations: From Residuals to the Bottom of the Bowl</h3>
+      <div class="dd-card">
+        <div class="dd-heading">1. The model: a line plus noise.</div>
+        <ul class="dd-list">
+          <li>Claim: y = β0 + β1x + ε, with E[ε | x] = 0</li>
+<li>β0: predicted y at x = 0 (here 46.9 marks — already outside observed hours 1–5)</li>
+<li>β1: change in ŷ per +1 unit of x, in y-units per x-unit (marks per hour)</li>
+<li>ŷ = β0 + β1x is the prediction; residual e = y − ŷ is the observed miss</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">2. Worked example: hours [1, 2, 3, 4, 5], marks [52, 55, 61, 64, 70].</div>
+        <ul class="dd-list">
+          <li>Means: x̄ = 3 hours, ȳ = 60.4 marks</li>
+<li>Σ(x − x̄)(y − ȳ) = 45; Σ(x − x̄)² = 10</li>
+<li>Slope: β1 = 45/10 = 4.5 marks/hour; intercept: β0 = 60.4 − 4.5 × 3 = 46.9</li>
+<li>Predictions ŷ: [51.4, 55.9, 60.4, 64.9, 69.4]; residuals e: [+0.6, −0.9, +0.6, −0.9, +0.6]</li>
+<li>Residuals sum to 0 — always true for OLS with an intercept</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">3. Loss: square, then sum.</div>
+        <ul class="dd-list">
+          <li>SSE = Σe² = 0.36 + 0.81 + 0.36 + 0.81 + 0.36 = 2.70</li>
+<li>MSE = SSE/n = 0.54 marks²; RMSE = √MSE = 0.735 marks; MAE = mean|e| = 0.72 marks</li>
+<li>Squaring: sign disappears, a miss of 2 costs 4× a miss of 1</li>
+<li>R² = 1 − SSE/SST, SST = Σ(y − ȳ)² = 205.2 → R² = 1 − 2.70/205.2 = 0.9868</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">4. Why OLS is optimal: the bowl has one bottom.</div>
+        <ul class="dd-list">
+          <li>SSE(β0, β1) is a convex quadratic — every slice is a parabola opening upward</li>
+<li>Setting ∂SSE/∂β0 = 0 and ∂SSE/∂β1 = 0 gives the two OLS formulas above</li>
+<li>Slice through the means: SSE(β1) = 2.70 + 10(β1 − 4.5)², minimum exactly at β1 = 4.5</li>
+<li>Gradient sign tells direction: left of 4.5 slope should rise, right of 4.5 it should fall</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">5. Gradient descent: walking to the same bottom.</div>
+        <ul class="dd-list">
+          <li>Gradients of MSE: ∂MSE/∂β0 = −2·mean(e), ∂MSE/∂β1 = −2·mean(e·x), e = y − ŷ</li>
+<li>Update: β ← β − lr × gradient, i.e. β0 += lr·2·mean(e), β1 += lr·2·mean(e·x)</li>
+<li>From (0, 0) with lr = 0.05, 500 steps land at β0 = 46.8916, β1 = 4.5023, MSE = 0.5400</li>
+<li>lr too large overshoots: on this raw scale lr = 0.1 diverges — feature scaling fixes it later</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">6. Slope is not correlation.</div>
+        <ul class="dd-list">
+          <li>r = +0.993 is dimensionless, bounded in [−1, +1]: tightness only</li>
+<li>β1 = r × (s_y/s_x) = 4.5 carries units: marks per hour</li>
+<li>Hours → minutes: slope becomes 4.5/60 = 0.075 marks/minute; r and predictions unchanged</li>
+<li>Same relationship, different slope number — never compare slopes across unit choices</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">7. Edges and assumptions (preview — diagnostics come later).</div>
+        <ul class="dd-list">
+          <li>Extrapolation: x = 10 → ŷ = 91.9, x = 12 → ŷ = 100.9 marks, impossible. Trust the line near x ∈ [1, 5]</li>
+<li>Outlier pull: last mark 70 → 95 refits to β0 = 36.9, β1 = 9.5 — squared loss chases big misses</li>
+<li>Assumptions: linearity, independent errors, constant error variance, roughly normal residuals for inference</li>
+<li>A high R² checks none of these; residual plots do (Topic 5.3)</li>
+        </ul>
+      </div>
+<div class="pipeline-strip"><span class="pipe-step">Data</span><span class="pipe-arrow">→</span><span class="pipe-step">candidate line</span><span class="pipe-arrow">→</span><span class="pipe-step">residuals e = y − ŷ</span><span class="pipe-arrow">→</span><span class="pipe-step">square and sum (SSE)</span><span class="pipe-arrow">→</span><span class="pipe-step">minimise (OLS formula or gradient descent)</span><span class="pipe-arrow">→</span><span class="pipe-step">score (RMSE, MAE, R²)</span><span class="pipe-arrow">→</span><span class="pipe-step">predict inside the observed range</span></div>
+      <ul class="dd-list" style="margin-bottom:7pt;"><li>Model vs fit: y = β0 + β1x + ε claims structure; ŷ = β0 + β1x predicts; e = y − ŷ is the miss you can see.</li><li>OLS: β1 = Cov(x, y)/Var(x) = 4.5, β0 = ȳ − β1x̄ = 46.9; line passes through (x̄, ȳ) = (3, 60.4), residuals sum to 0.</li><li>Loss: SSE = 2.70, MSE = 0.54 marks², RMSE = 0.735 marks, MAE = 0.72 marks. Squaring punishes big misses quadratically.</li><li>R² = 1 − SSE/SST = 0.9868: 98.7% of marks variance explained vs the mean-only baseline ŷ = 60.4.</li><li>Convexity: SSE is one bowl, one global minimum; gradient = 0 at OLS; gradient descent converges there if lr is sane.</li><li>Units: slope 4.5 marks/hour = 0.075 marks/minute; r = 0.993 unchanged. Slope carries units, correlation does not.</li><li>Edges: extrapolation past x = 5 invents marks above 100; one outlier (70 → 95) doubles the slope to 9.5.</li></ul>
+
+      
+        <h3 class="subhead">Key Equations</h3>
+        <div class="eq-box">y<sub>i</sub> = β<sub>0</sub> + β<sub>1</sub> x<sub>i</sub> + ε<sub>i</sub>,      ŷ<sub>i</sub> = β<sub>0</sub> + β<sub>1</sub> x<sub>i</sub>,      e<sub>i</sub> = y<sub>i</sub> - ŷ<sub>i</sub></div><div class="eq-box">SSE(β<sub>0</sub>, β<sub>1</sub>) = Σ<sub>i=1</sub><sup>n</sup> e<sub>i</sub><sup>2</sup> = Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - β<sub>0</sub> - β<sub>1</sub> x<sub>i</sub>)<sup>2</sup></div><div class="eq-box">β<sub>1</sub> = (Σ (x<sub>i</sub> - x̄)(y<sub>i</sub> - ȳ)) / (Σ (x<sub>i</sub> - x̄)<sup>2</sup>) = (Cov(x, y)) / (Var(x)),      β<sub>0</sub> = ȳ - β<sub>1</sub> x̄</div><div class="eq-box">MSE = (SSE) / (n),      RMSE = √(MSE),      MAE = (1) / (n)Σ |e<sub>i</sub>|</div><div class="eq-box">R<sup>2</sup> = 1 - (SSE) / (SST),      SST = Σ (y<sub>i</sub> - ȳ)<sup>2</sup></div><div class="eq-box">β<sub>0</sub> ← β<sub>0</sub> + η · 2 ē,      β<sub>1</sub> ← β<sub>1</sub> + η · 2 e · x̄      (η = learning rate)</div><div class="eq-box">β<sub>1</sub> = r   (s<sub>y</sub>) / (s<sub>x</sub>)</div>
+      
+
+      
+        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        
+          <div class="code-wrap">
+            <div class="code-header">Example 5.1.1: NumPy OLS From Scratch: Slope, Intercept, Residuals, and Every Metric</div>
+            <pre class="code-block">import numpy as np
+
+x = np.array([1, 2, 3, 4, 5], dtype=float)        # study hours
+y = np.array([52, 55, 61, 64, 70], dtype=float)   # marks
+
+x_bar, y_bar = x.mean(), y.mean()                  # 3.0 hours, 60.4 marks
+slope = np.sum((x - x_bar) * (y - y_bar)) / np.sum((x - x_bar) ** 2)
+intercept = y_bar - slope * x_bar
+
+predictions = intercept + slope * x                # y-hat for each student
+residuals = y - predictions                        # e = y - y-hat
+sse = np.sum(residuals ** 2)
+mse = sse / len(x)
+rmse = np.sqrt(mse)
+mae = np.mean(np.abs(residuals))
+
+print(f&quot;intercept = {intercept:.1f}, slope = {slope:.1f}&quot;)
+print(&quot;predictions =&quot;, np.round(predictions, 1))
+print(&quot;residuals   =&quot;, np.round(residuals, 1))
+print(f&quot;SSE = {sse:.2f}  MSE = {mse:.2f}  RMSE = {rmse:.3f}  MAE = {mae:.2f}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+intercept = 46.9, slope = 4.5
+predictions = [51.4 55.9 60.4 64.9 69.4]
+residuals   = [ 0.6 -0.9  0.6 -0.9  0.6]
+SSE = 2.70  MSE = 0.54  RMSE = 0.735  MAE = 0.72</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.1.2: Gradient Descent: Walking Down the Loss Bowl to the Same Answer</div>
+            <pre class="code-block">import numpy as np
+
+x = np.array([1, 2, 3, 4, 5], dtype=float)
+y = np.array([52, 55, 61, 64, 70], dtype=float)
+
+beta0, beta1 = 0.0, 0.0      # start at the flat zero line
+lr = 0.05                    # learning rate (step size)
+
+for step in range(500):
+    error = (beta0 + beta1 * x) - y        # y-hat - y  (= -residual)
+    beta0 -= lr * 2 * np.mean(error)       # step against dMSE/dbeta0
+    beta1 -= lr * 2 * np.mean(error * x)   # step against dMSE/dbeta1
+
+mse = np.mean((y - (beta0 + beta1 * x)) ** 2)
+print(f&quot;beta0 = {beta0:.4f}, beta1 = {beta1:.4f}, MSE = {mse:.4f}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+beta0 = 46.8916, beta1 = 4.5023, MSE = 0.5400</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.1.3: scikit-learn LinearRegression, R² — and One Outlier Bending the Line</div>
+            <pre class="code-block">import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, mean_absolute_error
+
+x = np.array([1, 2, 3, 4, 5], dtype=float).reshape(-1, 1)  # sklearn wants 2-D X
+y = np.array([52, 55, 61, 64, 70], dtype=float)
+
+model = LinearRegression().fit(x, y)
+pred = model.predict(x)
+print(f&quot;intercept = {model.intercept_:.1f}, coef = {np.round(model.coef_, 1)}&quot;)
+print(f&quot;R2 = {model.score(x, y):.4f}, RMSE = {np.sqrt(mean_squared_error(y, pred)):.3f}&quot;)
+
+y_out = np.array([52, 55, 61, 64, 95], dtype=float)   # one student: 70 -&gt; 95
+outlier = LinearRegression().fit(x, y_out)
+pred_out = outlier.predict(x)
+print(f&quot;outlier: intercept = {outlier.intercept_:.1f}, coef = {np.round(outlier.coef_, 1)}&quot;)
+print(f&quot;outlier: MSE = {mean_squared_error(y_out, pred_out):.2f}, &quot;
+      f&quot;MAE = {mean_absolute_error(y_out, pred_out):.2f}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+intercept = 46.9, coef = [4.5]
+R2 = 0.9868, RMSE = 0.735
+outlier: intercept = 36.9, coef = [9.5]
+outlier: MSE = 56.54, MAE = 6.48</pre>
+          </div>
+      
+
+      
+        <h3 class="subhead">Common Mistakes to Avoid</h3>
+        <table class="mistakes-tbl">
+          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                <td><strong>Reading the intercept 46.9 as &quot;marks with zero study&quot; and reporting it as a finding.</strong></td>
+                <td>x = 0 is outside the observed 1–5 hours; the intercept is mostly a line-positioning constant.</td>
+                <td>Interpret β0 literally only when x = 0 is inside (or near) the data and meaningful.</td>
+              </tr>
+              <tr>
+                <td><strong>Comparing slopes across datasets with different units, e.g. 4.5 marks/hour vs 0.075 marks/minute, and calling one effect &quot;bigger&quot;.</strong></td>
+                <td>Slope carries units (β1 = r·s_y/s_x); rescaling x rescales β1, relationship untouched.</td>
+                <td>Compare correlation r for tightness, or convert slopes to common units before comparing.</td>
+              </tr>
+              <tr>
+                <td><strong>Extrapolating: predicting 91.9 marks at 10 hours and 100.9 at 12 hours from a 1–5 hour fit.</strong></td>
+                <td>Linearity was only observed inside [1, 5]; real marks saturate at 100 and effort returns diminish.</td>
+                <td>Predict inside the observed x-range; outside it, label the number a speculation, not a forecast.</td>
+              </tr>
+              <tr>
+                <td><strong>Trusting OLS blindly when one point is extreme — the 95-mark student doubled the slope to 9.5.</strong></td>
+                <td>Squared loss makes a miss of 25 cost 625, so the line rotates to appease the outlier.</td>
+                <td>Check leverage/outliers, compare MAE vs RMSE, consider robust losses (Huber) when outliers are real.</td>
+              </tr>
+              <tr>
+                <td><strong>Reporting MSE = 0.54 as if it were in marks and calling the model &quot;off by half a mark&quot;.</strong></td>
+                <td>MSE is in squared units (marks²); only its root is comparable to y.</td>
+                <td>Report RMSE = 0.735 or MAE = 0.72 marks for human interpretation; keep MSE for optimisation.</td>
+              </tr>
+              <tr>
+                <td><strong>Claiming R² = 0.987 proves studying causes marks, or that the model is &quot;98.7% accurate&quot;.</strong></td>
+                <td>R² is in-sample variance explained vs the mean baseline — no causation, no accuracy percentage.</td>
+                <td>Say &quot;98.7% of marks variance is explained in-sample&quot;; causation needs design, accuracy needs held-out data.</td>
+              </tr>
+              <tr>
+                <td><strong>Gradient descent with lr = 0.1 on raw hours/marks, then concluding &quot;GD does not work here&quot; as the loss explodes.</strong></td>
+                <td>Step size must respect curvature and feature scale; 0.1 overshoots this bowl, 0.05 converges.</td>
+                <td>Shrink lr or standardise features first; watch the loss curve — it should fall every step.</td>
+              </tr>
+              <tr>
+                <td><strong>Fitting without an intercept (through the origin) to &quot;keep it simple&quot;, then wondering why residuals no longer sum to zero.</strong></td>
+                <td>Forcing β0 = 0 tilts the slope to compensate and breaks the through-the-means property.</td>
+                <td>Keep the intercept unless theory truly demands y = 0 at x = 0; check residual mean after fitting.</td>
+              </tr>
+          </tbody>
+        </table>
+      
+
+      <div class="summary-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 5.1</strong>
+        <ul><li>Model: y = β0 + β1x + ε; prediction ŷ = β0 + β1x; residual e = y − ŷ (sums to 0 with intercept).</li><li>OLS: β1 = Cov(x, y)/Var(x) = 4.5 marks/hour, β0 = ȳ − β1x̄ = 46.9; line through (3, 60.4).</li><li>Loss: SSE = 2.70, MSE = 0.54 marks², RMSE = 0.735 marks, MAE = 0.72 marks.</li><li>R² = 1 − SSE/SST = 0.9868 vs the mean-only baseline — variance explained, not accuracy or causation.</li><li>SSE is a convex bowl: one global minimum, gradient zero at OLS, no local traps.</li><li>Gradient descent: β ← β − lr × gradient; lr = 0.05 converges to OLS, lr = 0.1 diverges on raw scale.</li><li>Slope has units (4.5/hr = 0.075/min); correlation r = 0.993 does not. Never compare raw slopes across units.</li><li>Edges: extrapolating past x = 5 invents &gt;100 marks; one outlier (70 → 95) doubles the slope to 9.5.</li></ul>
+      </div>
+    </section>
+
+    <section class="page-break">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.2 · Advanced · ~50 min</div>
+        <h2 class="topic-title">Multiple Linear Regression &amp; Matrix Form</h2>
+        <p class="topic-subtitle">Many features, one plane: partial coefficients, the design matrix, and the normal equation</p>
+      </div>
+
+      <div class="objectives-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
+        <ul><li>Write ŷ = β0 + β1x1 + β2x2 and interpret each β as a partial effect, holding others fixed.</li><li>Build the design matrix X (n×p) with a ones column; compute predictions as ŷ = Xβ.</li><li>Derive and apply the normal equation β = (XᵀX)⁻¹Xᵀy; state when the inverse fails.</li><li>Diagnose multicollinearity with correlation and VIF = 1/(1 − Rj²); separate prediction from interpretation.</li><li>Use adjusted R² to penalise useless features; preview dummy/one-hot encoding for categories.</li><li>Choose between closed-form OLS and gradient descent as the number of features p grows.</li></ul>
+      </div>
+
+      <div class="hook-box">
+        <p><strong>Two Study Habits, One Marks Sheet: Who Deserves the Credit?:</strong> Six students studied 1–6 hours, took 0–3 practice tests, and scored 52–76 marks. Hours and practice rise together (r = 0.971), so simple regression would credit hours with everything. Multiple regression splits the credit: ŷ = 46.909 + 4.500·hours + 0.705·practice, R² = 0.9975 — yet that split is fragile precisely because the two habits move together (VIF = 17.50).</p>
+        <p><strong>Analogy:</strong> A mixing desk with two sliders feeding one speaker. Each coefficient is one slider’s effect with the other slider taped in place — “holding fixed” is the tape.</p>
+      </div>
+
+      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
+      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>A Line Becomes a Plane; Algebra Becomes Matrices</strong> — With two features the fitted line becomes a tilted plane: ŷ = β0 + β1x1 + β2x2. Each βj is a partial effect — the change in ŷ per unit of xj with every other feature held fixed. Stacking all rows gives the design matrix X, and minimising squared error for all coefficients at once gives the normal equation β = (XᵀX)⁻¹Xᵀy.</p>
+      <div class="pillars-grid">
+        
+          <div class="pillar-card">
+            <div class="pillar-title">1. Partial Coefficients: Holding Others Fixed</div>
+            <div class="pillar-desc">β1 = +4.5 means +1 study hour at the same practice-test count predicts +4.5 marks. It is not the raw hours–marks slope, which also absorbs practice.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">2. The Design Matrix X (n × p)</div>
+            <div class="pillar-desc">One row per observation, one column per coefficient, first column all ones for the intercept. Predictions for everyone at once: ŷ = Xβ.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">3. Normal Equation: β = (XᵀX)⁻¹Xᵀy</div>
+            <div class="pillar-desc">Setting the gradient of squared error to zero gives XᵀXβ = Xᵀy. Solve it and you have the exact OLS optimum — if XᵀX is invertible.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">4. Multicollinearity Breaks Credit, Not Prediction</div>
+            <div class="pillar-desc">Correlated features (VIF &gt; 10) make individual βs unstable and hard to interpret, even while ŷ and R² stay excellent. Judge the two goals separately.</div>
+          </div>
+      </div>
+
+      <h3 class="subhead">Mathematical Foundations: From a Plane to the Normal Equation</h3>
+      <div class="dd-card">
+        <div class="dd-heading">1. The model: a plane through feature space.</div>
+        <ul class="dd-list">
+          <li>Formula: ŷ = β0 + β1x1 + β2x2 (here: 46.909 + 4.500·hours + 0.705·practice)</li>
+<li>β0: predicted marks at hours = 0, practice = 0 — often an extrapolation, not a real student</li>
+<li>β1, β2: partial effects, each holding the other feature fixed</li>
+<li>One feature = line, two = plane, p features = hyperplane; same algebra throughout</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">2. Partial vs simple: why coefficients shrink when features overlap.</div>
+        <ul class="dd-list">
+          <li>Simple regression of marks on hours alone credits hours with practice’s help too</li>
+<li>Multiple regression asks: among students with equal practice, what does an extra hour add?</li>
+<li>Answer here: +4.5 marks/hour at fixed practice; +0.705 marks/test at fixed hours</li>
+<li>“Holding fixed” is a comparison in the model, not a controlled experiment — no causation by itself</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">3. Design matrix: every observation, one grid.</div>
+        <ul class="dd-list">
+          <li>X is n × p: n = 6 students (rows), p = 3 coefficients (columns: 1, hours, practice)</li>
+<li>Ones column: multiplies β0 in every row, so the intercept fits the same machinery</li>
+<li>ŷ = Xβ: row i dot β = that student’s prediction; residuals e = y − ŷ</li>
+<li>Dimensions check: (6×3)(3×1) = (6×1) predictions; XᵀX is (3×3), Xᵀy is (3×1)</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">4. Normal equation: OLS in one solve.</div>
+        <ul class="dd-list">
+          <li>Minimise ||y − Xβ||²; gradient −2Xᵀ(y − Xβ) = 0 gives XᵀXβ = Xᵀy</li>
+<li>Solution: β = (XᵀX)⁻¹Xᵀy, provided the inverse exists</li>
+<li>Here XᵀX = [[6, 21, 10], [21, 91, 46], [10, 46, 24]], Xᵀy = [383, 1427, 693]</li>
+<li>Result: β = [46.909, 4.500, 0.705], R² = 0.9975, adjusted R² = 0.9958</li>
+<li>Hat matrix (intuition): ŷ = Hy with H = X(XᵀX)⁻¹Xᵀ — H “puts the hat on” y, projecting it onto the column space of X</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">5. When the inverse fails: singular XᵀX.</div>
+        <ul class="dd-list">
+          <li>Duplicate or exact linear-combination columns (x2 = 2·x1, or all dummies + intercept) → det(XᵀX) = 0</li>
+<li>Infinitely many β give identical ŷ; credit between the twins is unknowable</li>
+<li>Fixes: drop a redundant column, or regularise (Ridge preview, later topics)</li>
+<li>Near-duplicates are the soft version: inverse exists but βs swing wildly — multicollinearity</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">6. Multicollinearity and VIF: measuring the overlap.</div>
+        <ul class="dd-list">
+          <li>Regress feature j on all other features → Rj²; VIFj = 1/(1 − Rj²)</li>
+<li>Two features: Rj² = r². Here r = 0.971, r² = 0.9429, VIF = 17.50 for both</li>
+<li>Rules of thumb: VIF &gt; 5 investigate, &gt; 10 severe; coefficient variance inflates ×VIF</li>
+<li>Predictions inside the data pattern stay fine; individual βs and extrapolation do not</li>
+<li>Options: drop/merge a feature, collect more varied data, or regularise — preview only</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">7. Adjusted R² and dummy variables.</div>
+        <ul class="dd-list">
+          <li>R² never falls when adding features, even random ones; adjusted R² charges rent per feature</li>
+<li>Adjusted R² = 1 − (1 − R²)(n − 1)/(n − p − 1); here 0.9958 vs R² 0.9975 (p = 2 features)</li>
+<li>Categories enter as dummy/one-hot columns (0/1): β = difference vs the dropped reference category</li>
+<li>Keep k − 1 dummies for k categories plus intercept, or XᵀX goes singular (dummy trap)</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">8. Closed form vs gradient descent as p grows.</div>
+        <ul class="dd-list">
+          <li>Normal equation inverts a p×p matrix: cost grows ~p³, memory ~p² — fine for p in the hundreds</li>
+<li>Gradient descent costs ~n·p per step and scales to huge p, but needs iterations + tuning (5.4)</li>
+<li>sklearn LinearRegression solves OLS directly (SVD-based, stabler than explicit inverse)</li>
+<li>Rule: small/medium p → closed form; very large p or streaming → gradient descent</li>
+        </ul>
+      </div>
+<div class="pipeline-strip"><span class="pipe-step">Features</span><span class="pipe-arrow">→</span><span class="pipe-step">design matrix X (ones column)</span><span class="pipe-arrow">→</span><span class="pipe-step">XᵀX and Xᵀy</span><span class="pipe-arrow">→</span><span class="pipe-step">invert/solve</span><span class="pipe-arrow">→</span><span class="pipe-step">β</span><span class="pipe-arrow">→</span><span class="pipe-step">ŷ = Xβ</span><span class="pipe-arrow">→</span><span class="pipe-step">check VIF + adjusted R²</span></div>
+      <ul class="dd-list" style="margin-bottom:7pt;"><li>Model: ŷ = β0 + β1x1 + β2x2; each βj is a partial effect holding all other features fixed.</li><li>Here ŷ = 46.909 + 4.500·hours + 0.705·practice; R² = 0.9975, adjusted R² = 0.9958.</li><li>Design matrix X is n×p (6×3) with a ones column; ŷ = Xβ gives all predictions at once.</li><li>Normal equation β = (XᵀX)⁻¹Xᵀy from gradient = 0; fails when XᵀX is singular (duplicate/combination columns).</li><li>Multicollinearity: VIF = 1/(1 − Rj²); here r = 0.971 → VIF = 17.50 (&gt; 10 severe) yet R² = 0.9975.</li><li>Adjusted R² penalises extra features; categories use k − 1 dummy columns vs a reference.</li><li>OLS closed form ~p³ vs gradient descent ~n·p per step: switch as p gets very large.</li></ul>
+
+      
+        <h3 class="subhead">Key Equations</h3>
+        <div class="eq-box">ŷ = β<sub>0</sub> + β<sub>1</sub> x<sub>1</sub> + β<sub>2</sub> x<sub>2</sub>,      ŷ = Xβ</div><div class="eq-box">X = [ 1  x<sub>11</sub>  x<sub>12</sub>  ;  ⋮  ⋮  ⋮  ;  1  x<sub>n1</sub>  x<sub>n2</sub> ] ∈ R<sup>n × p</sup></div><div class="eq-box">β = (X<sup>ᵀ</sup>X)<sup>-1</sup>X<sup>ᵀ</sup>y      (normal equation)</div><div class="eq-box">ŷ = Hy,      H = X(X<sup>ᵀ</sup>X)<sup>-1</sup>X<sup>ᵀ</sup>    (hat matrix)</div><div class="eq-box">VIF<sub>j</sub> = (1) / (1 - R<sub>j</sub><sup>2</sup>),      R<sup>2</sup><sub>adj</sub> = 1 - (1 - R<sup>2</sup>)(n-1) / (n-p-1)</div>
+      
+
+      
+        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        
+          <div class="code-wrap">
+            <div class="code-header">Example 5.2.1: NumPy Normal Equation: Building X and Solving β = (XᵀX)⁻¹Xᵀy</div>
+            <pre class="code-block">import numpy as np
+
+hours = np.array([1, 2, 3, 4, 5, 6], dtype=float)
+practice = np.array([0, 1, 1, 2, 3, 3], dtype=float)
+marks = np.array([52, 56, 61, 66, 72, 76], dtype=float)
+
+X = np.column_stack([np.ones(len(hours)), hours, practice])
+print(&quot;X shape (n x p):&quot;, X.shape)
+
+XtX = X.T @ X
+Xty = X.T @ marks
+print(&quot;X^T X:\n&quot;, XtX)
+print(&quot;X^T y:&quot;, Xty)
+
+beta = np.linalg.inv(XtX) @ Xty
+print(&quot;beta [intercept, hours, practice]:&quot;, np.round(beta, 3))
+
+pred = X @ beta
+ss_res = np.sum((marks - pred) ** 2)
+ss_tot = np.sum((marks - marks.mean()) ** 2)
+r2 = 1 - ss_res / ss_tot
+adj_r2 = 1 - (1 - r2) * (len(marks) - 1) / (len(marks) - 2 - 1)
+print(&quot;Predictions:&quot;, np.round(pred, 3))
+print(f&quot;R^2 = {r2:.4f}, adjusted R^2 = {adj_r2:.4f}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+X shape (n x p): (6, 3)
+X^T X:
+ [[ 6. 21. 10.]
+ [21. 91. 46.]
+ [10. 46. 24.]]
+X^T y: [ 383. 1427.  693.]
+beta [intercept, hours, practice]: [46.909  4.5    0.705]
+Predictions: [51.409 56.614 61.114 66.318 71.523 76.023]
+R^2 = 0.9975, adjusted R^2 = 0.9958</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.2.2: scikit-learn LinearRegression: Same Answer, Partial-Effect Reading</div>
+            <pre class="code-block">import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([[1, 0], [2, 1], [3, 1], [4, 2], [5, 3], [6, 3]], dtype=float)
+y = np.array([52, 56, 61, 66, 72, 76], dtype=float)
+
+model = LinearRegression()  # adds the intercept column for you
+model.fit(X, y)
+
+print(f&quot;Intercept: {model.intercept_:.3f}&quot;)
+print(&quot;Coefficients [hours, practice]:&quot;, np.round(model.coef_, 3))
+print(f&quot;R^2: {model.score(X, y):.4f}&quot;)
+
+# Partial effect: +1 hour, practice tests held fixed
+print(&quot;Effect of +1 hour (practice fixed):&quot;, round(model.coef_[0], 3), &quot;marks&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+Intercept: 46.909
+Coefficients [hours, practice]: [4.5   0.705]
+R^2: 0.9975
+Effect of +1 hour (practice fixed): 4.5 marks</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.2.3: Multicollinearity Check: Correlation and VIF</div>
+            <pre class="code-block">import numpy as np
+
+hours = np.array([1, 2, 3, 4, 5, 6], dtype=float)
+practice = np.array([0, 1, 1, 2, 3, 3], dtype=float)
+
+r = np.corrcoef(hours, practice)[0, 1]
+r2_j = r ** 2  # with 2 features, regressing one on the other gives R_j^2 = r^2
+vif = 1 / (1 - r2_j)
+
+print(f&quot;corr(hours, practice) = {r:.3f}&quot;)
+print(f&quot;R_j^2 = {r2_j:.4f}&quot;)
+print(f&quot;VIF = 1/(1-R_j^2) = {vif:.2f}&quot;)
+print(&quot;VIF &gt; 10: severe multicollinearity&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+corr(hours, practice) = 0.971
+R_j^2 = 0.9429
+VIF = 1/(1-R_j^2) = 17.50
+VIF &gt; 10: severe multicollinearity</pre>
+          </div>
+      
+
+      
+        <h3 class="subhead">Common Mistakes to Avoid</h3>
+        <table class="mistakes-tbl">
+          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                <td><strong>Reading β1 = 4.5 as “each extra hour causes +4.5 marks” with no qualification.</strong></td>
+                <td>β is a partial association inside this model and data; confounders and the hours–practice overlap remain.</td>
+                <td>Say: “+1 hour at fixed practice predicts +4.5 marks in this model.” Causation needs design, not regression alone.</td>
+              </tr>
+              <tr>
+                <td><strong>Forgetting the ones column when solving manually, then wondering why β has no intercept.</strong></td>
+                <td>Without a ones column the plane is forced through the origin: ŷ = 0 when all features are 0.</td>
+                <td>Build X with np.column_stack([np.ones(n), ...]); in sklearn, leave fit_intercept=True instead.</td>
+              </tr>
+              <tr>
+                <td><strong>Adding a ones column AND using sklearn LinearRegression, double-counting the intercept.</strong></td>
+                <td>sklearn already fits intercept_; your ones column becomes a redundant feature collinear with it.</td>
+                <td>Manual normal equation → include ones. sklearn → pass raw features only.</td>
+              </tr>
+              <tr>
+                <td><strong>Including all k dummy columns plus an intercept for a k-category feature (dummy trap).</strong></td>
+                <td>The dummies sum to the ones column, so XᵀX is singular and (XᵀX)⁻¹ does not exist.</td>
+                <td>Drop one reference category (k − 1 dummies); each β is then vs that reference.</td>
+              </tr>
+              <tr>
+                <td><strong>Trusting individual coefficients because R² = 0.9975, ignoring VIF = 17.50.</strong></td>
+                <td>Multicollinearity inflates coefficient variance; βs can swing or flip sign on new data.</td>
+                <td>Check VIF before interpreting βs. High VIF + high R² = good predictions, unreliable credit split.</td>
+              </tr>
+              <tr>
+                <td><strong>Adding features because R² keeps rising, never checking adjusted R².</strong></td>
+                <td>R² mechanically never falls in-sample, even for random noise features.</td>
+                <td>Compare adjusted R² (or cross-validated score); keep a feature only if it earns its rent.</td>
+              </tr>
+              <tr>
+                <td><strong>Explicitly inverting XᵀX on large or ill-conditioned data and getting numerical garbage.</strong></td>
+                <td>Forming XᵀX squares the condition number; near-singular matrices amplify rounding error.</td>
+                <td>Prefer np.linalg.solve / lstsq or sklearn (SVD/QR-based) over inv(XᵀX) in production code.</td>
+              </tr>
+              <tr>
+                <td><strong>Extrapolating the plane far outside the data pattern, e.g. hours = 6 with practice = 0.</strong></td>
+                <td>That corner never occurs in training (features move together); the plane there is unconstrained guesswork.</td>
+                <td>Predict within the observed feature pattern; flag out-of-pattern combinations, especially under multicollinearity.</td>
+              </tr>
+          </tbody>
+        </table>
+      
+
+      <div class="summary-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 5.2</strong>
+        <ul><li>ŷ = β0 + β1x1 + β2x2 is a plane; each βj is a partial effect holding other features fixed.</li><li>Worked fit: ŷ = 46.909 + 4.500·hours + 0.705·practice, R² = 0.9975, adjusted R² = 0.9958.</li><li>Design matrix X is n×p with a ones column; ŷ = Xβ predicts everyone at once.</li><li>Normal equation β = (XᵀX)⁻¹Xᵀy: exact OLS optimum, when XᵀX is invertible.</li><li>Singular XᵀX (duplicate/combination columns, dummy trap) → no unique β; drop or regularise.</li><li>VIF = 1/(1 − Rj²): here 17.50 (&gt; 10 severe) — βs unstable even though predictions shine.</li><li>Adjusted R² charges rent per feature; categories enter as k − 1 dummies vs a reference.</li><li>Closed form ~p³ vs gradient descent ~n·p/step: solver choice follows p.</li></ul>
+      </div>
+    </section>
+
+    <section class="page-break">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.3 · Advanced · ~35 min</div>
+        <h2 class="topic-title">Feature Scaling &amp; Standardization</h2>
+        <p class="topic-subtitle">Same predictions, different geometry: coefficients, gradient descent, distances, and leakage</p>
+      </div>
+
+      <div class="objectives-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
+        <ul><li>Standardise with z = (x - mu)/sigma; explain sklearn population sigma (ddof=0).</li><li>Choose between Standard, MinMax, and Robust scalers from outliers and bounds.</li><li>Explain why plain OLS predictions are scale-invariant but coefficients are not.</li><li>Show how scaling fixes gradient-descent conditioning and distance distortion.</li><li>Fit scalers on train only, transform test with train statistics, avoid leakage.</li><li>Decide when scaling is essential (GD, Ridge/Lasso, KNN/SVM/PCA) vs unnecessary (trees).</li></ul>
+      </div>
+
+      <div class="hook-box">
+        <p><strong>Age in Years, Income in Rupees: The Model Only Hears the Loud Feature:</strong> Five customers: age 22-50, income Rs 30,000-120,000. A distance-based model sees income gaps of 90,000 and age gaps of 28 — so age is invisible. Yet plain OLS predicts identically with or without scaling. Scaling is not about the answer; it is about geometry, optimisation, and fairness between features.</p>
+        <p><strong>Analogy:</strong> Two people arguing: one whispers in years, one shouts in rupees. Standardising gives each the same volume (one standard deviation) before the model listens.</p>
+      </div>
+
+      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
+      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>Scaling Changes Geometry, Not Information: OLS Predictions Stay, Everything Else Moves</strong> — Subtract a centre, divide by a spread. Order and shape survive; units vanish. Plain OLS compensates exactly (coefficient rescales, prediction identical). But gradient descent, penalties, and distances all read raw magnitudes — so for them, scale IS the model.</p>
+      <div class="pillars-grid">
+        
+          <div class="pillar-card">
+            <div class="pillar-title">1. Centre ÷ Spread, Three Flavours</div>
+            <div class="pillar-desc">Standard: (x - mean)/sigma. MinMax: (x - min)/(max - min) into [0, 1]. Robust: (x - median)/IQR, calm under outliers.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">2. OLS Predictions Invariant, Coefficients Not</div>
+            <div class="pillar-desc">Scale x by c and its OLS coefficient divides by c; fitted values unchanged. After standardising, coefficients compare per-1-sigma effects.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">3. Optimisation and Distance Need It</div>
+            <div class="pillar-desc">Unscaled loss bowls stretch ~10 million-to-1 here; gradient descent zigzags. Distances ignore small-unit features entirely.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">4. Fit on Train Only</div>
+            <div class="pillar-desc">Scaler statistics are learned parameters. Fitting on all data leaks test information into training and inflates validation.</div>
+          </div>
+      </div>
+
+      <h3 class="subhead">Mathematical Foundations: Z-Scores, Conditioning, and the Leakage Rule</h3>
+      <div class="dd-card">
+        <div class="dd-heading">1. Standardisation: z = (x - mu)/sigma, feature by feature.</div>
+        <ul class="dd-list">
+          <li>Worked data: age [22, 28, 35, 42, 50], income [30000, 45000, 60000, 85000, 120000]</li>
+<li>mu = [35.4, 68000]; sigma = [9.912, 31717.503] (population, ddof=0 in sklearn)</li>
+<li>Oldest, richest row: z = [1.473, 1.639] — about 1.5 sigma above average on both</li>
+<li>Result: each column mean 0, population std 1; shape and order unchanged</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">2. MinMax and Robust: same idea, different centre and spread.</div>
+        <ul class="dd-list">
+          <li>MinMax: (x - min)/(max - min); rows land in [0, 1], extremes exactly 0 and 1</li>
+<li>Robust: (x - median)/IQR; here centre [35, 60000], IQR [14, 40000]</li>
+<li>One huge income stretches MinMax and crushes everyone else toward 0</li>
+<li>Robust centre/spread barely move: median and IQR ignore the tail</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">3. OLS invariance: predictions fixed, coefficients rescale.</div>
+        <ul class="dd-list">
+          <li>Replace x by x/c: OLS coefficient multiplies by c, fitted values identical</li>
+<li>Raw income coefficient looks tiny (per-rupee); age looks big (per-year)</li>
+<li>Standardised: both are per-1-sigma effects, finally comparable in size</li>
+<li>Intercept becomes predicted y at average feature values (all z = 0)</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">4. Gradient descent: conditioning is the real prize.</div>
+        <ul class="dd-list">
+          <li>Loss curvature scales with feature variance: income/age variance ratio here ~10.2 million</li>
+<li>Bowl becomes a long narrow valley; one learning rate cannot suit both axes</li>
+<li>Steps zigzag across the valley, crawl along it — slow or divergent</li>
+<li>Standardised: variances all 1, bowl near-round, direct descent</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">5. Distance and penalty models read raw scale.</div>
+        <ul class="dd-list">
+          <li>Raw distance A(22, 30000) to B(50, 120000) = 90000.0; to C(24, 115000) = 85000.0</li>
+<li>Age contributes almost nothing: sqrt(28^2 + 90000^2) is income alone</li>
+<li>Standardised: A-B = 4.004, A-C = 2.687 — both features now vote</li>
+<li>Ridge/Lasso preview: penalty sums coefficient squares; unscaled, cheap-to-grow coefficients escape punishment</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">6. Leakage rule and when to skip scaling.</div>
+        <ul class="dd-list">
+          <li>Split first; fit scaler on train; transform train AND test with train mu/sigma</li>
+<li>Test z-scores can exceed train range — correct, not a bug</li>
+<li>inverse_transform maps scaled values back to original units for reporting</li>
+<li>Skip for trees (split order only) and plain OLS prediction; essential for GD, Ridge/Lasso, KNN, SVM, PCA</li>
+        </ul>
+      </div>
+<div class="pipeline-strip"><span class="pipe-step">Split</span><span class="pipe-arrow">→</span><span class="pipe-step">fit scaler on train</span><span class="pipe-arrow">→</span><span class="pipe-step">transform train/test</span><span class="pipe-arrow">→</span><span class="pipe-step">train model</span><span class="pipe-arrow">→</span><span class="pipe-step">inverse-transform for reporting</span></div>
+      <ul class="dd-list" style="margin-bottom:7pt;"><li>StandardScaler: z = (x - mu)/sigma with population sigma (ddof=0); columns end mean 0, std 1.</li><li>MinMaxScaler: into [0, 1] on train range; one outlier compresses all ordinary values.</li><li>RobustScaler: (x - median)/IQR; centre and spread resist outliers, output unbounded.</li><li>OLS: scaling rescales coefficients inversely, predictions and R2 unchanged; standardised coefficients compare per-sigma effects.</li><li>Gradient descent: variance ratio ~10.2 million here elongates the loss bowl; scaling rounds it.</li><li>Fit on train only, transform test with train statistics; trees need no scaling, GD/penalty/distance models do.</li></ul>
+
+      
+        <h3 class="subhead">Key Equations</h3>
+        <div class="eq-box">z = (x - μ) / (σ),      μ = 35.4, σ = 9.912  (age, population  σ)</div><div class="eq-box">x<sub>minmax</sub> = (x - x<sub>min</sub>) / (x<sub>max</sub> - x<sub>min</sub>) ∈ [0, 1],      x<sub>robust</sub> = (x - median) / (IQR)</div><div class="eq-box">x → x/c  ⇒  β̂ → c β̂,      ŷ  unchanged (OLS invariance)</div><div class="eq-box">β<sup>*</sup><sub>j</sub> = β<sub>j</sub>   σ<sub>j</sub>    (standardised coefficient = effect per 1-σ increase)</div><div class="eq-box">d(A,B) = √((z<sub>A1</sub>-z<sub>B1</sub>)<sup>2</sup> + (z<sub>A2</sub>-z<sub>B2</sub>)<sup>2</sup>) = 4.004    vs raw  90000.0</div>
+      
+
+      
+        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        
+          <div class="code-wrap">
+            <div class="code-header">Example 5.3.1: StandardScaler: Z-Scores With Population Sigma</div>
+            <pre class="code-block">import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+X = np.array([[22, 30000], [28, 45000], [35, 60000],
+              [42, 85000], [50, 120000]], dtype=float)  # age, income
+
+scaler = StandardScaler()
+Z = scaler.fit_transform(X)          # fit on this data, then transform it
+print(&quot;mean_ :&quot;, np.round(scaler.mean_, 1).tolist())       # mu per feature
+print(&quot;scale_:&quot;, np.round(scaler.scale_, 3).tolist())  # population sigma (ddof=0)
+print(&quot;Standardised rows:&quot;)
+print(np.round(Z, 3))
+print(&quot;Column means:&quot;, np.round(Z.mean(axis=0), 3))
+print(&quot;Column stds :&quot;, np.round(Z.std(axis=0), 3))  # population std = 1
+print(&quot;Back to original (row 1):&quot;, scaler.inverse_transform(Z[:1]).tolist())</pre>
+            <pre class="output-block"><strong>Output:</strong>
+mean_ : [35.4, 68000.0]
+scale_: [9.912, 31717.503]
+Standardised rows:
+[[-1.352 -1.198]
+ [-0.747 -0.725]
+ [-0.04  -0.252]
+ [ 0.666  0.536]
+ [ 1.473  1.639]]
+Column means: [0. 0.]
+Column stds : [1. 1.]
+Back to original (row 1): [[22.0, 30000.0]]</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.3.2: MinMax vs Robust: Bounds or Outlier Resistance</div>
+            <pre class="code-block">import numpy as np
+from sklearn.preprocessing import MinMaxScaler, RobustScaler
+
+X = np.array([[22, 30000], [28, 45000], [35, 60000],
+              [42, 85000], [50, 120000]], dtype=float)
+
+minmax = MinMaxScaler()
+print(&quot;MinMax [0, 1]:&quot;)
+print(np.round(minmax.fit_transform(X), 3))
+
+robust = RobustScaler()
+R = robust.fit_transform(X)
+print(&quot;RobustScaler centre_ (median):&quot;, robust.center_.tolist())
+print(&quot;RobustScaler scale_ (IQR)    :&quot;, robust.scale_.tolist())
+print(&quot;Robust-scaled rows:&quot;)
+print(np.round(R, 3))</pre>
+            <pre class="output-block"><strong>Output:</strong>
+MinMax [0, 1]:
+[[0.    0.   ]
+ [0.214 0.167]
+ [0.464  0.333]
+ [0.714  0.611]
+ [1.    1.   ]]
+RobustScaler centre_ (median): [35.0, 60000.0]
+RobustScaler scale_ (IQR)    : [14.0, 40000.0]
+Robust-scaled rows:
+[[-0.929 -0.75 ]
+ [-0.5   -0.375]
+ [ 0.     0.   ]
+ [ 0.5    0.625]
+ [ 1.071  1.5  ]]</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.3.3: Distance Distortion: Income Drowns Age Until You Scale</div>
+            <pre class="code-block">import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+X = np.array([[22, 30000], [28, 45000], [35, 60000],
+              [42, 85000], [50, 120000]], dtype=float)
+A = np.array([22, 30000], dtype=float)    # query customer
+B = np.array([50, 120000], dtype=float)   # far in age AND income
+C = np.array([24, 115000], dtype=float)   # near in age, far in income
+
+def dist(p, q):
+    return round(float(np.linalg.norm(p - q)), 1)
+
+print(&quot;Raw distances      A-B:&quot;, dist(A, B), &quot; A-C:&quot;, dist(A, C))
+
+scaler = StandardScaler().fit(X)
+As, Bs, Cs = scaler.transform([A, B, C])
+print(&quot;Standardised A:&quot;, np.round(As, 3))
+print(&quot;Standardised B:&quot;, np.round(Bs, 3))
+print(&quot;Standardised C:&quot;, np.round(Cs, 3))
+print(&quot;Scaled distances   A-B:&quot;, round(float(np.linalg.norm(As - Bs)), 3),
+      &quot; A-C:&quot;, round(float(np.linalg.norm(As - Cs)), 3))</pre>
+            <pre class="output-block"><strong>Output:</strong>
+Raw distances      A-B: 90000.0  A-C: 85000.0
+Standardised A: [-1.352 -1.198]
+Standardised B: [1.473 1.639]
+Standardised C: [-1.15   1.482]
+Scaled distances   A-B: 4.004  A-C: 2.687</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.3.4: Fit on Train Only: The Leakage-Free Pipeline</div>
+            <pre class="code-block">import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+X = np.array([[22, 30000], [28, 45000], [35, 60000],
+              [42, 85000], [50, 120000]], dtype=float)
+X_train, X_test = train_test_split(X, test_size=0.4, random_state=42)
+
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)   # fit: TRAIN statistics only
+X_test_s = scaler.transform(X_test)         # transform: reuse train mu/sigma
+print(&quot;Train mean_ :&quot;, np.round(scaler.mean_, 1).tolist())
+print(&quot;Train scale_:&quot;, np.round(scaler.scale_, 1).tolist())
+print(&quot;Scaled test rows:&quot;)
+print(np.round(X_test_s, 3))
+print(&quot;Inverse check:&quot;, scaler.inverse_transform(X_test_s).tolist())
+
+# The leak: fitting on ALL rows lets test data move mu and sigma
+leaky = StandardScaler().fit(X)
+print(&quot;Leaky mean_ :&quot;, np.round(leaky.mean_, 1).tolist())
+print(&quot;Leaky test rows:&quot;)
+print(np.round(leaky.transform(X_test), 3))</pre>
+            <pre class="output-block"><strong>Output:</strong>
+Train mean_ : [33.0, 58333.3]
+Train scale_: [8.3, 22484.6]
+Scaled test rows:
+[[-0.603 -0.593]
+ [ 2.052  2.743]]
+Inverse check: [[28.0, 45000.0], [50.0, 120000.0]]
+Leaky mean_ : [35.4, 68000.0]
+Leaky test rows:
+[[-0.747 -0.725]
+ [ 1.473  1.639]]</pre>
+          </div>
+      
+
+      
+        <h3 class="subhead">Common Mistakes to Avoid</h3>
+        <table class="mistakes-tbl">
+          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                <td><strong>Fitting the scaler on the full dataset before the train/test split.</strong></td>
+                <td>Test rows move mu/sigma, so training indirectly sees test distribution.</td>
+                <td>Split first; fit on train; transform both with train statistics (or use a Pipeline).</td>
+              </tr>
+              <tr>
+                <td><strong>Calling fit_transform separately on train and test.</strong></td>
+                <td>Each set gets its own mu/sigma; same raw value maps to different z in each.</td>
+                <td>fit_transform train once; plain transform for test and production data.</td>
+              </tr>
+              <tr>
+                <td><strong>Comparing raw OLS coefficients to rank feature importance: &quot;age 14.3 beats income 0.033&quot;.</strong></td>
+                <td>Units differ: per-year vs per-rupee effects are not comparable.</td>
+                <td>Standardise first; compare per-1-sigma coefficients (here about 141 vs 1053).</td>
+              </tr>
+              <tr>
+                <td><strong>Expecting scaling to improve plain OLS predictions or R2.</strong></td>
+                <td>OLS compensates exactly: coefficient rescales, fitted values identical.</td>
+                <td>Scale for optimisation, penalties, distances, comparability — not OLS accuracy.</td>
+              </tr>
+              <tr>
+                <td><strong>Using MinMaxScaler on income with one Rs 5,00,000 outlier.</strong></td>
+                <td>Range stretches; ordinary incomes compress into roughly [0, 0.19].</td>
+                <td>Use RobustScaler (median/IQR) or clip/winsorise before MinMax.</td>
+              </tr>
+              <tr>
+                <td><strong>Assuming StandardScaler output lies in [0, 1] or [-1, 1].</strong></td>
+                <td>Confusing it with MinMax; z-scores are unbounded.</td>
+                <td>z = 2.743 just means 2.743 sigma above train mean. Only MinMax bounds output.</td>
+              </tr>
+              <tr>
+                <td><strong>Scaling the target y and then reporting predictions in scaled units.</strong></td>
+                <td>Stakeholders read z-scores as rupees; errors look absurdly small.</td>
+                <td>If y was scaled, inverse_transform predictions before metrics and reporting.</td>
+              </tr>
+              <tr>
+                <td><strong>Skipping scaling for Ridge/Lasso because &quot;it is still linear regression&quot;.</strong></td>
+                <td>Penalty sums squared coefficients; large-unit features get tiny coefficients and escape shrinkage.</td>
+                <td>Always standardise before penalised regression so the penalty treats features fairly.</td>
+              </tr>
+          </tbody>
+        </table>
+      
+
+      <div class="summary-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 5.3</strong>
+        <ul><li>Standardise: z = (x - mu)/sigma, population sigma (ddof=0); columns mean 0, std 1.</li><li>MinMax bounds to [0, 1] but outliers compress; Robust (median/IQR) resists outliers.</li><li>Plain OLS predictions are scale-invariant; coefficients rescale inversely.</li><li>Standardised coefficients compare per-1-sigma effects — the honest importance ranking.</li><li>Gradient descent needs scaling: variance ratios elongate the loss bowl, steps zigzag.</li><li>Distance/penalty models (KNN, SVM, Ridge/Lasso, PCA) read raw magnitude: scale first.</li><li>Fit scaler on train only; transform test with train mu/sigma; inverse-transform to report.</li><li>Trees do not need scaling; test z beyond train range is information, not an error.</li></ul>
+      </div>
+    </section>
+
+    <section class="page-break">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.4 · Advanced · ~45 min</div>
+        <h2 class="topic-title">Model Training &amp; Overfitting Checks</h2>
+        <p class="topic-subtitle">Train/Test Splits, Bias–Variance Tradeoff, K-Fold Cross-Validation, Data Leakage, Learning Curves, and Ridge Regularization</p>
+      </div>
+
+      <div class="objectives-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
+        <ul><li>Partition data into train and held-out test sets without leakage.</li><li>Diagnose underfitting (high bias) vs. overfitting (high variance) from error curves.</li><li>Decompose expected test error into Bias², Variance, and irreducible noise σ².</li><li>Run K-fold cross-validation to select model complexity reliably.</li><li>Use learning curves to judge whether more data or richer features will help.</li><li>Apply Ridge (L2) regularization inside a Pipeline to shrink extreme weights.</li></ul>
+      </div>
+
+      <div class="hook-box">
+        <p><strong>The Student Who Memorized Every Mock Paper — and Failed the Final Exam:</strong> A degree-9 polynomial fit to 28 noisy training points scored a dazzling train RMSE of 0.869 — beating the true quadratic model (0.975)! On unseen test points, however, degree-9 error exploded to 1.963 (nearly double the quadratic model’s 1.001). Just like memorizing exact answers to past exams without grasping the concept, overfitting wins on the training set and crashes on reality.</p>
+        <p><strong>Analogy:</strong> Think of drawing a curve through chalk dots on a board: a stiff wooden ruler misses a real bend (underfitting, high bias). A wet noodle bends through every smudge of dust (overfitting, high variance). Good engineering uses a flexible spline that captures the curve and ignores the dust.</p>
+      </div>
+
+      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
+      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>A Model Is Judged Only by How Well It Predicts Data It Has Never Seen</strong> — Training error always falls as you add flexibility (degree, features, parameters). Test error forms a U-shape: it drops as bias shrinks, hits a sweet spot, then climbs as variance explodes. Honest model selection uses K-fold cross-validation inside the training split, prevents preprocessing leakage with Pipelines, and tames excess variance with regularization.</p>
+      <div class="pillars-grid">
+        
+          <div class="pillar-card">
+            <div class="pillar-title">1. Lock the Test Set Early</div>
+            <div class="pillar-desc">Split first, tune with CV inside train, and touch the test set exactly once at the end.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">2. Bias–Variance Tradeoff</div>
+            <div class="pillar-desc">Simple models underfit (high bias); complex models overfit (high variance). Both raise test error.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">3. K-Fold Cross-Validation</div>
+            <div class="pillar-desc">Rotate the held-out fold K times and average errors to avoid trusting one lucky split.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">4. Regularization &amp; Pipelines</div>
+            <div class="pillar-desc">Ridge (L2) penalizes large weights ‖w‖₂². Wrap scalers inside Pipelines to stop data leakage.</div>
+          </div>
+      </div>
+
+      <h3 class="subhead">Error Decomposition, K-Fold CV, and L2 Regularization</h3>
+      <div class="dd-card">
+        <div class="dd-heading">1. Bias–Variance Decomposition:</div>
+        <ul class="dd-list">
+          <li>E[(y − f̂(x))²] = Bias(f̂(x))² + Var(f̂(x)) + σ²</li>
+<li>Even the oracle true function cannot beat irreducible noise σ².</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">2. Generalization Gap:</div>
+        <ul class="dd-list">
+          <li>Gap = Test RMSE − Train RMSE. Small gap + low error = sweet spot.</li>
+<li>Huge gap with tiny train error = overfitting (high variance).</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">3. Ridge (L2) Objective:</div>
+        <ul class="dd-list">
+          <li>Minimise Σ(yᵢ − ŷᵢ)² + α·Σwⱼ² (intercept excluded from penalty).</li>
+<li>Larger α shrinks weights smoothly toward zero, trading slight bias for major variance reduction.</li>
+        </ul>
+      </div>
+      <ul class="dd-list" style="margin-bottom:7pt;"><li>Train/test split: 80/20 or 70/30 is standard for medium tabular datasets.</li><li>K-fold CV: K = 5 or K = 10 balances variance and compute cost.</li><li>Data leakage: Never fit StandardScaler or SimpleImputer before splitting.</li><li>Learning curves: Wide closing gap → add data; high plateau together → add features.</li><li>Regularization requires scaled features so penalty α treats every column fairly.</li></ul>
+
+      
+        <h3 class="subhead">Key Equations</h3>
+        <div class="eq-box">E[(y - f̂(x))<sup>2</sup>] = Bias(f̂(x))<sup>2</sup> + Var(f̂(x)) + σ<sup>2</sup></div><div class="eq-box">CV<sub>K</sub> = (1) / (K) Σ<sub>k=1</sub><sup>K</sup> RMSE<sub>k</sub></div><div class="eq-box">J<sub>Ridge</sub>(w) = Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup> + α Σ<sub>j=1</sub><sup>p</sup> w<sub>j</sub><sup>2</sup></div>
+      
+
+      
+        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        
+          <div class="code-wrap">
+            <div class="code-header">Example 5.4.1: Train/Test Split &amp; Polynomial Overfitting Sweep</div>
+            <pre class="code-block">import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import root_mean_squared_error
+
+rng = np.random.default_rng(42)
+X = np.linspace(0, 10, 40).reshape(-1, 1)
+y = 3 + 2 * X.ravel() - 0.18 * (X.ravel() ** 2) + rng.normal(0, 1.2, size=40)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+for deg in [1, 2, 5, 9]:
+    model = make_pipeline(PolynomialFeatures(deg), StandardScaler(), LinearRegression())
+    model.fit(X_train, y_train)
+    tr = root_mean_squared_error(y_train, model.predict(X_train))
+    te = root_mean_squared_error(y_test, model.predict(X_test))
+    print(f&quot;deg={deg}: train_RMSE={tr:.3f} | test_RMSE={te:.3f}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+deg=1: train_RMSE=1.801 | test_RMSE=1.859
+deg=2: train_RMSE=0.975 | test_RMSE=1.001
+deg=5: train_RMSE=0.942 | test_RMSE=1.177
+deg=9: train_RMSE=0.869 | test_RMSE=1.963</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.4.2: 5-Fold Cross-Validation Catches Unstable Boundary Folds</div>
+            <pre class="code-block">import numpy as np
+from sklearn.model_selection import cross_val_score
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+
+rng = np.random.default_rng(42)
+X = np.linspace(0, 10, 40).reshape(-1, 1)
+y = 3 + 2 * X.ravel() - 0.18 * (X.ravel() ** 2) + rng.normal(0, 1.2, size=40)
+
+for deg in [1, 2, 5]:
+    pipe = make_pipeline(PolynomialFeatures(deg), StandardScaler(), LinearRegression())
+    scores = -cross_val_score(pipe, X, y, cv=5, scoring=&quot;neg_root_mean_squared_error&quot;)
+    print(f&quot;deg={deg}: CV_RMSE={scores.mean():.3f} +/- {scores.std():.3f} | folds={np.round(scores, 2).tolist()}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+deg=1: CV_RMSE=2.977 +/- 1.390 | folds=[4.61, 1.74, 2.09, 1.72, 4.73]
+deg=2: CV_RMSE=1.060 +/- 0.178 | folds=[1.23, 0.9, 0.85, 1.01, 1.3]
+deg=5: CV_RMSE=5.327 +/- 5.556 | folds=[14.84, 1.17, 0.91, 1.21, 8.51]</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.4.3: Ridge Regularization Taming a Degree-9 Polynomial</div>
+            <pre class="code-block">import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import Ridge
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import root_mean_squared_error
+
+rng = np.random.default_rng(42)
+X = np.linspace(0, 10, 40).reshape(-1, 1)
+y = 3 + 2 * X.ravel() - 0.18 * (X.ravel() ** 2) + rng.normal(0, 1.2, size=40)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+for alpha in [0.0, 0.1, 1.0, 10.0]:
+    pipe = make_pipeline(PolynomialFeatures(9), StandardScaler(), Ridge(alpha=alpha))
+    pipe.fit(X_train, y_train)
+    tr = root_mean_squared_error(y_train, pipe.predict(X_train))
+    te = root_mean_squared_error(y_test, pipe.predict(X_test))
+    w_norm = np.linalg.norm(pipe.named_steps[&quot;ridge&quot;].coef_)
+    print(f&quot;alpha={alpha:4.1f}: train_RMSE={tr:.3f} | test_RMSE={te:.3f} | ||w||={w_norm:.2f}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+alpha= 0.0: train_RMSE=0.869 | test_RMSE=2.081 | ||w||=29578.95
+alpha= 0.1: train_RMSE=0.987 | test_RMSE=1.026 | ||w||=5.33
+alpha= 1.0: train_RMSE=1.098 | test_RMSE=1.126 | ||w||=2.92
+alpha=10.0: train_RMSE=1.397 | test_RMSE=1.331 | ||w||=1.26</pre>
+          </div>
+      
+
+      
+        <h3 class="subhead">Common Mistakes to Avoid</h3>
+        <table class="mistakes-tbl">
+          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                <td><strong>Choosing the model with the lowest training error</strong></td>
+                <td>Higher complexity always reduces training error, even while memorizing noise.</td>
+                <td>Select complexity using CV score or held-out validation error.</td>
+              </tr>
+              <tr>
+                <td><strong>Fitting StandardScaler on the full dataset before train_test_split</strong></td>
+                <td>Test-set mean and std leak into training, producing overly optimistic metrics.</td>
+                <td>Place StandardScaler inside a Pipeline so each fold fits only on train.</td>
+              </tr>
+              <tr>
+                <td><strong>Peeking repeatedly at the test set while tuning hyperparameters</strong></td>
+                <td>Repeated tuning silently turns the test set into a validation set.</td>
+                <td>Tune via K-fold CV inside train; evaluate test exactly once.</td>
+              </tr>
+              <tr>
+                <td><strong>Running Ridge without scaling features first</strong></td>
+                <td>Large-scale features pay a tiny penalty while small-scale features get crushed.</td>
+                <td>Always standardize predictors before L2/L1 regularization.</td>
+              </tr>
+          </tbody>
+        </table>
+      
+
+      <div class="summary-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 5.4</strong>
+        <ul><li>Split chronologically or randomly (for IID data) and lock the test set until final evaluation.</li><li>Test error is U-shaped: Bias² + Variance + irreducible noise σ².</li><li>Use K-fold CV inside a Pipeline to prevent leakage and catch unstable folds.</li><li>Ridge (L2) regularization shrinks extreme weights after standardization, restoring generalization.</li></ul>
+      </div>
+    </section>
+
+    <section class="page-break">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.5 · Advanced · ~40 min</div>
+        <h2 class="topic-title">Prediction, Residuals &amp; Interpretation</h2>
+        <p class="topic-subtitle">Residual Diagnostics, Heteroscedasticity, Q–Q Normality, Leverage, R² vs. Adjusted R², Coefficient Meaning, and Error Metrics</p>
+      </div>
+
+      <div class="objectives-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
+        <ul><li>Generate predictions ŷ and signed residuals eᵢ = yᵢ − ŷᵢ and verify Σeᵢ = 0 for OLS.</li><li>Diagnose nonlinearity, heteroscedasticity, and outliers from residuals-vs-fitted plots.</li><li>Assess error normality with Q–Q plots and spot high-leverage influential points.</li><li>Explain R² = 1 − RSS/TSS and why Adjusted R² penalizes useless features.</li><li>Interpret multiple regression coefficients using &quot;holding all else constant&quot; (ceteris paribus).</li><li>Choose between MAE, MSE, and RMSE based on outlier sensitivity and units.</li></ul>
+      </div>
+
+      <div class="hook-box">
+        <p><strong>An R² of 0.99 That Still Hides a Broken Assumption:</strong> Two models can achieve identical RMSE and R² — yet one captures a clean straight line while the other misses a glowing U-shaped curve. Only when you plot residuals (observed − predicted) do hidden patterns leap off the screen: curved bands mean wrong functional form, funnel shapes mean unequal variance, and isolated spikes expose influential outliers.</p>
+        <p><strong>Analogy:</strong> Residuals are the &quot;leftovers&quot; after your model eats all predictable signal. A healthy model leaves pure random crumbs scattered evenly around zero. If the leftovers still form a recognizable shape, your model missed part of the meal.</p>
+      </div>
+
+      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
+      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>A High R² Is Never Enough — Residuals Tell You Whether to Trust the Model</strong> — Ordinary Least Squares (OLS) guarantees residuals sum to zero when an intercept is included. Beyond overall error metrics (MAE, MSE, RMSE, R², Adjusted R²), rigorous engineers inspect residuals vs. fitted values, Q–Q normality plots, and leverage points before interpreting slopes or quoting prediction intervals.</p>
+      <div class="pillars-grid">
+        
+          <div class="pillar-card">
+            <div class="pillar-title">1. Signed Residuals (eᵢ = yᵢ − ŷᵢ)</div>
+            <div class="pillar-desc">Positive means the model under-predicted; negative means it over-predicted. Always Σeᵢ = 0 with an intercept.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">2. Visual Residual Diagnostics</div>
+            <div class="pillar-desc">Random band = healthy. U-curve = nonlinear missing term. Funnel = heteroscedasticity (try log y).</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">3. R² vs. Adjusted R²</div>
+            <div class="pillar-desc">Plain R² never decreases when adding columns. Adjusted R² penalizes extra predictors p that add no real signal.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">4. Ceteris Paribus Slopes</div>
+            <div class="pillar-desc">In multiple regression, βⱼ is the expected change in y per 1-unit rise in xⱼ holding all other features fixed.</div>
+          </div>
+      </div>
+
+      <h3 class="subhead">Residual Identities, Adjusted R², and Error Metrics</h3>
+      <div class="dd-card">
+        <div class="dd-heading">1. Sum of Squares Decomposition:</div>
+        <ul class="dd-list">
+          <li>TSS = Σ(yᵢ − ȳ)² (total variance around the mean baseline)</li>
+<li>RSS = Σ(yᵢ − ŷᵢ)² (unexplained residual error)</li>
+<li>R² = 1 − RSS / TSS ∈ (−∞, 1] on test data, [0, 1] on OLS train data</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">2. Adjusted R²:</div>
+        <ul class="dd-list">
+          <li>Adj R² = 1 − (1 − R²) · (n − 1) / (n − p − 1)</li>
+<li>Penalizes irrelevant predictors p relative to sample size n.</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">3. Confidence vs. Prediction Intervals:</div>
+        <ul class="dd-list">
+          <li>Confidence interval bounds the mean E[Y | x] (narrow).</li>
+<li>Prediction interval bounds a single new observation y* (wider; adds irreducible σ²).</li>
+        </ul>
+      </div>
+      <ul class="dd-list" style="margin-bottom:7pt;"><li>MAE: average |yᵢ − ŷᵢ| — linear penalty, robust to outliers, same units as y.</li><li>MSE: average (yᵢ − ŷᵢ)² — squared penalty, squared units, differentiable.</li><li>RMSE: √MSE — penalizes large errors heavily while returning to original units.</li><li>High-leverage points sit far from x̄ and can drastically tilt the fitted OLS line.</li><li>Never extrapolate predictions far beyond the observed training range of x.</li></ul>
+
+      
+        <h3 class="subhead">Key Equations</h3>
+        <div class="eq-box">e<sub>i</sub> = y<sub>i</sub> - ŷ<sub>i</sub>,    Σ<sub>i=1</sub><sup>n</sup> e<sub>i</sub> = 0</div><div class="eq-box">R<sup>2</sup> = 1 - (RSS) / (TSS) = 1 - (Σ (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup>) / (Σ (y<sub>i</sub> - ȳ)<sup>2</sup>)</div><div class="eq-box">R<sup>2</sup><sub>adj</sub> = 1 - (1 - R<sup>2</sup>)(n - 1) / (n - p - 1)</div><div class="eq-box">RMSE = √((1) / (n)Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup>),    MAE = (1) / (n)Σ<sub>i=1</sub><sup>n</sup> |y<sub>i</sub> - ŷ<sub>i</sub>|</div>
+      
+
+      
+        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        
+          <div class="code-wrap">
+            <div class="code-header">Example 5.5.1: Predictions, Residuals &amp; Core Regression Metrics</div>
+            <pre class="code-block">import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, root_mean_squared_error, r2_score
+
+hours = np.array([1, 2, 3, 4, 5, 6, 7, 8], dtype=float).reshape(-1, 1)
+marks = np.array([48, 55, 61, 66, 74, 79, 86, 92], dtype=float)
+
+model = LinearRegression().fit(hours, marks)
+preds = model.predict(hours)
+residuals = marks - preds
+
+print(f&quot;marks = {model.intercept_:.2f} + {model.coef_[0]:.2f} * hours&quot;)
+print(&quot;Residuals:&quot;, np.round(residuals, 2).tolist())
+print(f&quot;Sum of residuals: {residuals.sum():.2e}&quot;)
+print(f&quot;MAE={mean_absolute_error(marks, preds):.3f} | MSE={mean_squared_error(marks, preds):.3f} | RMSE={root_mean_squared_error(marks, preds):.3f} | R2={r2_score(marks, preds):.4f}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+marks = 42.00 + 6.25 * hours
+Residuals: [-0.25, 0.5, 0.25, -1.0, 0.75, -0.5, 0.25, 0.0]
+Sum of residuals: 2.84e-14
+MAE=0.438 | MSE=0.281 | RMSE=0.530 | R2=0.9986</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.5.2: R² vs. Adjusted R² When Adding Pure Noise Features</div>
+            <pre class="code-block">import numpy as np
+from sklearn.linear_model import LinearRegression
+
+rng = np.random.default_rng(42)
+n = 25
+x_true = np.linspace(1, 10, n)
+y = 5 + 3.0 * x_true + rng.normal(0, 2.0, size=n)
+X_base = x_true.reshape(-1, 1)
+
+for extra in [0, 2, 5, 10]:
+    X_curr = X_base if extra == 0 else np.hstack([X_base, rng.normal(0, 1, size=(n, extra))])
+    p = X_curr.shape[1]
+    reg = LinearRegression().fit(X_curr, y)
+    r2 = reg.score(X_curr, y)
+    adj_r2 = 1 - (1 - r2) * (n - 1) / (n - p - 1)
+    print(f&quot;p={p:2d} (noise={extra:2d}): R2={r2:.4f} | Adj_R2={adj_r2:.4f}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+p= 1 (noise= 0): R2=0.9633 | Adj_R2=0.9617
+p= 3 (noise= 2): R2=0.9634 | Adj_R2=0.9582
+p= 6 (noise= 5): R2=0.9690 | Adj_R2=0.9586
+p=11 (noise=10): R2=0.9790 | Adj_R2=0.9613</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.5.3: Multiple Regression Coefficient Interpretation</div>
+            <pre class="code-block">import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+data = pd.DataFrame({
+    &quot;sqft&quot;: [850, 1000, 1200, 1450, 1600, 1850, 2100, 2400],
+    &quot;beds&quot;: [2, 2, 3, 3, 3, 4, 4, 5],
+    &quot;age&quot;:  [18, 12, 10, 6, 14, 5, 3, 2],
+    &quot;price_lakhs&quot;: [42, 50, 61, 74, 71, 88, 99, 118],
+})
+X_m = data[[&quot;sqft&quot;, &quot;beds&quot;, &quot;age&quot;]]
+y_m = data[&quot;price_lakhs&quot;]
+reg_m = LinearRegression().fit(X_m, y_m)
+print(f&quot;Intercept: {reg_m.intercept_:.2f} lakhs&quot;)
+for col, coef in zip(X_m.columns, reg_m.coef_):
+    print(f&quot;  {col:4s}: {coef:+.4f} lakhs/unit&quot;)
+sample = pd.DataFrame({&quot;sqft&quot;: [1500], &quot;beds&quot;: [3], &quot;age&quot;: [8]})
+print(f&quot;Predicted (1500 sqft, 3 bed, 8 yrs): {reg_m.predict(sample)[0]:.2f} lakhs&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+Intercept: 15.85 lakhs
+  sqft: +0.0315 lakhs/unit
+  beds: +4.9895 lakhs/unit
+  age : -0.6590 lakhs/unit
+Predicted (1500 sqft, 3 bed, 8 yrs): 72.85 lakhs</pre>
+          </div>
+      
+
+      
+        <h3 class="subhead">Common Mistakes to Avoid</h3>
+        <table class="mistakes-tbl">
+          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                <td><strong>Comparing raw coefficient sizes on unscaled features</strong></td>
+                <td>sqft (+0.0315) looks tiny next to beds (+4.99) purely because 1 sqft is much smaller than 1 bedroom.</td>
+                <td>Interpret in feature units or standardize X before comparing importance.</td>
+              </tr>
+              <tr>
+                <td><strong>Using plain R² to select features on training data</strong></td>
+                <td>Plain R² mathematically never decreases when adding junk columns.</td>
+                <td>Use Adjusted R², CV RMSE, or AIC/BIC.</td>
+              </tr>
+              <tr>
+                <td><strong>Ignoring funnel-shaped residuals</strong></td>
+                <td>Heteroscedasticity leaves slopes unbiased but ruins standard errors and p-values.</td>
+                <td>Try log(y) transformation or weighted least squares.</td>
+              </tr>
+              <tr>
+                <td><strong>Confusing confidence intervals with prediction intervals</strong></td>
+                <td>Individual predictions carry extra irreducible noise σ².</td>
+                <td>Use wider prediction intervals when quoting bounds for one customer or house.</td>
+              </tr>
+          </tbody>
+        </table>
+      
+
+      <div class="summary-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 5.5</strong>
+        <ul><li>Always inspect residuals vs. fitted plots and Q–Q plots — high R² alone can hide curves or funnels.</li><li>OLS with an intercept guarantees Σeᵢ = 0; R² = 1 − RSS/TSS.</li><li>Use Adjusted R² when adding features so noise columns are penalized.</li><li>Interpret multiple-regression slopes ceteris paribus, in the feature’s units.</li></ul>
+      </div>
+    </section>
+
+    <section class="page-break">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.6 · Advanced · ~55 min</div>
+        <h2 class="topic-title">Introduction to Scikit-Learn Estimators</h2>
+        <p class="topic-subtitle">The Unified Estimator API, 2D Array Shapes, ColumnTransformer, Pipelines, GridSearchCV, Scoring Conventions, and joblib Persistence</p>
+      </div>
+
+      <div class="objectives-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
+        <ul><li>Apply the universal 4-step sklearn lifecycle: import → instantiate → .fit() → .predict()/.score().</li><li>Pass valid 2D feature matrices X (n_samples, n_features) and 1D targets y (n_samples,).</li><li>Distinguish .fit_transform(X_train) from .transform(X_test) to eliminate leakage.</li><li>Chain imputers, scalers, encoders, and models using ColumnTransformer and Pipeline.</li><li>Swap estimators (LinearRegression, Ridge, Lasso) and tune hyperparameters with GridSearchCV.</li><li>Save and reload full production Pipelines reliably using joblib.</li></ul>
+      </div>
+
+      <div class="hook-box">
+        <p><strong>One Clean Interface That Lets You Swap Entire Algorithms in One Line:</strong> In raw NumPy, switching from OLS to Ridge to Lasso means rewriting matrix solvers every time. In scikit-learn, every single algorithm obeys the exact same contract: .fit(X, y), .predict(X), and .score(X, y). Wrap your preprocessing inside a Pipeline and you can cross-validate, grid-search, and serialize the entire workflow as one bulletproof object.</p>
+        <p><strong>Analogy:</strong> Think of scikit-learn as a standardized power-outlet system: once your data fits the plug (2D X, 1D y), you can swap a toaster (LinearRegression) for a blender (Ridge) or an espresso machine (RandomForest) without rewiring your kitchen.</p>
+      </div>
+
+      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
+      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>Consistent Design: Estimators Learn, Transformers Reshape, Pipelines Protect</strong> — Scikit-learn organizes ML around three clean abstractions: <strong>Transformers</strong> reshape features (.fit/.transform), <strong>Estimators/Predictors</strong> learn targets (.fit/.predict/.score), and <strong>Pipelines</strong> chain them together so every CV fold and production call runs identical preprocessing without leakage. Learned attributes always end with a trailing underscore (coef_, intercept_, mean_, best_params_).</p>
+      <div class="pillars-grid">
+        
+          <div class="pillar-card">
+            <div class="pillar-title">1. Uniform Estimator API</div>
+            <div class="pillar-desc">Import, instantiate, .fit(X_train, y_train), then .predict(X_test) and .score(X_test, y_test).</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">2. Strict Shape Contract</div>
+            <div class="pillar-desc">X must be 2D (n_samples, n_features) — use df[[&quot;col&quot;]]; y is 1D (n_samples,).</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">3. ColumnTransformer + Pipeline</div>
+            <div class="pillar-desc">Process numeric and categorical columns cleanly in parallel with zero leakage.</div>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-title">4. GridSearchCV &amp; joblib</div>
+            <div class="pillar-desc">Tune nested step__param grids with CV and save the entire fitted Pipeline to disk.</div>
+          </div>
+      </div>
+
+      <h3 class="subhead">API Conventions, Nested Parameter Naming, and Scoring</h3>
+      <div class="dd-card">
+        <div class="dd-heading">1. Learned Attributes:</div>
+        <ul class="dd-list">
+          <li>Parameters passed to __init__ have NO trailing underscore (e.g., alpha=1.0).</li>
+<li>Attributes learned during .fit() ALWAYS end in _ (e.g., coef_, intercept_, best_params_).</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">2. Nested Pipeline Parameter Names:</div>
+        <ul class="dd-list">
+          <li>Use double underscore: stepname__parameter.</li>
+<li>Example: {&quot;polynomialfeatures__degree&quot;: [1, 2, 3], &quot;ridge__alpha&quot;: [0.1, 1.0, 10.0]}.</li>
+        </ul>
+      </div>
+<div class="dd-card">
+        <div class="dd-heading">3. Scoring Convention:</div>
+        <ul class="dd-list">
+          <li>Sklearn always MAXIMIZES scores. Higher R² is better natively, while errors are negated (neg_root_mean_squared_error). Negate the result to recover positive RMSE.</li>
+        </ul>
+      </div>
+      <ul class="dd-list" style="margin-bottom:7pt;"><li>handle_unknown=&quot;ignore&quot; on OneHotEncoder prevents crashes when unseen categories appear in test/prod.</li><li>make_pipeline() auto-names steps in lowercase (e.g., &quot;ridge&quot;, &quot;standardscaler&quot;).</li><li>Always call joblib.dump(full_pipeline, path) — never save a bare model without its scaler/encoder.</li><li>Pass named DataFrames to .predict() when fitted on a DataFrame to avoid feature-name warnings.</li></ul>
+
+      
+        <h3 class="subhead">Key Equations</h3>
+        <div class="eq-box">X ∈ R<sup>n × p</sup>,    y ∈ R<sup>n</sup></div><div class="eq-box">Ridge (L2):  min<sub>w</sub> ‖y - Xw‖<sub>2</sub><sup>2</sup> + α ‖w‖<sub>2</sub><sup>2</sup></div><div class="eq-box">Lasso (L1):  min<sub>w</sub> (1) / (2n)‖y - Xw‖<sub>2</sub><sup>2</sup> + α ‖w‖<sub>1</sub></div>
+      
+
+      
+        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        
+          <div class="code-wrap">
+            <div class="code-header">Example 5.6.1: Standard 4-Step Estimator Lifecycle</div>
+            <pre class="code-block">import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([[1], [2], [3], [4], [5]], dtype=float)
+y = np.array([3.1, 5.0, 6.9, 9.2, 10.8], dtype=float)
+
+est = LinearRegression()
+print(&quot;Before fit has coef_?:&quot;, hasattr(est, &quot;coef_&quot;))
+est.fit(X, y)
+print(&quot;After fit has coef_? :&quot;, hasattr(est, &quot;coef_&quot;))
+print(f&quot;coef_={np.round(est.coef_, 3).tolist()}, intercept_={est.intercept_:.3f}&quot;)
+print(&quot;predict([[6], [7]]):&quot;, np.round(est.predict(np.array([[6.0], [7.0]])), 3).tolist())
+print(f&quot;R2 score on train: {est.score(X, y):.4f}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+Before fit has coef_?: False
+After fit has coef_? : True
+coef_=[1.96], intercept_=1.120
+predict([[6], [7]]): [12.88, 14.84]
+R2 score on train: 0.9978</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.6.2: ColumnTransformer + Pipeline (Mixed Numeric &amp; Categorical)</div>
+            <pre class="code-block">import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import train_test_split
+
+df = pd.DataFrame({
+    &quot;sqft&quot;: [900, 1100, np.nan, 1500, 1750, 2000, 1300, 2200, 1050, 1850],
+    &quot;age&quot;:  [15, 10, 8, 5, 12, 3, 7, 2, 14, 4],
+    &quot;city&quot;: [&quot;Pune&quot;, &quot;Delhi&quot;, &quot;Pune&quot;, &quot;Blr&quot;, &quot;Delhi&quot;, &quot;Blr&quot;, &quot;Pune&quot;, &quot;Blr&quot;, &quot;Delhi&quot;, &quot;Pune&quot;],
+    &quot;price&quot;: [45, 58, 63, 82, 79, 108, 67, 121, 52, 95],
+})
+X_df = df[[&quot;sqft&quot;, &quot;age&quot;, &quot;city&quot;]]
+y_df = df[&quot;price&quot;]
+X_tr, X_te, y_tr, y_te = train_test_split(X_df, y_df, test_size=0.3, random_state=42)
+
+pre = ColumnTransformer([
+    (&quot;num&quot;, Pipeline([(&quot;imp&quot;, SimpleImputer(strategy=&quot;median&quot;)), (&quot;sc&quot;, StandardScaler())]), [&quot;sqft&quot;, &quot;age&quot;]),
+    (&quot;cat&quot;, OneHotEncoder(handle_unknown=&quot;ignore&quot;), [&quot;city&quot;]),
+])
+full_pipe = Pipeline([(&quot;prep&quot;, pre), (&quot;model&quot;, Ridge(alpha=1.0))])
+full_pipe.fit(X_tr, y_tr)
+print(&quot;Steps:&quot;, list(full_pipe.named_steps.keys()))
+print(&quot;Predictions:&quot;, np.round(full_pipe.predict(X_te), 2).tolist())
+print(&quot;Actuals:    &quot;, y_te.tolist())
+print(f&quot;Test R2: {full_pipe.score(X_te, y_te):.4f}&quot;)</pre>
+            <pre class="output-block"><strong>Output:</strong>
+Steps: ['prep', 'model']
+Predictions: [53.58, 62.11, 104.86]
+Actuals:     [52, 58, 108]
+Test R2: 0.9845</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-header">Example 5.6.3: GridSearchCV Hyperparameter Tuning &amp; joblib Round-Trip</div>
+            <pre class="code-block">import tempfile, os, joblib, numpy as np
+from sklearn.model_selection import GridSearchCV
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import Ridge
+from sklearn.pipeline import make_pipeline
+
+rng = np.random.default_rng(0)
+Xg = np.linspace(0, 8, 30).reshape(-1, 1)
+yg = 2 + 1.5 * Xg.ravel() - 0.1 * (Xg.ravel() ** 2) + rng.normal(0, 0.8, size=30)
+
+pipe_g = make_pipeline(PolynomialFeatures(), StandardScaler(), Ridge())
+grid = GridSearchCV(
+    pipe_g,
+    param_grid={&quot;polynomialfeatures__degree&quot;: [1, 2, 3], &quot;ridge__alpha&quot;: [0.1, 1.0, 10.0]},
+    cv=5,
+    scoring=&quot;neg_root_mean_squared_error&quot;,
+)
+grid.fit(Xg, yg)
+print(&quot;Best params:&quot;, grid.best_params_)
+print(f&quot;Best CV RMSE: {-grid.best_score_:.3f}&quot;)
+
+with tempfile.TemporaryDirectory() as tmp:
+    path = os.path.join(tmp, &quot;model.joblib&quot;)
+    joblib.dump(grid.best_estimator_, path)
+    loaded = joblib.load(path)
+    p1 = grid.best_estimator_.predict(Xg[:3])
+    p2 = loaded.predict(Xg[:3])
+    print(&quot;Round-trip predictions match?:&quot;, bool(np.allclose(p1, p2)))
+    print(&quot;Sample preds:&quot;, np.round(p2, 3).tolist())</pre>
+            <pre class="output-block"><strong>Output:</strong>
+Best params: {'polynomialfeatures__degree': 2, 'ridge__alpha': 0.1}
+Best CV RMSE: 0.906
+Round-trip predictions match?: True
+Sample preds: [2.301, 2.632, 2.954]</pre>
+          </div>
+      
+
+      
+        <h3 class="subhead">Common Mistakes to Avoid</h3>
+        <table class="mistakes-tbl">
+          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                <td><strong>Passing a 1D array or Series as X</strong></td>
+                <td>Triggers ValueError: Expected 2D array, got 1D array instead.</td>
+                <td>Use df[[&quot;col&quot;]] or arr.reshape(-1, 1).</td>
+              </tr>
+              <tr>
+                <td><strong>Calling .fit_transform() on X_test</strong></td>
+                <td>Recomputes mean/std on test data, shifting it onto a different scale.</td>
+                <td>Always call .transform(X_test) or use a Pipeline.</td>
+              </tr>
+              <tr>
+                <td><strong>Forgetting the double underscore in GridSearchCV param_grid</strong></td>
+                <td>Passing {&quot;alpha&quot;: ...} instead of {&quot;ridge__alpha&quot;: ...} raises ValueError.</td>
+                <td>Prefix with step_name__param_name.</td>
+              </tr>
+              <tr>
+                <td><strong>Saving only the bare model instead of the full Pipeline</strong></td>
+                <td>Production inference breaks without the exact fitted imputer/scaler/encoder.</td>
+                <td>Call joblib.dump(full_pipeline, &quot;model.joblib&quot;).</td>
+              </tr>
+          </tbody>
+        </table>
+      
+
+      <div class="summary-box">
+        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 5.6</strong>
+        <ul><li>Every sklearn model follows import → instantiate → .fit(X, y) → .predict(X) / .score(X, y).</li><li>Pass 2D X (n, p) and 1D y (n,); trailing underscores mark learned attributes (coef_, intercept_).</li><li>Combine ColumnTransformer + Pipeline to process mixed columns with zero leakage.</li><li>Tune step__param grids with GridSearchCV and persist the full Pipeline using joblib.</li></ul>
+      </div>
+    </section>
+  
+  <section class="page-break">
+    <h2 class="section-title">Module 05 Formula Sheet</h2>
+    <p style="font-size:8.6pt;color:#525252;margin:0 0 10pt;">All key equations collected from Topics 5.1–5.6 for rapid exam review.</p>
+    
+      <h3 class="subhead">5.1 Linear Regression Theory &amp; Loss</h3>
+      <div class="eq-box">y<sub>i</sub> = β<sub>0</sub> + β<sub>1</sub> x<sub>i</sub> + ε<sub>i</sub>,      ŷ<sub>i</sub> = β<sub>0</sub> + β<sub>1</sub> x<sub>i</sub>,      e<sub>i</sub> = y<sub>i</sub> - ŷ<sub>i</sub></div><div class="eq-box">SSE(β<sub>0</sub>, β<sub>1</sub>) = Σ<sub>i=1</sub><sup>n</sup> e<sub>i</sub><sup>2</sup> = Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - β<sub>0</sub> - β<sub>1</sub> x<sub>i</sub>)<sup>2</sup></div><div class="eq-box">β<sub>1</sub> = (Σ (x<sub>i</sub> - x̄)(y<sub>i</sub> - ȳ)) / (Σ (x<sub>i</sub> - x̄)<sup>2</sup>) = (Cov(x, y)) / (Var(x)),      β<sub>0</sub> = ȳ - β<sub>1</sub> x̄</div><div class="eq-box">MSE = (SSE) / (n),      RMSE = √(MSE),      MAE = (1) / (n)Σ |e<sub>i</sub>|</div><div class="eq-box">R<sup>2</sup> = 1 - (SSE) / (SST),      SST = Σ (y<sub>i</sub> - ȳ)<sup>2</sup></div><div class="eq-box">β<sub>0</sub> ← β<sub>0</sub> + η · 2 ē,      β<sub>1</sub> ← β<sub>1</sub> + η · 2 e · x̄      (η = learning rate)</div><div class="eq-box">β<sub>1</sub> = r   (s<sub>y</sub>) / (s<sub>x</sub>)</div>
+    
+      <h3 class="subhead">5.2 Multiple Linear Regression &amp; Matrix Form</h3>
+      <div class="eq-box">ŷ = β<sub>0</sub> + β<sub>1</sub> x<sub>1</sub> + β<sub>2</sub> x<sub>2</sub>,      ŷ = Xβ</div><div class="eq-box">X = [ 1  x<sub>11</sub>  x<sub>12</sub>  ;  ⋮  ⋮  ⋮  ;  1  x<sub>n1</sub>  x<sub>n2</sub> ] ∈ R<sup>n × p</sup></div><div class="eq-box">β = (X<sup>ᵀ</sup>X)<sup>-1</sup>X<sup>ᵀ</sup>y      (normal equation)</div><div class="eq-box">ŷ = Hy,      H = X(X<sup>ᵀ</sup>X)<sup>-1</sup>X<sup>ᵀ</sup>    (hat matrix)</div><div class="eq-box">VIF<sub>j</sub> = (1) / (1 - R<sub>j</sub><sup>2</sup>),      R<sup>2</sup><sub>adj</sub> = 1 - (1 - R<sup>2</sup>)(n-1) / (n-p-1)</div>
+    
+      <h3 class="subhead">5.3 Feature Scaling &amp; Standardization</h3>
+      <div class="eq-box">z = (x - μ) / (σ),      μ = 35.4, σ = 9.912  (age, population  σ)</div><div class="eq-box">x<sub>minmax</sub> = (x - x<sub>min</sub>) / (x<sub>max</sub> - x<sub>min</sub>) ∈ [0, 1],      x<sub>robust</sub> = (x - median) / (IQR)</div><div class="eq-box">x → x/c  ⇒  β̂ → c β̂,      ŷ  unchanged (OLS invariance)</div><div class="eq-box">β<sup>*</sup><sub>j</sub> = β<sub>j</sub>   σ<sub>j</sub>    (standardised coefficient = effect per 1-σ increase)</div><div class="eq-box">d(A,B) = √((z<sub>A1</sub>-z<sub>B1</sub>)<sup>2</sup> + (z<sub>A2</sub>-z<sub>B2</sub>)<sup>2</sup>) = 4.004    vs raw  90000.0</div>
+    
+      <h3 class="subhead">5.4 Model Training &amp; Overfitting Checks</h3>
+      <div class="eq-box">E[(y - f̂(x))<sup>2</sup>] = Bias(f̂(x))<sup>2</sup> + Var(f̂(x)) + σ<sup>2</sup></div><div class="eq-box">CV<sub>K</sub> = (1) / (K) Σ<sub>k=1</sub><sup>K</sup> RMSE<sub>k</sub></div><div class="eq-box">J<sub>Ridge</sub>(w) = Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup> + α Σ<sub>j=1</sub><sup>p</sup> w<sub>j</sub><sup>2</sup></div>
+    
+      <h3 class="subhead">5.5 Prediction, Residuals &amp; Interpretation</h3>
+      <div class="eq-box">e<sub>i</sub> = y<sub>i</sub> - ŷ<sub>i</sub>,    Σ<sub>i=1</sub><sup>n</sup> e<sub>i</sub> = 0</div><div class="eq-box">R<sup>2</sup> = 1 - (RSS) / (TSS) = 1 - (Σ (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup>) / (Σ (y<sub>i</sub> - ȳ)<sup>2</sup>)</div><div class="eq-box">R<sup>2</sup><sub>adj</sub> = 1 - (1 - R<sup>2</sup>)(n - 1) / (n - p - 1)</div><div class="eq-box">RMSE = √((1) / (n)Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup>),    MAE = (1) / (n)Σ<sub>i=1</sub><sup>n</sup> |y<sub>i</sub> - ŷ<sub>i</sub>|</div>
+    
+      <h3 class="subhead">5.6 Introduction to Scikit-Learn Estimators</h3>
+      <div class="eq-box">X ∈ R<sup>n × p</sup>,    y ∈ R<sup>n</sup></div><div class="eq-box">Ridge (L2):  min<sub>w</sub> ‖y - Xw‖<sub>2</sub><sup>2</sup> + α ‖w‖<sub>2</sub><sup>2</sup></div><div class="eq-box">Lasso (L1):  min<sub>w</sub> (1) / (2n)‖y - Xw‖<sub>2</sub><sup>2</sup> + α ‖w‖<sub>1</sub></div>
+    
+  </section>
+  
+  <section class="page-break">
+    <h2 class="section-title">Rapid-Revision Checklist</h2>
+    <p style="font-size:8.6pt;color:#525252;margin:0 0 10pt;">Check off every objective before sitting the Module 05 exam.</p>
+    
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.1]</strong> Read y = β0 + β1x + ε term by term; separate prediction ŷ, residual e, and noise ε.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.1]</strong> Derive OLS: slope = Cov(x, y)/Var(x), intercept = ȳ − β1x̄; line passes through (x̄, ȳ).</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.1]</strong> Score a line with SSE, MSE, RMSE, MAE, and R²; state each unit and what it rewards.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.1]</strong> Explain the convex loss bowl: one global minimum, gradient zero exactly at OLS.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.1]</strong> Run gradient descent by hand: update rule, learning-rate choice, divergence risk.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.1]</strong> Guard the edges: slope units vs correlation, extrapolation, outlier pull, assumptions preview.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.2]</strong> Write ŷ = β0 + β1x1 + β2x2 and interpret each β as a partial effect, holding others fixed.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.2]</strong> Build the design matrix X (n×p) with a ones column; compute predictions as ŷ = Xβ.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.2]</strong> Derive and apply the normal equation β = (XᵀX)⁻¹Xᵀy; state when the inverse fails.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.2]</strong> Diagnose multicollinearity with correlation and VIF = 1/(1 − Rj²); separate prediction from interpretation.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.2]</strong> Use adjusted R² to penalise useless features; preview dummy/one-hot encoding for categories.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.2]</strong> Choose between closed-form OLS and gradient descent as the number of features p grows.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.3]</strong> Standardise with z = (x - mu)/sigma; explain sklearn population sigma (ddof=0).</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.3]</strong> Choose between Standard, MinMax, and Robust scalers from outliers and bounds.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.3]</strong> Explain why plain OLS predictions are scale-invariant but coefficients are not.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.3]</strong> Show how scaling fixes gradient-descent conditioning and distance distortion.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.3]</strong> Fit scalers on train only, transform test with train statistics, avoid leakage.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.3]</strong> Decide when scaling is essential (GD, Ridge/Lasso, KNN/SVM/PCA) vs unnecessary (trees).</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.4]</strong> Partition data into train and held-out test sets without leakage.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.4]</strong> Diagnose underfitting (high bias) vs. overfitting (high variance) from error curves.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.4]</strong> Decompose expected test error into Bias², Variance, and irreducible noise σ².</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.4]</strong> Run K-fold cross-validation to select model complexity reliably.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.4]</strong> Use learning curves to judge whether more data or richer features will help.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.4]</strong> Apply Ridge (L2) regularization inside a Pipeline to shrink extreme weights.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.5]</strong> Generate predictions ŷ and signed residuals eᵢ = yᵢ − ŷᵢ and verify Σeᵢ = 0 for OLS.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.5]</strong> Diagnose nonlinearity, heteroscedasticity, and outliers from residuals-vs-fitted plots.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.5]</strong> Assess error normality with Q–Q plots and spot high-leverage influential points.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.5]</strong> Explain R² = 1 − RSS/TSS and why Adjusted R² penalizes useless features.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.5]</strong> Interpret multiple regression coefficients using &quot;holding all else constant&quot; (ceteris paribus).</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.5]</strong> Choose between MAE, MSE, and RMSE based on outlier sensitivity and units.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.6]</strong> Apply the universal 4-step sklearn lifecycle: import → instantiate → .fit() → .predict()/.score().</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.6]</strong> Pass valid 2D feature matrices X (n_samples, n_features) and 1D targets y (n_samples,).</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.6]</strong> Distinguish .fit_transform(X_train) from .transform(X_test) to eliminate leakage.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.6]</strong> Chain imputers, scalers, encoders, and models using ColumnTransformer and Pipeline.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.6]</strong> Swap estimators (LinearRegression, Ridge, Lasso) and tune hyperparameters with GridSearchCV.</span>
+      </div>
+      <div class="checklist-item">
+        <span class="chk-box">☐</span>
+        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[5.6]</strong> Save and reload full production Pipelines reliably using joblib.</span>
+      </div>
+  </section>
+  
+  <section class="page-break">
+    <h2 class="section-title">Practice Question Bank — Module 05</h2>
+    
+      <h3 class="subhead">Part A — Short Answer (3 Marks) (18 Questions)</h3>
+      
+        <div class="q-card">
+          <div class="q-meta">Q1 · Part A · 3 Marks · 5.1 Linear Regression Theory &amp; Loss</div>
+          <div class="q-head">Define residual, SSE and MSE in simple linear regression.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Residual: e_i = y_i - ŷ_i, the signed vertical error of one prediction.</li><li>SSE: sum of squared residuals, Σe_i² — the quantity OLS minimises.</li><li>MSE: SSE/n, the average squared error; RMSE = √MSE returns error to y-units.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q2 · Part A · 3 Marks · 5.1 Linear Regression Theory &amp; Loss</div>
+          <div class="q-head">State the OLS formulas for slope and intercept in simple linear regression.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Slope: β1 = Cov(x, y) / Var(x) — covariance scaled by x-spread.</li><li>Intercept: β0 = ȳ - β1·x̄, so the fitted line always passes through (x̄, ȳ).</li><li>Units: β1 is in y-units per x-unit; β0 is predicted y when x = 0.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q3 · Part A · 3 Marks · 5.1 Linear Regression Theory &amp; Loss</div>
+          <div class="q-head">Why does squared loss react more strongly to outliers than absolute loss?</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Squaring grows penalty quadratically: residual 25 costs 625, not 25.</li><li>The line bends toward the outlier to shrink that one huge square.</li><li>Example: changing one mark 70 → 95 moved slope 4.5 → 9.5 and MSE 0.54 → 56.54; MAE moved only 0.72 → 6.48.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q4 · Part A · 3 Marks · 5.2 Multiple Linear Regression &amp; Matrix Form</div>
+          <div class="q-head">What does a partial regression coefficient mean in multiple linear regression?</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>βj is the change in ŷ for a one-unit rise in xj with all other features held fixed.</li><li>Example: β_hours = 4.5 means +1 study hour at the same number of practice tests predicts +4.5 marks.</li><li>It is not the simple correlation of xj with y, because other features are controlled.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q5 · Part A · 3 Marks · 5.2 Multiple Linear Regression &amp; Matrix Form</div>
+          <div class="q-head">Write the normal equation for OLS and state the dimensions of every term.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>β = (XᵀX)⁻¹Xᵀy, where X is the n×p design matrix including a column of ones.</li><li>XᵀX is p×p, Xᵀy is p×1, so β is p×1: intercept plus one coefficient per feature.</li><li>Requires XᵀX invertible — no feature an exact linear combination of others.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q6 · Part A · 3 Marks · 5.2 Multiple Linear Regression &amp; Matrix Form</div>
+          <div class="q-head">Define VIF. What value signals severe multicollinearity?</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>VIF_j = 1 / (1 - R_j²), where R_j² is from regressing feature j on all other features.</li><li>VIF &gt; 5 is concerning; VIF &gt; 10 is severe — coefficients become unstable.</li><li>Example: corr(hours, practice) = 0.971 gives VIF = 17.5, yet predictions can still be excellent.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q7 · Part A · 3 Marks · 5.3 Feature Scaling &amp; Standardization</div>
+          <div class="q-head">Distinguish StandardScaler, MinMaxScaler and RobustScaler.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>StandardScaler: z = (x - μ)/σ; mean 0, standard deviation 1; unbounded range.</li><li>MinMaxScaler: (x - min)/(max - min); squashes training data into [0, 1].</li><li>RobustScaler: (x - median)/IQR; resistant to outliers because median/IQR barely move.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q8 · Part A · 3 Marks · 5.3 Feature Scaling &amp; Standardization</div>
+          <div class="q-head">Why must a scaler be fitted on training data only?</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Fitting on all data leaks test-set mean/range into training (data leakage).</li><li>Validation scores become optimistic and do not reflect unseen data.</li><li>Correct flow: fit on train, transform train and test with the train statistics.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q9 · Part A · 3 Marks · 5.3 Feature Scaling &amp; Standardization</div>
+          <div class="q-head">Name two model types that need feature scaling and one that does not. Justify briefly.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Needs scaling: KNN/SVM (distance dominated by large-unit features) and gradient-descent/regularised models (ill-conditioned loss bowl, penalty fairness).</li><li>Does not need scaling: decision trees/random forests — splits only use order within one feature.</li><li>Plain OLS predictions are also scale-invariant, but its coefficients change meaning with units.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q10 · Part A · 3 Marks · 5.4 Model Training &amp; Overfitting Checks</div>
+          <div class="q-head">State the bias-variance decomposition of expected squared test error and define each term.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>E[(y - f̂(x))²] = Bias(f̂(x))² + Var(f̂(x)) + σ².</li><li>Bias²: systematic error from a too-simple model (underfitting); Variance: sensitivity of f̂ to the particular training sample (overfitting).</li><li>σ² is irreducible noise in y itself — no model, not even the true function, can go below it.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q11 · Part A · 3 Marks · 5.4 Model Training &amp; Overfitting Checks</div>
+          <div class="q-head">A scaled polynomial pipeline gives train/test RMSE: degree 1 = 1.801/1.859, degree 2 = 0.975/1.001, degree 9 = 0.869/1.963. Diagnose each degree and pick a model.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Degree 1 underfits (high bias): train and test error both high, gap only 0.058 — the model is too stiff for a curved signal.</li><li>Degree 9 overfits (high variance): best train RMSE 0.869 but test RMSE 1.963, generalisation gap 1.093.</li><li>Pick degree 2: lowest test RMSE 1.001 with a small gap (0.026) — the bias-variance sweet spot. Judge on test/CV error, never train error.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q12 · Part A · 3 Marks · 5.4 Model Training &amp; Overfitting Checks</div>
+          <div class="q-head">Write the Ridge (L2) objective. What happens as α increases, and why must features be scaled first?</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Minimise Σ(y_i - ŷ_i)² + α·Σw_j²; the intercept is not penalised.</li><li>Larger α shrinks weights smoothly toward zero: slightly more bias, much less variance. Example (degree 9): α = 0.1 gives test RMSE 1.026 with ||w|| = 5.33; α = 10 over-shrinks to ||w|| = 1.26 and test RMSE rises to 1.331.</li><li>Scaling first makes the penalty fair — otherwise a feature measured in thousands is penalised differently from one measured in units.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q13 · Part A · 3 Marks · 5.5 Prediction, Residuals &amp; Interpretation</div>
+          <div class="q-head">In a residuals-vs-fitted plot, what do (a) a random band, (b) a U-shape and (c) a funnel shape indicate?</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>(a) Random band around zero with constant spread: healthy model — no leftover structure.</li><li>(b) U-shape (curve): nonlinearity — the true relationship is curved; add x² or transform a variable.</li><li>(c) Funnel (spread grows with ŷ): heteroscedasticity — constant-variance assumption violated; try log(y) or weighted least squares. Slopes stay unbiased but standard errors/p-values become unreliable.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q14 · Part A · 3 Marks · 5.5 Prediction, Residuals &amp; Interpretation</div>
+          <div class="q-head">Why does plain R² never decrease when features are added? Compute adjusted R² for R² = 0.90, n = 25 with p = 1 and with p = 10.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>OLS can always set a new coefficient near zero, so training RSS can only fall or stay equal, and R² = 1 - RSS/TSS can only rise — even for pure-noise features.</li><li>Adjusted R² = 1 - (1 - R²)(n - 1)/(n - p - 1) charges a degrees-of-freedom penalty per feature.</li><li>p = 1: 1 - 0.10×24/23 = 0.8957. p = 10: 1 - 0.10×24/14 = 0.8286. Same R², but 9 extra features are heavily penalised.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q15 · Part A · 3 Marks · 5.5 Prediction, Residuals &amp; Interpretation</div>
+          <div class="q-head">Distinguish a confidence interval for E[Y|x] from a prediction interval for a new observation. Which is wider, and why?</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Confidence interval bounds the mean response E[Y|x] — uncertainty about where the regression line itself lies.</li><li>Prediction interval bounds one future y value at that x — line uncertainty plus the noise of that individual point.</li><li>Prediction interval is always wider because it adds the irreducible error variance σ²; quote it when promising a range for one customer/house/student.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q16 · Part A · 3 Marks · 5.6 Introduction to Scikit-Learn Estimators</div>
+          <div class="q-head">State the scikit-learn estimator lifecycle, the shape contract for X and y, and the trailing-underscore convention.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Lifecycle: import → instantiate with hyperparameters → fit(X_train, y_train) → predict(X_test) / score(X_test, y_test).</li><li>X must be 2D, shape (n_samples, n_features) — use df[[col]] or reshape(-1, 1); y is 1D, shape (n_samples,). A 1D X raises ValueError.</li><li>Hyperparameters set in __init__ have no underscore (alpha=1.0); attributes learned in fit end with one (coef_, intercept_, mean_, best_params_) and do not exist before fitting.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q17 · Part A · 3 Marks · 5.6 Introduction to Scikit-Learn Estimators</div>
+          <div class="q-head">What do ColumnTransformer and Pipeline each do, and how do they prevent data leakage? Why set handle_unknown=&quot;ignore&quot; on OneHotEncoder?</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>ColumnTransformer routes column subsets to different transformers in parallel (e.g. numeric → impute + scale, categorical → one-hot) and concatenates the results.</li><li>Pipeline chains preprocessing + estimator into one object, so fit learns imputer/scaler statistics on training data only and every CV fold, test set and production call reuses exactly those statistics — no leakage, no fit_transform on test.</li><li>handle_unknown=&quot;ignore&quot; makes an unseen category at test/production time an all-zero one-hot row instead of crashing with ValueError.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q18 · Part A · 3 Marks · 5.6 Introduction to Scikit-Learn Estimators</div>
+          <div class="q-head">In GridSearchCV over make_pipeline(PolynomialFeatures(), StandardScaler(), Ridge()), how are hyperparameters named, and how do you read best_score_ when scoring=&quot;neg_root_mean_squared_error&quot;? What should you save with joblib?</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Nested names use double underscore step__parameter: polynomialfeatures__degree, ridge__alpha (make_pipeline auto-names steps in lowercase).</li><li>Scikit-learn always maximises scores, so errors are negated: best_score_ = -0.906 means best CV RMSE = 0.906 (negate to recover it).</li><li>Save the entire fitted Pipeline (grid.best_estimator_) with joblib.dump, never the bare model — production needs the identical fitted preprocessing.</li></ul>
+            </div>
+        </div>
+    
+      <h3 class="subhead">Part B — Long Answer / Worked (14 Marks) (12 Questions)</h3>
+      
+        <div class="q-card">
+          <div class="q-meta">Q1 · Part B · 5 Marks · 5.1 Linear Regression Theory &amp; Loss</div>
+          <div class="q-head">Study hours x = [1,2,3,4,5], marks y = [52,55,61,64,70]. Fit OLS by formula and compute SSE, MSE and RMSE.</div>
+          
+            <div class="q-ans">
+              <div><strong>Answer:</strong> β1 = 4.5, β0 = 46.9; SSE = 2.70, MSE = 0.54, RMSE ≈ 0.735 marks.</div>
+              <ul><li>x̄ = 3, ȳ = 60.4; Cov(x,y)/Var(x) = 9/2 = 4.5 marks per hour.</li><li>β0 = 60.4 - 4.5×3 = 46.9, so ŷ = 46.9 + 4.5x.</li><li>Predictions [51.4, 55.9, 60.4, 64.9, 69.4]; residuals [0.6, -0.9, 0.6, -0.9, 0.6].</li><li>SSE = 0.36+0.81+0.36+0.81+0.36 = 2.70; MSE = 2.70/5 = 0.54; RMSE = √0.54 ≈ 0.735.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q2 · Part B · 5 Marks · 5.1 Linear Regression Theory &amp; Loss</div>
+          <div class="q-head">Explain gradient descent for linear regression: update rule, role of learning rate, and why the loss bowl guarantees a global minimum.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Gradients of MSE: ∂L/∂β0 = -2·mean(e), ∂L/∂β1 = -2·mean(e·x), e = y - ŷ.</li><li>Update: β ← β - η·gradient, repeated until change is tiny.</li><li>η too small: slow crawl; η too large: overshoot/divergence (η = 0.1 diverges on raw hours data; η = 0.05 converges to β0 = 46.89, β1 = 4.50 in 500 steps).</li><li>MSE is convex (a bowl) in β, so any downhill path reaches the single global minimum — the OLS solution.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q3 · Part B · 5 Marks · 5.2 Multiple Linear Regression &amp; Matrix Form</div>
+          <div class="q-head">For marks ~ hours + practice tests, fitted β = [46.909, 4.500, 0.705], R² = 0.9975. Interpret every coefficient and R². Predict marks for 5 hours and 3 practice tests.</div>
+          
+            <div class="q-ans">
+              <div><strong>Answer:</strong> Prediction at (5, 3) is 71.52 marks.</div>
+              <ul><li>Intercept 46.909: predicted marks at 0 hours and 0 practice tests (baseline, mild extrapolation).</li><li>β_hours = 4.5: +1 hour at fixed practice tests → +4.5 marks.</li><li>β_practice = 0.705: +1 practice test at fixed hours → +0.705 marks.</li><li>R² = 0.9975: model explains 99.75% of marks variance in-sample.</li><li>ŷ = 46.909 + 4.5×5 + 0.705×3 = 71.52 marks.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q4 · Part B · 5 Marks · 5.2 Multiple Linear Regression &amp; Matrix Form</div>
+          <div class="q-head">Two features correlate at r = 0.971. Compute VIF, explain the effect on coefficients vs predictions, and suggest two remedies.</div>
+          
+            <div class="q-ans">
+              <div><strong>Answer:</strong> VIF = 17.5, severe multicollinearity.</div>
+              <ul><li>With two features R_j² = r² = 0.943, so VIF = 1/(1-0.943) = 17.5 (&gt; 10 severe).</li><li>Coefficients: large standard errors, unstable signs/magnitudes — individual interpretation unreliable.</li><li>Predictions: usually still accurate inside the data range because the combined effect is stable.</li><li>Remedies: drop/merge one feature, collect more varied data, or use Ridge regularisation (Topic 5.4+).</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q5 · Part B · 5 Marks · 5.3 Feature Scaling &amp; Standardization</div>
+          <div class="q-head">Age = [22,28,35,42,50], income = [30000,45000,60000,85000,120000]. Standardise the first row and MinMax-scale the last row. State μ and σ used.</div>
+          
+            <div class="q-ans">
+              <div><strong>Answer:</strong> First row z = [-1.352, -1.198]; last row MinMax = [1, 1].</div>
+              <ul><li>Age: μ = 35.4, σ = 9.912 (population, sklearn scale_). Income: μ = 68000, σ = 31717.5.</li><li>z_age = (22-35.4)/9.912 = -1.352; z_income = (30000-68000)/31717.5 = -1.198.</li><li>MinMax uses min/max: age (50-22)/(50-22) = 1; income (120000-30000)/(120000-30000) = 1.</li><li>Standardised values are in standard-deviation units, so features become comparable.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q6 · Part B · 5 Marks · 5.3 Feature Scaling &amp; Standardization</div>
+          <div class="q-head">A=(22, ₹30000), B=(50, ₹120000), C=(24, ₹115000) with features (age, income). Raw Euclidean distances: AB = 90000.0, AC = 85000.0. After standardisation AB = 4.004, AC = 2.687. Explain what changed and why it matters for KNN.</div>
+          
+            <div class="q-ans">
+              
+              <ul><li>Raw distance is almost pure income difference; a 28-year age gap adds ~0.004 to AB.</li><li>Standardisation puts both features in σ-units, so age and income contribute comparably.</li><li>Nearest-neighbour order can flip once units stop dominating the geometry.</li><li>KNN, SVM, clustering and PCA therefore require scaling before distance is meaningful.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q7 · Part B · 5 Marks · 5.4 Model Training &amp; Overfitting Checks</div>
+          <div class="q-head">40 points from a quadratic signal plus noise are split 28 train / 12 test. A scaled pipeline (PolynomialFeatures + StandardScaler + LinearRegression) gives train/test RMSE: degree 1 = 1.801/1.859, degree 2 = 0.975/1.001, degree 5 = 0.942/1.177, degree 9 = 0.869/1.963. Compute each generalisation gap, diagnose bias/variance, and select a degree.</div>
+          
+            <div class="q-ans">
+              <div><strong>Answer:</strong> Select degree 2 (test RMSE 1.001, gap 0.026).</div>
+              <ul><li>Gaps (test - train): degree 1 = 0.058, degree 2 = 0.026, degree 5 = 0.235, degree 9 = 1.093.</li><li>Train RMSE falls monotonically with degree (1.801 → 0.869) — more flexibility always fits training data better, so train error cannot select complexity.</li><li>Degree 1 underfits: both errors high (bias dominates, curve missed). Degree 9 overfits: lowest train error but test error nearly doubles vs degree 2 (variance dominates, noise memorised).</li><li>Test RMSE is U-shaped with minimum at degree 2, matching the true quadratic signal — select degree 2.</li><li>Protocol: split first, tune complexity by CV inside train, touch the held-out test set once at the end.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q8 · Part B · 5 Marks · 5.4 Model Training &amp; Overfitting Checks</div>
+          <div class="q-head">5-fold CV (scaled polynomial pipeline, scoring neg_root_mean_squared_error) on the same 40 points gives fold RMSEs: degree 2 = [1.23, 0.90, 0.85, 1.01, 1.30], degree 5 = [14.84, 1.17, 0.91, 1.21, 8.51]. Compute mean ± std for each, explain the degree-5 spikes, and choose a degree. Why is CV safer than one train/test split here?</div>
+          
+            <div class="q-ans">
+              <div><strong>Answer:</strong> Degree 2: CV RMSE ≈ 1.060 ± 0.178. Degree 5: ≈ 5.327 ± 5.556. Choose degree 2.</div>
+              <ul><li>Degree 2 folds are tightly clustered: mean ≈ 1.060, std ≈ 0.178 — stable across every held-out fold.</li><li>Degree 5 mean ≈ 5.327 with std ≈ 5.556: two boundary folds explode (14.84, 8.51) because a degree-5 curve extrapolates wildly where the validation fold sits at the edge of x-range.</li><li>Report mean ± std, not mean alone: huge std is itself evidence of high variance/instability.</li><li>Choose degree 2 — lower mean and far lower spread.</li><li>CV rotates the held-out fold K times and averages, so selection does not depend on one lucky/unlucky split; K = 5 or 10 balances variance against compute. Preprocessing must sit inside the pipeline so each fold refits it on its training part only.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q9 · Part B · 5 Marks · 5.5 Prediction, Residuals &amp; Interpretation</div>
+          <div class="q-head">Study hours [1..8], marks [48,55,61,66,74,79,86,92]. The fitted line is marks = 42.00 + 6.25×hours. Compute predictions, residuals, MAE, MSE, RMSE and R², and verify the residual-sum identity.</div>
+          
+            <div class="q-ans">
+              <div><strong>Answer:</strong> MAE = 0.438, MSE = 0.281, RMSE = 0.530 marks, R² = 0.9986; residuals sum to ~0.</div>
+              <ul><li>Predictions ŷ = [48.25, 54.50, 60.75, 67.00, 73.25, 79.50, 85.75, 92.00].</li><li>Residuals e = y - ŷ = [-0.25, 0.50, 0.25, -1.00, 0.75, -0.50, 0.25, 0.00]; positive = under-predicted, negative = over-predicted.</li><li>Σe ≈ 0 (2.8e-14 in floating point): OLS with an intercept guarantees Σe_i = 0, from ∂RSS/∂β0 = 0.</li><li>MAE = mean|e| = 3.50/8 = 0.438; RSS = Σe² = 2.25, MSE = 2.25/8 = 0.281, RMSE = √0.281 = 0.530 marks.</li><li>R² = 1 - RSS/TSS = 1 - 2.25/1642.875 = 0.9986: 99.86% of marks variance explained. RMSE &gt; MAE because squaring weights the -1.00 residual most.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q10 · Part B · 5 Marks · 5.5 Prediction, Residuals &amp; Interpretation</div>
+          <div class="q-head">House-price regression (price in lakhs) on sqft, beds, age gives: price = 15.850 + 0.031534×sqft + 4.9895×beds - 0.6590×age. Interpret each coefficient ceteris paribus, predict a 1500 sqft, 3-bed, 8-year-old house, and explain why the sqft coefficient only looks small.</div>
+          
+            <div class="q-ans">
+              <div><strong>Answer:</strong> Predicted price ≈ 72.85 lakhs.</div>
+              <ul><li>sqft: +0.031534 lakhs per extra sqft holding beds and age fixed, i.e. about +3.15 lakhs per 100 sqft.</li><li>beds: +4.9895 lakhs per extra bedroom at fixed sqft and age. age: -0.6590 lakhs per extra year of age at fixed sqft and beds.</li><li>Intercept 15.850 lakhs is the prediction at 0 sqft/0 beds/0 years — outside the data, so it anchors the plane rather than describing a real house.</li><li>Prediction: 15.850 + 0.031534×1500 + 4.9895×3 - 0.6590×8 = 15.850 + 47.301 + 14.969 - 5.272 ≈ 72.85 lakhs.</li><li>Raw coefficient size reflects feature units (1 sqft is tiny next to 1 bedroom), not importance — standardise features before comparing magnitudes.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q11 · Part B · 5 Marks · 5.6 Introduction to Scikit-Learn Estimators</div>
+          <div class="q-head">X = [[1],[2],[3],[4],[5]], y = [3.1, 5.0, 6.9, 9.2, 10.8]. Walk through the sklearn lifecycle: shapes, hasattr(est, &quot;coef_&quot;) before/after fit, fitted coef_/intercept_, predict([[6],[7]]) and score(X, y).</div>
+          
+            <div class="q-ans">
+              <div><strong>Answer:</strong> coef_ = [1.96], intercept_ = 1.120, predictions [12.88, 14.84], train R² = 0.9978.</div>
+              <ul><li>X shape (5, 1) is 2D (n_samples, n_features); y shape (5,) is 1D. Passing X as a flat list/Series would raise a 2D-array ValueError.</li><li>est = LinearRegression() only sets hyperparameters: hasattr(est, &quot;coef_&quot;) is False. After est.fit(X, y) it is True — trailing-underscore attributes are learned in fit.</li><li>Fitted values: coef_ = [1.96], intercept_ = 1.120, i.e. ŷ = 1.120 + 1.96x.</li><li>predict([[6],[7]]) = [12.88, 14.84] (1.120 + 1.96×6, 1.120 + 1.96×7) — note new X must keep the same 2D shape/column order.</li><li>score(X, y) = 0.9978 is R² by default for regressors, here on training data, so it is an in-sample (optimistic) figure.</li></ul>
+            </div>
+        </div>
+        <div class="q-card">
+          <div class="q-meta">Q12 · Part B · 5 Marks · 5.6 Introduction to Scikit-Learn Estimators</div>
+          <div class="q-head">GridSearchCV over make_pipeline(PolynomialFeatures(), StandardScaler(), Ridge()) with param_grid degree [1,2,3] × alpha [0.1, 1.0, 10.0], cv=5, scoring=&quot;neg_root_mean_squared_error&quot;, returns best_params_ = {degree: 2, alpha: 0.1} and best_score_ = -0.906. How many fits ran, what is the best CV RMSE, why is degree 2 plausible, and how do you persist the winner?</div>
+          
+            <div class="q-ans">
+              <div><strong>Answer:</strong> 45 fits; best CV RMSE = 0.906 at degree 2, alpha 0.1.</div>
+              <ul><li>Candidates = 3 degrees × 3 alphas = 9; each is cross-validated with 5 folds, so 9 × 5 = 45 fits, then the winner is refit on all training data as best_estimator_.</li><li>Parameter names in the grid must be polynomialfeatures__degree and ridge__alpha (step__parameter); plain alpha would raise ValueError.</li><li>best_score_ = -0.906 because sklearn maximises scores and negates errors: best CV RMSE = 0.906.</li><li>Degree 2 winning matches a truly quadratic signal (Topic 5.4): degree 1 underfits, degree 3 adds variance; small alpha 0.1 gives mild shrinkage without much bias.</li><li>Persist with joblib.dump(grid.best_estimator_, &quot;model.joblib&quot;) — the whole pipeline (polynomial + scaler + Ridge), then joblib.load and predict; saving Ridge alone would lose the fitted scaler.</li></ul>
+            </div>
+        </div>
+    
+      <h3 class="subhead">Part C — Additional Titles (6)</h3>
+      <ul class="dd-list"><li><strong>Q1:</strong> Derive the OLS estimators for simple linear regression from minimising SSE, interpret slope/intercept with a worked example, and discuss loss choice (MSE vs MAE), gradient descent as an alternative optimiser, and extrapolation risk.</li><li><strong>Q2:</strong> Develop multiple linear regression in matrix form: design matrix, normal equation derivation, dimension analysis, partial-coefficient interpretation, multicollinearity/VIF, adjusted R², and computational choice between closed form and gradient descent.</li><li><strong>Q3:</strong> Compare StandardScaler, MinMaxScaler and RobustScaler; explain leakage-safe fitting, effects on coefficients, gradient-descent conditioning and distance-based models, and give a decision guide for when scaling is required, optional or harmful.</li><li><strong>Q4:</strong> Design a leakage-safe model-training and overfitting-check protocol for polynomial regression: train/test splitting, bias-variance diagnosis with a worked degree sweep, K-fold cross-validation, learning curves, Ridge regularisation, and common leakage traps.</li><li><strong>Q5:</strong> A regression reports R² = 0.99. Explain why that alone is not enough: residual diagnostics (residuals-vs-fitted, Q-Q plot, leverage), error metrics (MAE/MSE/RMSE), R² vs adjusted R² with noise features, ceteris-paribus coefficient interpretation, and confidence vs prediction intervals.</li><li><strong>Q6:</strong> Build an end-to-end scikit-learn workflow for tabular regression with mixed numeric/categorical data: estimator API and shapes, transformers, ColumnTransformer + Pipeline, swapping LinearRegression/Ridge/Lasso, GridSearchCV tuning, scoring conventions, and joblib persistence. Include a worked pipeline example.</li></ul>
+  </section>
+</body>
+</html>
