@@ -2,48 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>DS-201 Module 01: Introduction to Data Science</title>
+  <title>DS-201 Module 01 Quick Notes</title>
   
   <style>
     @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
     @page {
       size: A4;
-      margin: 18mm 14mm 17mm 14mm;
+      margin: 15mm 13mm 14mm 13mm;
       @top-left {
-        content: "DS-201 · MODULE 01";
+        content: "DS-201 · MODULE 01 (QUICK NOTES)";
         font-family: 'IBM Plex Mono', ui-monospace, monospace;
-        font-size: 7.5pt;
-        font-weight: 600;
-        color: #0f62fe;
-        border-bottom: 0.75pt solid #d0d0d0;
-        padding-bottom: 3pt;
-        margin-bottom: 6pt;
+        font-size: 7pt; font-weight: 600; color: #0f62fe;
+        border-bottom: 0.6pt solid #d0d0d0; padding-bottom: 2pt;
       }
       @top-right {
         content: "Introduction to Data Science";
-        font-family: 'IBM Plex Sans', -apple-system, sans-serif;
-        font-size: 7.5pt;
-        color: #525252;
-        border-bottom: 0.75pt solid #d0d0d0;
-        padding-bottom: 3pt;
-        margin-bottom: 6pt;
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 7pt; color: #525252;
+        border-bottom: 0.6pt solid #d0d0d0; padding-bottom: 2pt;
       }
       @bottom-left {
-        content: "DI Notes — Exam Study Material  ·  ds-svu.vercel.app";
-        font-family: 'IBM Plex Sans', -apple-system, sans-serif;
-        font-size: 7pt;
-        color: #6f6f6f;
-        border-top: 0.5pt solid #e0e0e0;
-        padding-top: 3pt;
+        content: "DI Notes — Concise Exam Sheet · ds-svu.vercel.app";
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 6.8pt; color: #6f6f6f;
+        border-top: 0.5pt solid #e0e0e0; padding-top: 2pt;
       }
       @bottom-right {
         content: "Page " counter(page) " of " counter(pages);
         font-family: 'IBM Plex Mono', ui-monospace, monospace;
-        font-size: 7pt;
-        color: #525252;
-        border-top: 0.5pt solid #e0e0e0;
-        padding-top: 3pt;
+        font-size: 6.8pt; color: #525252;
+        border-top: 0.5pt solid #e0e0e0; padding-top: 2pt;
       }
     }
 
@@ -57,429 +46,135 @@
 
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      padding: 0;
-      background: #ffffff;
-      color: #161616;
-      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 9pt;
-      line-height: 1.45;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      margin: 0; padding: 0; background: #fff; color: #161616;
+      font-family: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 8.6pt; line-height: 1.4;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
 
-    /* Cover Page */
+    /* Cover + Quick TOC on 1 page */
     .cover {
-      width: 210mm;
-      height: 296mm;
-      padding: 24mm 20mm 20mm 24mm;
-      border-left: 8mm solid #0f62fe;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      width: 210mm; height: 296mm;
+      padding: 22mm 18mm 18mm 22mm;
+      border-left: 7mm solid #0f62fe;
+      display: flex; flex-direction: column; justify-content: space-between;
       page-break-after: always;
-      background: #ffffff;
     }
+    .cover-course { font-size: 11pt; color: #525252; font-weight: 500; }
     .cover-eyebrow {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 10pt;
-      font-weight: 600;
-      color: #0f62fe;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 10pt;
+      font-family: 'IBM Plex Mono', monospace; font-size: 9.5pt; font-weight: 600;
+      color: #0f62fe; letter-spacing: 0.08em; text-transform: uppercase; margin: 6pt 0;
     }
-    .cover-course {
-      font-size: 12pt;
-      color: #525252;
-      font-weight: 500;
-      margin-bottom: 4pt;
-    }
-    .cover-title {
-      font-size: 32pt;
-      font-weight: 700;
-      color: #161616;
-      line-height: 1.1;
-      margin: 8pt 0 10pt;
-      letter-spacing: -0.02em;
-    }
-    .cover-subtitle {
-      font-size: 13pt;
-      color: #0f62fe;
-      font-weight: 500;
-      line-height: 1.4;
-      margin: 0 0 16pt;
-    }
-    .cover-desc {
-      font-size: 10pt;
-      color: #393939;
-      line-height: 1.55;
-      max-width: 155mm;
-      margin: 0 0 22pt;
-    }
-    .cover-meta-row {
-      display: flex;
-      gap: 10pt;
-      flex-wrap: wrap;
-      margin-bottom: 24pt;
-    }
+    .cover-title { font-size: 30pt; font-weight: 700; line-height: 1.1; margin: 6pt 0 8pt; }
+    .cover-subtitle { font-size: 12pt; color: #0f62fe; font-weight: 500; margin: 0 0 14pt; }
+    .cover-meta-row { display: flex; gap: 8pt; flex-wrap: wrap; margin-bottom: 18pt; }
     .meta-badge {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 8.5pt;
-      padding: 4pt 9pt;
-      border: 1pt solid #d0d0d0;
-      background: #f4f4f4;
-      color: #161616;
-      border-radius: 2pt;
+      font-family: 'IBM Plex Mono', monospace; font-size: 8pt; padding: 3pt 8pt;
+      border: 0.8pt solid #d0d0d0; background: #f4f4f4; border-radius: 2pt;
     }
-    .meta-badge.primary {
-      border-color: #0f62fe;
-      background: #edf5ff;
-      color: #0043ce;
-      font-weight: 600;
+    .meta-badge.primary { border-color: #0f62fe; background: #edf5ff; color: #0043ce; font-weight: 600; }
+    .toc-title {
+      font-family: 'IBM Plex Mono', monospace; font-size: 8pt; text-transform: uppercase;
+      color: #0f62fe; border-bottom: 1.2pt solid #0f62fe; padding-bottom: 3pt; margin-bottom: 6pt;
     }
-    .cover-topics-title {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 8.5pt;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #525252;
-      margin-bottom: 8pt;
-      border-bottom: 1pt solid #0f62fe;
-      padding-bottom: 4pt;
-    }
-    .cover-topics-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 9.5pt;
-    }
-    .cover-topics-table td {
-      padding: 6.5pt 6pt;
-      border-bottom: 0.5pt solid #e0e0e0;
-      vertical-align: top;
-    }
-    .cover-topics-table td.num {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-weight: 700;
-      color: #0f62fe;
-      width: 14mm;
-    }
-    .cover-topics-table td.time {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 8pt;
-      color: #6f6f6f;
-      text-align: right;
-      width: 22mm;
-    }
+    .toc-table { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
+    .toc-table td { padding: 6pt 5pt; border-bottom: 0.5pt solid #e0e0e0; }
+    .toc-table td.num { font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: #0f62fe; width: 13mm; }
+    .toc-table td.time { font-family: 'IBM Plex Mono', monospace; font-size: 7.6pt; color: #6f6f6f; text-align: right; }
     .cover-footer {
-      border-top: 1pt solid #e0e0e0;
-      padding-top: 12pt;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      font-size: 9pt;
-      color: #525252;
+      border-top: 0.8pt solid #e0e0e0; padding-top: 10pt;
+      display: flex; justify-content: space-between; font-size: 8.5pt; color: #525252;
     }
-    .cover-footer strong { color: #161616; }
-    .cover-url {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      color: #0f62fe;
-      font-weight: 600;
-    }
+    .cover-url { font-family: 'IBM Plex Mono', monospace; color: #0f62fe; font-weight: 600; }
 
-    /* Section Breaks */
-    .page-break { page-break-before: always; }
-
-    /* TOC */
-    .section-title {
-      font-size: 18pt;
-      font-weight: 700;
-      color: #161616;
-      border-bottom: 2.5pt solid #0f62fe;
-      padding-bottom: 5pt;
-      margin: 0 0 12pt;
-    }
-    .toc-list { width: 100%; border-collapse: collapse; margin-top: 8pt; }
-    .toc-list td {
-      padding: 7pt 6pt;
-      border-bottom: 0.5pt solid #e0e0e0;
-      font-size: 9.5pt;
-    }
-    .toc-list tr.toc-special td {
-      background: #f4f4f4;
-      font-weight: 600;
-    }
-    .toc-num {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-weight: 700;
-      color: #0f62fe;
-      width: 18mm;
-    }
-    .toc-meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 8pt;
-      color: #6f6f6f;
-      text-align: right;
-    }
-
-    /* Topic Header */
+    /* Topic Block — clean 1 page per topic whenever possible */
+    .topic-section { page-break-before: always; }
     .topic-header {
-      border-top: 3.5pt solid #0f62fe;
-      background: #f4f4f4;
-      padding: 10pt 12pt;
-      margin-bottom: 10pt;
-      break-inside: avoid;
+      border-top: 3pt solid #0f62fe; background: #f4f4f4;
+      padding: 7pt 10pt; margin-bottom: 7pt; break-inside: avoid;
     }
     .topic-kicker {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 8pt;
-      font-weight: 700;
-      color: #0f62fe;
-      text-transform: uppercase;
-      margin-bottom: 3pt;
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.2pt;
+      font-weight: 700; color: #0f62fe; text-transform: uppercase;
     }
-    .topic-title {
-      font-size: 17pt;
-      font-weight: 700;
-      margin: 0 0 3pt;
-      color: #161616;
-      line-height: 1.18;
-    }
-    .topic-subtitle {
-      font-size: 9pt;
-      color: #393939;
-      margin: 0;
-    }
+    .topic-title { font-size: 14.5pt; font-weight: 700; margin: 2pt 0 1pt; line-height: 1.15; }
+    .topic-sub { font-size: 8.1pt; color: #525252; margin: 0; }
 
-    /* Subheadings */
-    h3.subhead {
-      font-size: 9.5pt;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #0f62fe;
-      margin: 11pt 0 5pt;
-      border-bottom: 0.75pt solid #d0e2ff;
-      padding-bottom: 2pt;
+    .label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.2pt; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em; color: #0f62fe;
+      margin: 7pt 0 3pt; border-bottom: 0.6pt solid #d0e2ff; padding-bottom: 1.5pt;
       break-after: avoid;
     }
+    .explain { font-size: 8.3pt; color: #262626; margin: 0 0 5pt; line-height: 1.42; }
 
-    /* Objectives */
-    .objectives-box {
-      background: #edf5ff;
-      border-left: 3pt solid #0f62fe;
-      padding: 8pt 11pt;
-      margin-bottom: 9pt;
-      break-inside: avoid;
-    }
-    .objectives-box ul {
-      margin: 4pt 0 0;
-      padding-left: 14pt;
-      font-size: 8.6pt;
-    }
-    .objectives-box li { margin-bottom: 2.5pt; }
-
-    /* Hook */
-    .hook-box {
-      border: 0.75pt solid #e0e0e0;
-      border-left: 3pt solid #007d79;
-      padding: 7pt 10pt;
-      background: #fafafa;
-      margin-bottom: 9pt;
-      font-size: 8.5pt;
-      break-inside: avoid;
-    }
-    .hook-box p { margin: 3pt 0; }
-
-    /* Pillars */
     .pillars-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6pt;
-      margin-bottom: 9pt;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4.5pt; margin-bottom: 6pt;
     }
-    .pillar-card {
-      border: 0.75pt solid #d0d0d0;
-      padding: 6.5pt 8.5pt;
-      background: #ffffff;
-      break-inside: avoid;
+    .pillar {
+      border: 0.6pt solid #d0d0d0; border-left: 2.2pt solid #0f62fe;
+      padding: 4pt 7pt; background: #fafafa; break-inside: avoid;
     }
-    .pillar-title {
-      font-weight: 700;
-      font-size: 8.7pt;
-      color: #161616;
-      margin-bottom: 2pt;
-    }
-    .pillar-desc { font-size: 8.1pt; color: #393939; line-height: 1.4; }
+    .pillar-t { font-weight: 700; font-size: 7.9pt; color: #161616; }
+    .pillar-d { font-size: 7.5pt; color: #393939; line-height: 1.32; }
 
-    /* Deep Dive Cards */
-    .dd-card {
-      border: 0.6pt solid #e0e0e0;
-      background: #fafafa;
-      padding: 6pt 9pt;
-      margin-bottom: 5.5pt;
-      break-inside: avoid;
+    /* Diagram */
+    .diagram-box {
+      border: 0.6pt solid #d0d0d0; background: #ffffff;
+      padding: 5pt 6pt 3pt; margin: 5pt 0 6pt; break-inside: avoid;
     }
-    .dd-heading {
-      font-weight: 700;
-      font-size: 8.7pt;
-      color: #161616;
-      margin-bottom: 3pt;
+    .diagram-label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 6.4pt;
+      font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 2pt;
     }
-    .dd-list { margin: 0; padding-left: 13pt; font-size: 8.2pt; color: #262626; }
-    .dd-list li { margin-bottom: 1.8pt; }
-    .dd-para { font-size: 8.3pt; color: #262626; margin: 0 0 5pt; }
-    .pipeline-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 3pt;
-      margin: 6pt 0;
-      padding: 6pt;
-      background: #f4f4f4;
-      border: 0.6pt solid #d0d0d0;
-      break-inside: avoid;
-    }
-    .pipe-step {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 7.4pt;
-      padding: 2pt 5pt;
-      border: 0.6pt solid #0f62fe;
-      background: #ffffff;
-      color: #0043ce;
-    }
-    .pipe-arrow { color: #0f62fe; font-weight: 700; font-size: 8pt; }
 
-    /* Equations */
+    /* Example / Real-world snippet */
+    .example-box {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #007d79;
+      background: #fafafa; padding: 4.5pt 8pt; font-size: 7.8pt;
+      color: #262626; margin-bottom: 5pt; break-inside: avoid;
+    }
+
+    /* Compact 2-column equation grid */
+    .eq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt; margin-bottom: 5pt; }
     .eq-box {
-      background: #edf5ff;
-      border: 0.75pt solid #a6c8ff;
-      border-left: 3pt solid #0f62fe;
-      padding: 5.5pt 9pt;
-      margin-bottom: 4.5pt;
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 8.4pt;
-      color: #161616;
-      break-inside: avoid;
-      overflow-wrap: anywhere;
-    }
-    .inline-math { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 8.2pt; }
-    .inline-code {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 7.9pt;
-      background: #f4f4f4;
-      padding: 0.5pt 3pt;
-      border: 0.4pt solid #d0d0d0;
-      border-radius: 2pt;
+      background: #edf5ff; border: 0.6pt solid #a6c8ff; border-left: 2.5pt solid #0f62fe;
+      padding: 3.5pt 6pt; font-family: 'IBM Plex Mono', monospace;
+      font-size: 7.3pt; color: #161616; overflow-wrap: anywhere; break-inside: avoid;
     }
 
-    /* Code Blocks */
-    .code-wrap {
-      border: 0.75pt solid #c6c6c6;
-      margin-bottom: 7pt;
-      break-inside: avoid;
+    /* Code */
+    .code-wrap { border: 0.6pt solid #c6c6c6; margin-bottom: 5.5pt; break-inside: avoid; }
+    .code-head {
+      background: #e0e0e0; padding: 2.5pt 7pt;
+      font-size: 7.4pt; font-weight: 700; color: #161616;
     }
-    .code-header {
-      background: #e0e0e0;
-      padding: 3.5pt 8pt;
-      font-size: 8pt;
-      font-weight: 700;
-      color: #161616;
+    pre.code {
+      margin: 0; padding: 4.5pt 7pt; background: #f4f4f4;
+      font-family: 'IBM Plex Mono', monospace; font-size: 6.5pt; line-height: 1.32;
+      white-space: pre-wrap; overflow-wrap: anywhere; color: #161616;
     }
-    pre.code-block {
-      margin: 0;
-      padding: 6pt 8pt;
-      background: #f4f4f4;
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 7.1pt;
-      line-height: 1.38;
-      color: #161616;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-    pre.output-block {
-      margin: 0;
-      padding: 5pt 8pt;
-      background: #defbe6;
-      border-top: 0.75pt solid #24a148;
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 7.0pt;
-      line-height: 1.35;
-      color: #0e6027;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
+    pre.out {
+      margin: 0; padding: 3.5pt 7pt; background: #defbe6;
+      border-top: 0.6pt solid #24a148;
+      font-family: 'IBM Plex Mono', monospace; font-size: 6.4pt; line-height: 1.3;
+      white-space: pre-wrap; overflow-wrap: anywhere; color: #0e6027;
     }
 
-    /* Mistakes Table */
-    table.mistakes-tbl {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 7.8pt;
-      margin-bottom: 8pt;
+    .takeaway-box {
+      background: #f4f4f4; border-left: 2.5pt solid #0f62fe;
+      padding: 4.5pt 8pt; font-size: 7.7pt; margin-top: 5pt; break-inside: avoid;
     }
-    table.mistakes-tbl th {
-      background: #161616;
-      color: #ffffff;
-      text-align: left;
-      padding: 4pt 6pt;
-      font-weight: 600;
-      font-size: 7.5pt;
-    }
-    table.mistakes-tbl td {
-      padding: 4pt 6pt;
-      border-bottom: 0.5pt solid #d0d0d0;
-      vertical-align: top;
-    }
-    table.mistakes-tbl tr { break-inside: avoid; }
-    table.mistakes-tbl tr:nth-child(even) td { background: #fafafa; }
+    .takeaway-box ul { margin: 2pt 0 0; padding-left: 12pt; }
+    .takeaway-box li { margin-bottom: 1.2pt; }
+    .inline-code { font-family: 'IBM Plex Mono', monospace; font-size: 7.5pt; background: #f4f4f4; padding: 0 2.5pt; border-radius: 2pt; }
+    .inline-math { font-family: 'IBM Plex Mono', monospace; font-size: 7.6pt; }
 
-    /* Summary Box */
-    .summary-box {
-      border: 0.75pt solid #0f62fe;
-      background: #f4f4f4;
-      padding: 7pt 10pt;
-      margin-top: 7pt;
-      break-inside: avoid;
+    /* Final Formula Sheet Page */
+    .sheet-title {
+      font-size: 16pt; font-weight: 700; border-bottom: 2pt solid #0f62fe;
+      padding-bottom: 4pt; margin: 0 0 8pt;
     }
-    .summary-box ul { margin: 4pt 0 0; padding-left: 14pt; font-size: 8.2pt; }
-    .summary-box li { margin-bottom: 2pt; }
-
-    /* Checklist */
-    .checklist-item {
-      display: flex;
-      gap: 7pt;
-      padding: 3.5pt 0;
-      border-bottom: 0.4pt solid #e0e0e0;
-      font-size: 8.3pt;
-      break-inside: avoid;
-    }
-    .chk-box {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      color: #0f62fe;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    /* Question Bank */
-    .q-card {
-      border: 0.6pt solid #d0d0d0;
-      border-left: 2.5pt solid #0f62fe;
-      padding: 6pt 9pt;
-      margin-bottom: 6pt;
-      background: #ffffff;
-      break-inside: avoid;
-    }
-    .q-head { font-weight: 700; font-size: 8.5pt; margin-bottom: 3pt; color: #161616; }
-    .q-meta {
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 7.2pt;
-      color: #0f62fe;
-      margin-bottom: 2pt;
-    }
-    .q-ans { font-size: 7.9pt; color: #393939; margin-top: 3pt; }
-    .q-ans ul { margin: 2pt 0 0; padding-left: 13pt; }
-    .q-ans li { margin-bottom: 1.5pt; }
   </style>
 </head>
 <body>
@@ -487,18 +182,16 @@
   <section class="cover">
     <div>
       <div class="cover-course">Introduction to Data Science (DS-201)</div>
-      <div class="cover-eyebrow">Module 01 · Exam Study Material</div>
+      <div class="cover-eyebrow">Module 01 · Concise Exam Notes</div>
       <h1 class="cover-title">Introduction to Data Science</h1>
       <p class="cover-subtitle">Foundations, Workflow &amp; Python Computational Tooling</p>
-      <p class="cover-desc">Discover the modern data science lifecycle, industry roles, and build muscle memory with Python variables, control flows, functions, and NumPy vector operations.</p>
       <div class="cover-meta-row">
         <span class="meta-badge primary">7 Topics</span>
         <span class="meta-badge">Beginner</span>
-        <span class="meta-badge">Est. 4-5 hrs</span>
-        <span class="meta-badge">47 Practice Qs</span>
+        <span class="meta-badge">Quick Revision Format</span>
       </div>
-      <div class="cover-topics-title">Topics Included</div>
-      <table class="cover-topics-table">
+      <div class="toc-title">Table of Contents</div>
+      <table class="toc-table">
         
           <tr>
             <td class="num">1.1</td>
@@ -535,134 +228,88 @@
             <td><strong>NumPy Basics &amp; Vectorization</strong></td>
             <td class="time">~35 min</td>
           </tr>
+        
       </table>
     </div>
     <div class="cover-footer">
-      <div>
-        <strong>DI Notes — Exam Study Material</strong><br/>
-        Print-friendly A4 Edition · IBM Carbon Design
-      </div>
+      <div><strong>DI Notes — Concise Exam Study Sheet</strong><br/>Topic · Explanation · Diagram · Code Example</div>
       <div class="cover-url">https://ds-svu.vercel.app</div>
     </div>
   </section>
   
-  <section>
-    <h2 class="section-title">Table of Contents</h2>
-    <table class="toc-list">
-      
-        <tr>
-          <td class="toc-num">1.1</td>
-          <td>Data Science: Introduction<br/><span style="font-size:7.8pt;color:#6f6f6f;">From Raw Telemetry to Predictive Decisions — What Data Science Is, Why It Exists &amp; How to Think Like a Data Scientist</span></td>
-          <td class="toc-meta">Beginner · ~25m</td>
-        </tr>
-        <tr>
-          <td class="toc-num">1.2</td>
-          <td>Roles and Tools in Data Science<br/><span style="font-size:7.8pt;color:#6f6f6f;">The Engineering Ecosystem: Who Does What &amp; The Tools Powering It</span></td>
-          <td class="toc-meta">Beginner · ~25m</td>
-        </tr>
-        <tr>
-          <td class="toc-num">1.3</td>
-          <td>Python Refresher: Variables<br/><span style="font-size:7.8pt;color:#6f6f6f;">Name Bindings, Dynamic Typing, and the Foundation of Data Science Arrays</span></td>
-          <td class="toc-meta">Beginner · ~25m</td>
-        </tr>
-        <tr>
-          <td class="toc-num">1.4</td>
-          <td>Control Structures<br/><span style="font-size:7.8pt;color:#6f6f6f;">Branching Decisions, Iterators, and the Foundation of Data Pipeline Logic</span></td>
-          <td class="toc-meta">Beginner · ~30m</td>
-        </tr>
-        <tr>
-          <td class="toc-num">1.5</td>
-          <td>Functions &amp; Modularity<br/><span style="font-size:7.8pt;color:#6f6f6f;">Packaging Reusable Computational Units &amp; Engineering Modular Pipelines</span></td>
-          <td class="toc-meta">Beginner · ~30m</td>
-        </tr>
-        <tr>
-          <td class="toc-num">1.6</td>
-          <td>Introduction to Jupyter Notebook<br/><span style="font-size:7.8pt;color:#6f6f6f;">Interactive Computing, Computational Kernels, Markdown &amp; Reproducible Data Science</span></td>
-          <td class="toc-meta">Beginner · ~25m</td>
-        </tr>
-        <tr>
-          <td class="toc-num">1.7</td>
-          <td>NumPy Basics &amp; Vectorization<br/><span style="font-size:7.8pt;color:#6f6f6f;">The Foundation of Numerical Computing: ndarrays, Vectorized Math, Broadcasting &amp; Dimensional Reductions</span></td>
-          <td class="toc-meta">Beginner · ~35m</td>
-        </tr>
-      <tr class="toc-special">
-        <td class="toc-num">REF</td>
-        <td>Module 01 Formula Sheet</td>
-        <td class="toc-meta">0 equations</td>
-      </tr>
-      <tr class="toc-special">
-        <td class="toc-num">CHK</td>
-        <td>Rapid-Revision Checklist</td>
-        <td class="toc-meta">47 checkpoints</td>
-      </tr>
-      
-      <tr class="toc-special">
-        <td class="toc-num">QB</td>
-        <td>Practice Question Bank (Part A, B)</td>
-        <td class="toc-meta">40 A · 7 B</td>
-      </tr>
-    </table>
-  </section>
-  
-    <section class="page-break">
+    <section class="topic-section">
       <div class="topic-header">
-        <div class="topic-kicker">Module 01 · Topic 1.1 · Beginner · ~25 min</div>
+        <div class="topic-kicker">Module 01 · Topic 1.1 · Beginner</div>
         <h2 class="topic-title">Data Science: Introduction</h2>
-        <p class="topic-subtitle">From Raw Telemetry to Predictive Decisions — What Data Science Is, Why It Exists &amp; How to Think Like a Data Scientist</p>
+        <p class="topic-sub">From Raw Telemetry to Predictive Decisions — What Data Science Is, Why It Exists &amp; How to Think Like a Data Scientist</p>
       </div>
 
-      <div class="objectives-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
-        <ul><li>Define what data actually is and how raw recordings transform into actionable decisions (Data → Information → Insight → Decision).</li><li>Deconstruct why Data Science is a multi-disciplinary team sport (Code + Math + Domain + Communication) rather than just &quot;Python + ML&quot;.</li><li>Trace the 9-stage iterative Data Science lifecycle (Ask → Collect → Clean → Explore → Analyze → Visualize → Model → Communicate → Decide).</li><li>Distinguish between the 4 major analytical questions: Descriptive, Diagnostic, Predictive, and Prescriptive.</li><li>Internalize the 7-question Data Scientist thinking protocol before writing code.</li><li>Understand why Data Science is not magic and how better reasoning beats raw data volume.</li></ul>
-      </div>
+      <div class="label">Explanation</div>
+      <p class="explain"><strong>What Exactly is Data, and What is Data Science?:</strong> Data is simply recorded information about something (numbers, text, timestamps, sensor readings, locations, transactions). When millions of records combine, we have a dataset. Data Science is the empirical discipline that combines programming, statistics, visualization, and domain knowledge to discover useful patterns, extract insights, and make decisions.</p>
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">1. Data (The Raw Material)</div>
+              <div class="pillar-d">Numbers, categories, coordinates, and event streams collected from physical systems, databases, and users.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">2. Programming (The Tool)</div>
+              <div class="pillar-d">Writing scalable Python, SQL, and NumPy code to clean, reshape, filter, and manipulate millions of rows efficiently.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">3. Statistics (The Reasoning)</div>
+              <div class="pillar-d">Quantifying uncertainty, understanding distributions, calculating correlations, and validating hypothesis tests.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">4. Visualization (The Lens)</div>
+              <div class="pillar-d">Revealing geometric and statistical patterns that are impossible to spot in raw tables of numbers.</div>
+            </div>
+        </div>
 
-      <div class="hook-box">
-        <p><strong>You Have Data. Now What?:</strong> Imagine your college collects records on 5,000 students: Name, Age, Attendance %, Study Hours, Assignments Completed, CGPA, and Placement Status. That is a massive table of numbers. But the data itself is NOT the answer. The college wants to know: &quot;Which factors are strongly related to student performance?&quot;, &quot;Can we proactively identify students who need academic support 3 months before exams?&quot;, and &quot;What student profiles are most likely to receive tier-1 placement offers?&quot; Turning raw recorded columns into solutions to those exact questions is where Data Science begins.</p>
-        <p><strong>Analogy:</strong> Raw data is like crude petroleum extracted from the ground. You cannot pour crude oil directly into an airplane engine. It must be refined, distilled, transformed, and engineered into high-octane aviation fuel before it can power a flight.</p>
-      </div>
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 84" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Data (The Raw</text>
+      <text x="85.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Material)</text>
+      <line x1="164.5" y1="42" x2="180.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="178.5,38 183.5,42 178.5,46" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Programming (The Tool)</text>
+      
+      <line x1="341" y1="42" x2="357" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="355,38 360,42 355,46" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Statistics (The</text>
+      <text x="438.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Reasoning)</text>
+      <line x1="517.5" y1="42" x2="533.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="531.5,38 536.5,42 531.5,46" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Visualization (The</text>
+      <text x="614.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Lens)</text>
+      </svg>
+    </div>
 
-      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
-      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>What Exactly is Data, and What is Data Science?</strong> — Data is simply recorded information about something (numbers, text, timestamps, sensor readings, locations, transactions). When millions of records combine, we have a dataset. Data Science is the empirical discipline that combines programming, statistics, visualization, and domain knowledge to discover useful patterns, extract insights, and make decisions.</p>
-      <div class="pillars-grid">
-        
-          <div class="pillar-card">
-            <div class="pillar-title">1. Data (The Raw Material)</div>
-            <div class="pillar-desc">Numbers, categories, coordinates, and event streams collected from physical systems, databases, and users.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">2. Programming (The Tool)</div>
-            <div class="pillar-desc">Writing scalable Python, SQL, and NumPy code to clean, reshape, filter, and manipulate millions of rows efficiently.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">3. Statistics (The Reasoning)</div>
-            <div class="pillar-desc">Quantifying uncertainty, understanding distributions, calculating correlations, and validating hypothesis tests.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">4. Visualization (The Lens)</div>
-            <div class="pillar-desc">Revealing geometric and statistical patterns that are impossible to spot in raw tables of numbers.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">5. Domain Context (The Compass)</div>
-            <div class="pillar-desc">Understanding whether an observed correlation makes real-world physical and economic sense.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">6. Communication (The Value)</div>
-            <div class="pillar-desc">Translating technical loss functions and p-values into clear, actionable recommendations for stakeholders.</div>
-          </div>
-      </div>
-
-      <h3 class="subhead">The Data Science Lifecycle is Iterative, Not a Straight Line</h3>
-      <p class="dd-para">A dangerous beginner misconception is assuming Data Science proceeds in a rigid, one-way sequence. In reality, discoveries in later stages constantly trigger feedback loops back to earlier steps.</p>
-      <ul class="dd-list" style="margin-bottom:7pt;"><li>Stage 1: ASK — Define the actual problem. What are we trying to find out?</li><li>Stage 2: COLLECT — Ingest data from databases, APIs, sensors, and files.</li><li>Stage 3: CLEAN — Handle missing records, detect corrupted data, remove duplicates.</li><li>Stage 4: EXPLORE — Calculate distributions, find anomalies, check skewness.</li><li>Stage 5: ANALYZE — Formulate hypotheses and test statistical significance.</li><li>Stage 6: VISUALIZE — Plot relationships, heatmaps, and trend curves.</li><li>Stage 7: MODEL — Train mathematical algorithms (e.g. Linear Regression) to predict future outcomes.</li><li>Stage 8: COMMUNICATE — Explain insights to decision-makers with clear trade-offs.</li><li>Stage 9: DECIDE — Deploy the model or implement policy interventions.</li><li>Feedback Loops: Finding anomalies during Exploration sends you back to Clean. Low model accuracy sends you back to Collect more data.</li></ul>
+      
+        <div class="label">Example</div>
+        <div class="example-box">
+          <strong>You Have Data. Now What?:</strong> Imagine your college collects records on 5,000 students: Name, Age, Attendance %, Study Hours, Assignments Completed, CGPA, and Placement Status. That is a massive table of numbers. But the data itself is NOT the answer. The college wants to know: &quot;Which…
+        </div>
 
       
 
       
-        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        <div class="label">Code Example</div>
         
           <div class="code-wrap">
-            <div class="code-header">Example 1.1.1: From Raw Data to Insight in Python (The College Placement Example)</div>
-            <pre class="code-block">import numpy as np
+            <div class="code-head">1.1.1 · From Raw Data to Insight in Python (The College Placement Example)</div>
+            <pre class="code">import numpy as np
 import pandas as pd
 
 # 1. RAW DATA: 5 Student records as a sample
@@ -700,8 +347,7 @@ df['recommendation'] = [
 ]
 print(&quot;\n=== DECISION: Automated Policy Recommendations ===&quot;)
 print(df[['student_id', 'attendance_pct', 'recommendation']])</pre>
-            <pre class="output-block"><strong>Output:</strong>
-=== INFORMATION: Summary Statistics ===
+            <pre class="out">Output: === INFORMATION: Summary Statistics ===
 Mean CGPA: 7.484
 Placement Rate: 60.0%
 
@@ -717,98 +363,87 @@ Low Attendance Placement Rate:  33.3%
 3     STU_04              71                               ACTION: On Track
 4     STU_05              48  ACTION: Assign Peer Mentor &amp; Academic Support</pre>
           </div>
-      
 
       
-        <h3 class="subhead">Common Mistakes to Avoid</h3>
-        <table class="mistakes-tbl">
-          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
-          <tbody>
-            
-              <tr>
-                <td><strong>Believing that &quot;More Data = Automatically Better Decisions&quot; (The Magic Fallacy)</strong></td>
-                <td>If data contains systematic measurement bias, missing values, or corrupted labels, increasing the volume of data only makes your algorithm more confidently wrong (Garbage In, Garbage Out).</td>
-                <td>Focus on data quality, representative sampling, and thorough cleaning before chasing large volume.</td>
-              </tr>
-              <tr>
-                <td><strong>Starting a project by asking &quot;Which Python library / algorithm should I use?&quot;</strong></td>
-                <td>Choosing an algorithm before understanding the problem leads to over-engineered models that solve the wrong question.</td>
-                <td>Always start with: &quot;What is the actual problem, and what decision will be made with the answer?&quot;</td>
-              </tr>
-              <tr>
-                <td><strong>Assuming Data Science is just Machine Learning</strong></td>
-                <td>In industry, 80% of high-value business decisions are driven by descriptive metrics, diagnostic root-cause analysis, and clean exploratory data analysis (EDA) without deep neural networks.</td>
-                <td>Master data wrangling, distributions, and hypothesis testing first; treat ML as one specialized tool in your belt.</td>
-              </tr>
-          </tbody>
-        </table>
-      
-
-      <div class="summary-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 1.1</strong>
-        <ul><li>1. Data is recorded observations; Data Science is extracting actionable knowledge from data to make decisions.</li><li>2. Value progression: Data (raw) → Information (summarized) → Insight (pattern) → Decision (action).</li><li>3. Data Science is a multi-disciplinary team sport: Coding + Statistics + Domain Context + Communication.</li><li>4. The 4 questions: Descriptive (What happened), Diagnostic (Why), Predictive (What next), Prescriptive (What to do).</li><li>5. Data Science is iterative and starts with &quot;What is the problem?&quot;, not &quot;What code should I write?&quot;.</li></ul>
-      </div>
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>1. Data is recorded observations; Data Science is extracting actionable knowledge from data to make decisions.</li><li>2. Value progression: Data (raw) → Information (summarized) → Insight (pattern) → Decision (action).</li><li>3. Data Science is a multi-disciplinary team sport: Coding + Statistics + Domain Context + Communication.</li></ul>
+        </div>
     </section>
 
-    <section class="page-break">
+    <section class="topic-section">
       <div class="topic-header">
-        <div class="topic-kicker">Module 01 · Topic 1.2 · Beginner · ~25 min</div>
+        <div class="topic-kicker">Module 01 · Topic 1.2 · Beginner</div>
         <h2 class="topic-title">Roles and Tools in Data Science</h2>
-        <p class="topic-subtitle">The Engineering Ecosystem: Who Does What &amp; The Tools Powering It</p>
+        <p class="topic-sub">The Engineering Ecosystem: Who Does What &amp; The Tools Powering It</p>
       </div>
 
-      <div class="objectives-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
-        <ul><li>Understand why Data Science work is divided across specialized roles in real engineering teams.</li><li>Master the core responsibilities, primary questions, and tool stacks of Data Analysts, Data Scientists, Data Engineers, ML Engineers, and Business Analysts.</li><li>Recognize that real-world roles often overlap and collaborate dynamically across the project lifecycle.</li><li>Understand the exact problem each major Data Science tool (Python, NumPy, Pandas, SQL, Jupyter, Scikit-learn, etc.) was designed to solve.</li><li>Trace how a single business initiative flows from business requirement to deployed machine learning product.</li></ul>
-      </div>
+      <div class="label">Explanation</div>
+      <p class="explain"><strong>The 5 Core Disciplines of Modern Data Teams:</strong> Data Science is not a single job; it is a cross-functional workflow that translates business problems into data pipelines, analytical discoveries, statistical models, and reliable production software.</p>
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">Data Analyst (The Investigative Storyteller)</div>
+              <div class="pillar-d">Asks: &quot;What happened, and what is the data telling us?&quot; Queries databases with SQL, cleans datasets in Pandas, builds executive…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Data Scientist (The Modeler &amp; Experimenter)</div>
+              <div class="pillar-d">Asks: &quot;What patterns exist, and what will happen next?&quot; Formulates hypotheses, conducts statistical experiments, engineers…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Data Engineer (The Pipeline Architect)</div>
+              <div class="pillar-d">Asks: &quot;How do we reliably collect, store, and move data at scale?&quot; Builds the roads data travels on: ingestion pipelines, ETL/ELT…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">ML Engineer (The Production Deployer)</div>
+              <div class="pillar-d">Asks: &quot;How do we turn a trained model into a scalable, reliable product?&quot; Packages models into containerized APIs, optimizes…</div>
+            </div>
+        </div>
 
-      <div class="hook-box">
-        <p><strong>The Food-Delivery at Scale Problem:</strong> Imagine a food-delivery platform processing 5,000,000 orders every day across 40 cities. Millions of GPS pings, restaurant menu updates, payment transactions, cancellation events, and driver telemetry streams are constantly flowing in.
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 84" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Data Analyst (The</text>
+      <text x="85.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Investigative Storytel</text>
+      <line x1="164.5" y1="42" x2="180.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="178.5,38 183.5,42 178.5,46" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Data Scientist (The</text>
+      <text x="261.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Modeler &amp; Experimenter</text>
+      <line x1="341" y1="42" x2="357" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="355,38 360,42 355,46" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Data Engineer (The</text>
+      <text x="438.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Pipeline Architect)</text>
+      <line x1="517.5" y1="42" x2="533.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="531.5,38 536.5,42 531.5,46" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">ML Engineer (The</text>
+      <text x="614.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Production Deployer)</text>
+      </svg>
+    </div>
 
-Someone has to collect and store that data reliably without crashing. Someone has to clean it and investigate why orders dropped 12% in Bengaluru last week. Someone has to build a mathematical model to predict when delivery surges happen. And someone has to package that model into an ultra-low-latency API that driver apps can call in under 15 milliseconds.
-
-Could one single person do all of that alone? Theoretically, in a tiny startup, maybe. But at engineering scale, Data Science is a collaborative team sport.</p>
-        <p><strong>Analogy:</strong> Think of a Formula 1 racing team: you have telemetry engineers capturing sensor data, pit strategists analyzing tire degradation trends, aerodynamic scientists simulating wind drag, and powertrain engineers deploying engine firmware. No single person wins the Grand Prix alone.</p>
-      </div>
-
-      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
-      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>The 5 Core Disciplines of Modern Data Teams</strong> — Data Science is not a single job; it is a cross-functional workflow that translates business problems into data pipelines, analytical discoveries, statistical models, and reliable production software.</p>
-      <div class="pillars-grid">
-        
-          <div class="pillar-card">
-            <div class="pillar-title">Data Analyst (The Investigative Storyteller)</div>
-            <div class="pillar-desc">Asks: &quot;What happened, and what is the data telling us?&quot; Queries databases with SQL, cleans datasets in Pandas, builds executive BI dashboards, and identifies historical trends.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Data Scientist (The Modeler &amp; Experimenter)</div>
-            <div class="pillar-desc">Asks: &quot;What patterns exist, and what will happen next?&quot; Formulates hypotheses, conducts statistical experiments, engineers features, and builds predictive machine learning models.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Data Engineer (The Pipeline Architect)</div>
-            <div class="pillar-desc">Asks: &quot;How do we reliably collect, store, and move data at scale?&quot; Builds the roads data travels on: ingestion pipelines, ETL/ELT workflows, data warehouses, and distributed databases.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">ML Engineer (The Production Deployer)</div>
-            <div class="pillar-desc">Asks: &quot;How do we turn a trained model into a scalable, reliable product?&quot; Packages models into containerized APIs, optimizes inference latency (&lt;20ms), monitors data drift, and automates retraining.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Business Analyst (The Problem Translator)</div>
-            <div class="pillar-desc">Asks: &quot;What does the business actually need to achieve?&quot; Gathers requirements, defines measurable KPIs, and bridges executive goals with technical analytical teams.</div>
-          </div>
-      </div>
-
-      <h3 class="subhead">The Modern Data Science Toolbox: Purpose Over Memorization</h3>
-      <p class="dd-para">Every tool in Data Science was invented because existing solutions were either too slow, too rigid, or too painful for a specific computational task. Memorizing syntax without understanding why a tool exists is a common beginner trap.</p>
-      <ul class="dd-list" style="margin-bottom:7pt;"><li>Python — The universal glue: Readable, expressive, and connected to blazingly fast underlying C/Fortran libraries.</li><li>NumPy — Vectorized linear algebra: Replaces slow Python object pointer arrays with contiguous memory blocks for 50x faster math.</li><li>Pandas — Tabular data manipulation: Provides SQL-like DataFrame indexing, slicing, aggregation, and missing value handling directly in Python memory.</li><li>Jupyter Notebook — Interactive scientific notebook: Blends markdown notes, live code execution cells, and rich visual plots in a single sandbox.</li><li>Matplotlib &amp; Seaborn — Visual diagnostics: Matplotlib provides low-level chart control; Seaborn generates polished statistical distributions and correlation heatmaps.</li><li>SQL — Relational database querying: Filters, joins, and aggregates gigabytes of structured records inside the database before exporting to Python.</li><li>Scikit-Learn — Standard Machine Learning: High-level, consistent API for classical regression, classification, clustering, and feature preprocessing.</li><li>Git &amp; GitHub — Version control &amp; team collaboration: Tracks iterative experimental changes, enables branch reviews, and prevents code loss.</li></ul>
+      
+        <div class="label">Example</div>
+        <div class="example-box">
+          <strong>The Food-Delivery at Scale Problem:</strong> Imagine a food-delivery platform processing 5,000,000 orders every day across 40 cities. Millions of GPS pings, restaurant menu updates, payment transactions, cancellation events, and driver telemetry streams are constantly flowing in. Someone has to collect…
+        </div>
 
       
 
       
-        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        <div class="label">Code Example</div>
         
           <div class="code-wrap">
-            <div class="code-header">Example 1.2.1: A Collaborative 4-Role Code Pipeline</div>
-            <pre class="code-block"># ==========================================================
+            <div class="code-head">1.2.1 · A Collaborative 4-Role Code Pipeline</div>
+            <pre class="code"># ==========================================================
 # 1. DATA ENGINEERING LAYER: SQL Ingestion &amp; Schema Extraction
 # ==========================================================
 # In real life, Data Engineers build automated pipelines to pull:
@@ -858,118 +493,90 @@ def predict_delay_risk(distance_km: float, prep_time_min: float, is_raining: boo
 
 # Test new order coming from user mobile app
 print(&quot;Production API output:&quot;, predict_delay_risk(6.5, 24, True))</pre>
-            <pre class="output-block"><strong>Output:</strong>
-Rain delay rate: 100%
+            <pre class="out">Output: Rain delay rate: 100%
 Production API output: {'delay_probability': 0.942, 'high_risk_alert': True, 'recommended_buffer_minutes': 15}</pre>
           </div>
-      
 
       
-        <h3 class="subhead">Common Mistakes to Avoid</h3>
-        <table class="mistakes-tbl">
-          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
-          <tbody>
-            
-              <tr>
-                <td><strong>Assuming a Data Scientist works alone and builds complex AI models all day</strong></td>
-                <td>In reality, building models is only ~20% of the lifecycle. Understanding business context, collaborating with Data Engineers on pipelines, verifying data quality with Analysts, and documenting assumptions take the majority of time.</td>
-                <td>Focus on communication, problem formulation, and data preprocessing just as much as learning machine learning algorithms.</td>
-              </tr>
-              <tr>
-                <td><strong>Trying to learn 20 different libraries superficially before mastering NumPy and Pandas</strong></td>
-                <td>Nearly every advanced Python framework (PyTorch, TensorFlow, Scikit-Learn, XGBoost, Statsmodels) accepts and returns NumPy arrays and Pandas DataFrames. Weak foundational muscle memory makes debugging tensors nearly impossible.</td>
-                <td>Master array vectorization, Boolean indexing, groupby aggregations, and tabular joins before moving to advanced neural networks.</td>
-              </tr>
-              <tr>
-                <td><strong>Assuming job titles mean the exact same thing at every company</strong></td>
-                <td>A &quot;Data Scientist&quot; at an early-stage startup often builds the database, creates BI reports, trains models, and deploys APIs. At a large tech company (like IBM, Google, or Netflix), these responsibilities are strictly split across specialized teams.</td>
-                <td>Read job descriptions and project requirements by skills needed rather than title alone.</td>
-              </tr>
-              <tr>
-                <td><strong>Choosing tools before understanding the problem</strong></td>
-                <td>Reaching for Deep Learning or Spark when a simple SQL query or 10-line Pandas script solves the business question adds immense unnecessary complexity and latency.</td>
-                <td>Always follow the rule: Problem Formulation first → Data Verification second → Simple Baseline third → Complex Tool only if justified.</td>
-              </tr>
-              <tr>
-                <td><strong>Treating Data Science as only Machine Learning</strong></td>
-                <td>Descriptive analytics, data governance, metric definitions, and causal statistical inference frequently deliver higher ROI to executives than predictive models.</td>
-                <td>Value every stage of the data lifecycle equally: high quality analysis saves companies millions without training a single model.</td>
-              </tr>
-          </tbody>
-        </table>
-      
-
-      <div class="summary-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 1.2</strong>
-        <ul><li>Data Science is a collaborative team sport: Analysts, Scientists, Data Engineers, ML Engineers, and Business Analysts contribute to different lifecycle stages.</li><li>Roles are flexible and frequently overlap depending on company size and engineering maturity.</li><li>Tools are problem-solvers, not memorization checklists: Choose tools based on the computational bottleneck (SQL for big warehouse queries, NumPy for vectors, Pandas for tables, Scikit-Learn for models).</li><li>Production machine learning requires bridging modeling (Data Science) with scalable deployment and monitoring (ML Engineering).</li><li>Always start with problem formulation: Tools and models come after understanding what the business needs.</li></ul>
-      </div>
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Data Science is a collaborative team sport: Analysts, Scientists, Data Engineers, ML Engineers, and Business Analysts contribute to different lifecycle stages.</li><li>Roles are flexible and frequently overlap depending on company size and engineering maturity.</li><li>Tools are problem-solvers, not memorization checklists: Choose tools based on the computational bottleneck (SQL for big warehouse queries, NumPy for vectors, Pandas for tables, Scikit-Learn for models).</li></ul>
+        </div>
     </section>
 
-    <section class="page-break">
+    <section class="topic-section">
       <div class="topic-header">
-        <div class="topic-kicker">Module 01 · Topic 1.3 · Beginner · ~25 min</div>
+        <div class="topic-kicker">Module 01 · Topic 1.3 · Beginner</div>
         <h2 class="topic-title">Python Refresher: Variables</h2>
-        <p class="topic-subtitle">Name Bindings, Dynamic Typing, and the Foundation of Data Science Arrays</p>
+        <p class="topic-sub">Name Bindings, Dynamic Typing, and the Foundation of Data Science Arrays</p>
       </div>
 
-      <div class="objectives-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
-        <ul><li>Understand that a Python variable is a reference name pointing to an object in memory, not a fixed physical box.</li><li>Master the 4 fundamental primitive types: int, float, str, and bool.</li><li>Understand dynamic typing and how Python variables can be reassigned to objects of different types.</li><li>Perform multiple and chained variable assignments cleanly and readably.</li><li>Inspect types with type() and perform safe type conversions with int(), float(), str(), and bool().</li><li>Follow PEP 8 variable naming rules and distinguish valid syntax from readable engineering style.</li><li>Trace how single Python variables scale into lists, NumPy arrays, and Pandas DataFrames in Data Science.</li></ul>
-      </div>
+      <div class="label">Explanation</div>
+      <p class="explain"><strong>Variables are Name Bindings That Refer to Objects:</strong> In Python, creating a variable does not reserve a static, fixed-size memory slot. Instead, Python creates an object in memory and binds a variable name (an identifier) to that object.</p>
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">Assignment (=) is Binding, Not Equality</div>
+              <div class="pillar-d">In mathematics, &quot;=&quot; asserts that left equals right. In Python, &quot;=&quot; evaluates the expression on the right-hand side first, creates…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">The 4 Core Primitive Types</div>
+              <div class="pillar-d">int (whole numbers like 20), float (decimals like 8.7), str (text enclosed in quotes like &quot;Aisha&quot;), and bool (logical states True…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Dynamic Typing</div>
+              <div class="pillar-d">Python is dynamically typed: you do not declare variable types beforehand (no &quot;int age = 20;&quot;). The type belongs to the object…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Type Checking &amp; Conversion</div>
+              <div class="pillar-d">Inspect any object with type(var). Convert between compatible types using int(), float(), str(), or bool(). If conversion is…</div>
+            </div>
+        </div>
 
-      <div class="hook-box">
-        <p><strong>Python Isn't New. Let's Wake It Back Up.:</strong> Imagine you are tracking a student's academic profile:
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 84" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Assignment (=) is</text>
+      <text x="85.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Binding, Not Equality</text>
+      <line x1="164.5" y1="42" x2="180.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="178.5,38 183.5,42 178.5,46" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">The 4 Core Primitive</text>
+      <text x="261.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Types</text>
+      <line x1="341" y1="42" x2="357" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="355,38 360,42 355,46" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Dynamic Typing</text>
+      
+      <line x1="517.5" y1="42" x2="533.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="531.5,38 536.5,42 531.5,46" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Type Checking &amp;</text>
+      <text x="614.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Conversion</text>
+      </svg>
+    </div>
 
-Name: Aisha
-Age: 20
-CGPA: 8.7
-Placed Status: False
-
-These are four distinct pieces of information—text, a whole count, a precision decimal, and a binary true/false state. Python needs a clear, expressive way to label and track each of these values in memory:
-
-name = &quot;Aisha&quot;
-age = 20
-cgpa = 8.7
-is_placed = False
-
-Before we dive into machine learning models and multi-gigabyte datasets, we must master the atomic unit of all Python computation: the variable.</p>
-        <p><strong>Analogy:</strong> Think of a variable as a labeled adhesive tag slapped onto a floating object in memory. If you change a student's age from 20 to 21, you simply peel the &quot;age&quot; tag and stick it onto the new number 21.</p>
-      </div>
-
-      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
-      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>Variables are Name Bindings That Refer to Objects</strong> — In Python, creating a variable does not reserve a static, fixed-size memory slot. Instead, Python creates an object in memory and binds a variable name (an identifier) to that object.</p>
-      <div class="pillars-grid">
-        
-          <div class="pillar-card">
-            <div class="pillar-title">Assignment (=) is Binding, Not Equality</div>
-            <div class="pillar-desc">In mathematics, &quot;=&quot; asserts that left equals right. In Python, &quot;=&quot; evaluates the expression on the right-hand side first, creates or finds the resulting object, and binds the name on the left to it.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">The 4 Core Primitive Types</div>
-            <div class="pillar-desc">int (whole numbers like 20), float (decimals like 8.7), str (text enclosed in quotes like &quot;Aisha&quot;), and bool (logical states True or False).</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Dynamic Typing</div>
-            <div class="pillar-desc">Python is dynamically typed: you do not declare variable types beforehand (no &quot;int age = 20;&quot;). The type belongs to the object itself, and a name can refer to different types over time.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Type Checking &amp; Conversion</div>
-            <div class="pillar-desc">Inspect any object with type(var). Convert between compatible types using int(), float(), str(), or bool(). If conversion is impossible (e.g. int(&quot;hello&quot;)), Python raises a ValueError.</div>
-          </div>
-      </div>
-
-      <h3 class="subhead">From Single Variables to Multi-Dimensional Data Science</h3>
-      <p class="dd-para">Every complex Data Science structure begins as ordinary Python variables. A single variable stores one scalar value. A list groups multiple variables. A NumPy array vectorizes them into contiguous C memory buffers. A Pandas DataFrame bundles those vectors into labeled columns.</p>
-      <ul class="dd-list" style="margin-bottom:7pt;"><li>Scalar Variable: age = 20 (Single data point in memory).</li><li>Python Collection: ages = [20, 21, 19, 22] (List of object pointers).</li><li>NumPy Vector: np.array([20, 21, 19, 22]) (Homogeneous contiguous 64-bit integers for 50x faster linear algebra).</li><li>Pandas DataFrame: df = pd.DataFrame({&quot;name&quot;: [&quot;Aisha&quot;, &quot;Rahul&quot;], &quot;age&quot;: [20, 21]}) (Tabular dataset with column types).</li><li>Naming Rule: Names contain letters, numbers, underscores; cannot start with a digit; cannot use keywords like class or def; and are case-sensitive (Age != age).</li></ul>
+      
+        <div class="label">Example</div>
+        <div class="example-box">
+          <strong>Python Isn't New. Let's Wake It Back Up.:</strong> Imagine you are tracking a student's academic profile: Name: Aisha Age: 20 CGPA: 8.7 Placed Status: False These are four distinct pieces of information—text, a whole count, a precision decimal, and a binary true/false state. Python needs a clear, expressive…
+        </div>
 
       
 
       
-        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        <div class="label">Code Example</div>
         
           <div class="code-wrap">
-            <div class="code-header">Example 1.3.1: Variable Creation, Type Checking, and Conversion</div>
-            <pre class="code-block"># ==========================================================
+            <div class="code-head">1.3.1 · Variable Creation, Type Checking, and Conversion</div>
+            <pre class="code"># ==========================================================
 # 1. Variable Assignment &amp; Core Types
 # ==========================================================
 student_name = &quot;Aisha&quot;       # str (string text)
@@ -1008,8 +615,7 @@ clean_price = float(raw_price)
 total_with_tax = clean_price * 1.18
 
 print(f&quot;Final calculated price: ₹{total_with_tax:.2f}&quot;)</pre>
-            <pre class="output-block"><strong>Output:</strong>
-&lt;class 'str'&gt;
+            <pre class="out">Output: &lt;class 'str'&gt;
 &lt;class 'int'&gt;
 &lt;class 'float'&gt;
 &lt;class 'bool'&gt;
@@ -1017,118 +623,87 @@ Initial score: 75 &lt;class 'int'&gt;
 Reassigned score: Grade A &lt;class 'str'&gt;
 Final calculated price: ₹589.41</pre>
           </div>
-      
 
       
-        <h3 class="subhead">Common Mistakes to Avoid</h3>
-        <table class="mistakes-tbl">
-          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
-          <tbody>
-            
-              <tr>
-                <td><strong>Attempting to add text strings and numeric integers directly (e.g. age = &quot;21&quot;; age + 5)</strong></td>
-                <td>In Python, the &quot;+&quot; operator performs mathematical addition for numbers, but concatenation for strings. Adding a string to an integer raises a TypeError: can only concatenate str (not &quot;int&quot;) to str.</td>
-                <td>Explicitly convert the string with int(age) before performing mathematical addition.</td>
-              </tr>
-              <tr>
-                <td><strong>Assuming 90 and &quot;90&quot; are identical in Python</strong></td>
-                <td>90 is an integer stored in binary format for math; &quot;90&quot; is a string containing Unicode characters &quot;9&quot; and &quot;0&quot;. Comparing 90 == &quot;90&quot; returns False without an error.</td>
-                <td>Always verify data types when loading data from CSVs or APIs using type() or DataFrame.dtypes.</td>
-              </tr>
-              <tr>
-                <td><strong>Using spaces or hyphens in variable names (e.g. student name = &quot;Aisha&quot; or student-name = &quot;Aisha&quot;)</strong></td>
-                <td>Python interprets spaces as separate tokens (causing a SyntaxError) and hyphens as the subtraction operator.</td>
-                <td>Use PEP 8 standard snake_case with underscores: student_name = &quot;Aisha&quot;.</td>
-              </tr>
-              <tr>
-                <td><strong>Starting a variable name with a number (e.g. 2nd_student = &quot;Rahul&quot;)</strong></td>
-                <td>Python's lexical parser requires identifiers to begin with a letter (a-z, A-Z) or an underscore (_). Starting with a digit causes a SyntaxError: invalid decimal literal.</td>
-                <td>Prefix with letters or words: second_student = &quot;Rahul&quot; or student_2 = &quot;Rahul&quot;.</td>
-              </tr>
-              <tr>
-                <td><strong>Using obscure, uninformative single-letter names (e.g. x = 100 instead of total_marks = 100)</strong></td>
-                <td>While single-letter variables like &quot;i&quot; are fine for small loop counters, cryptic names in data science pipelines make debugging and peer review difficult.</td>
-                <td>Choose descriptive, meaningful variable names that express the business context.</td>
-              </tr>
-              <tr>
-                <td><strong>Confusing single equals (=) with double equals (==)</strong></td>
-                <td>&quot;=&quot; is the assignment operator that binds a name to an object. &quot;==&quot; is the equality comparison operator that tests if two values are equal and returns True or False.</td>
-                <td>Use &quot;=&quot; to set values, and &quot;==&quot; to test conditions.</td>
-              </tr>
-          </tbody>
-        </table>
-      
-
-      <div class="summary-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 1.3</strong>
-        <ul><li>A Python variable is a reference label bound to an object in memory, not a static physical container.</li><li>Python has 4 fundamental primitive types: int (whole numbers), float (decimals), str (text), and bool (True/False).</li><li>Python is dynamically typed: variable names can be reassigned to objects of different types over time.</li><li>Assignment (=) binds a name to a value; equality (==) tests whether two values are equal.</li><li>Follow PEP 8 snake_case naming conventions: meaningful identifiers prevent bugs and make code readable.</li><li>Type checking (type()) and type conversion (int(), float(), str()) are foundational skills for real-world data cleaning.</li></ul>
-      </div>
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>A Python variable is a reference label bound to an object in memory, not a static physical container.</li><li>Python has 4 fundamental primitive types: int (whole numbers), float (decimals), str (text), and bool (True/False).</li><li>Python is dynamically typed: variable names can be reassigned to objects of different types over time.</li></ul>
+        </div>
     </section>
 
-    <section class="page-break">
+    <section class="topic-section">
       <div class="topic-header">
-        <div class="topic-kicker">Module 01 · Topic 1.4 · Beginner · ~30 min</div>
+        <div class="topic-kicker">Module 01 · Topic 1.4 · Beginner</div>
         <h2 class="topic-title">Control Structures</h2>
-        <p class="topic-subtitle">Branching Decisions, Iterators, and the Foundation of Data Pipeline Logic</p>
+        <p class="topic-sub">Branching Decisions, Iterators, and the Foundation of Data Pipeline Logic</p>
       </div>
 
-      <div class="objectives-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
-        <ul><li>Understand what control flow means and how programs decide what to execute, skip, repeat, or terminate.</li><li>Master Boolean comparison operators (==, !=, &gt;, &lt;, &gt;=, &lt;=) and logical operators (and, or, not).</li><li>Write conditional branching structures with if, if/else, and if/elif/else.</li><li>Traverse datasets using for loops and generate numerical sequences with range(start, stop, step).</li><li>Implement condition-driven while loops and avoid infinite loop traps.</li><li>Control iteration execution with break (immediate exit) and continue (skip iteration).</li><li>Understand why control structures are the foundation for data filtering, cleaning, and validation before NumPy vectorization.</li></ul>
-      </div>
+      <div class="label">Explanation</div>
+      <p class="explain"><strong>Steering the Computational Execution Journey:</strong> Control flow refers to the order in which individual statements, instructions, or function calls are executed or evaluated in a Python program.</p>
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">Decision Making (if / elif / else)</div>
+              <div class="pillar-d">Evaluates Boolean expressions sequentially from top to bottom. As soon as a branch condition evaluates to True, its indented…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Iterative Traversal (for &amp; while)</div>
+              <div class="pillar-d">for loops iterate through items in a sequence or generator (e.g. range()). while loops repeat a block of code as long as a…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Loop Interruption (break &amp; continue)</div>
+              <div class="pillar-d">break terminates the entire loop immediately. continue skips the rest of the current iteration and jumps directly to the next…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Indentation Defines Block Scope</div>
+              <div class="pillar-d">Python uses 4-space indentation to determine which statements belong inside a conditional branch or loop body. Misaligned…</div>
+            </div>
+        </div>
 
-      <div class="hook-box">
-        <p><strong>The Attendance Gatekeeper:</strong> Imagine you are designing an automated exam eligibility system for 5,000 engineering students:
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 84" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Decision Making (if /</text>
+      <text x="85.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">elif / else)</text>
+      <line x1="164.5" y1="42" x2="180.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="178.5,38 183.5,42 178.5,46" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Iterative Traversal</text>
+      <text x="261.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">(for &amp; while)</text>
+      <line x1="341" y1="42" x2="357" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="355,38 360,42 355,46" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Loop Interruption</text>
+      <text x="438.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">(break &amp; continue)</text>
+      <line x1="517.5" y1="42" x2="533.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="531.5,38 536.5,42 531.5,46" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Indentation Defines</text>
+      <text x="614.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Block Scope</text>
+      </svg>
+    </div>
 
-If attendance is 75% or higher:
--&gt; &quot;Eligible for Midterm Exam&quot;
-Otherwise:
--&gt; &quot;Attendance Shortage: Ineligible&quot;
-
-When attendance is 82%:
-82 &gt;= 75 -&gt; True -&gt; &quot;Eligible&quot;
-
-When attendance is 68%:
-68 &gt;= 75 -&gt; False -&gt; &quot;Not Eligible&quot;
-
-Python code normally executes strictly from top to bottom. Control structures are the railway switches and traffic signals that allow your program to make intelligent decisions, skip irrelevant paths, and repeat actions millions of times.</p>
-        <p><strong>Analogy:</strong> Think of control structures as GPS navigation: when the road is clear, you drive straight; when there is a detour (if condition), you turn; when circling a roundabout (loop), you repeat until your exit arrives (break).</p>
-      </div>
-
-      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
-      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>Steering the Computational Execution Journey</strong> — Control flow refers to the order in which individual statements, instructions, or function calls are executed or evaluated in a Python program.</p>
-      <div class="pillars-grid">
-        
-          <div class="pillar-card">
-            <div class="pillar-title">Decision Making (if / elif / else)</div>
-            <div class="pillar-desc">Evaluates Boolean expressions sequentially from top to bottom. As soon as a branch condition evaluates to True, its indented block executes and all remaining elif/else branches are bypassed.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Iterative Traversal (for &amp; while)</div>
-            <div class="pillar-desc">for loops iterate through items in a sequence or generator (e.g. range()). while loops repeat a block of code as long as a Boolean condition remains True.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Loop Interruption (break &amp; continue)</div>
-            <div class="pillar-desc">break terminates the entire loop immediately. continue skips the rest of the current iteration and jumps directly to the next item.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Indentation Defines Block Scope</div>
-            <div class="pillar-desc">Python uses 4-space indentation to determine which statements belong inside a conditional branch or loop body. Misaligned indentation causes an IndentationError.</div>
-          </div>
-      </div>
-
-      <h3 class="subhead">Short-Circuiting, Range Arithmetic &amp; Data Science Bridges</h3>
-      <p class="dd-para">Python evaluates compound logical expressions using short-circuit evaluation: in <code class="inline-code">A and B</code>, if A is False, B is never checked; in <code class="inline-code">A or B</code>, if A is True, B is skipped. Furthermore, range(start, stop, step) generates integers lazily in <span class="inline-math">O(1)</span> memory without creating the whole list in RAM upfront.</p>
-      <ul class="dd-list" style="margin-bottom:7pt;"><li>Comparison vs Assignment: &quot;=&quot; binds names to objects; &quot;==&quot; tests value equality.</li><li>range(start, stop, step): Generates integers up to, but EXCLUDING, the stop value (e.g. range(0, 5) -&gt; 0, 1, 2, 3, 4).</li><li>Short-circuit logic: Saves CPU time and prevents crashes (e.g. <code class="inline-code">if total &gt; 0 and (sum / total) &gt; 0.5:</code> avoids division by zero).</li><li>Bridge to Data Science: Row-by-row Python loops are flexible for complex logic; later, NumPy and Pandas vectorize these operations for 50x faster execution.</li></ul>
+      
+        <div class="label">Example</div>
+        <div class="example-box">
+          <strong>The Attendance Gatekeeper:</strong> Imagine you are designing an automated exam eligibility system for 5,000 engineering students: If attendance is 75% or higher: -&gt; &quot;Eligible for Midterm Exam&quot; Otherwise: -&gt; &quot;Attendance Shortage: Ineligible&quot; When attendance is 82%: 82 &gt;= 75 -&gt; True -&gt;…
+        </div>
 
       
 
       
-        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        <div class="label">Code Example</div>
         
           <div class="code-wrap">
-            <div class="code-header">Example 1.4.1: Conditional Branching, Filtering &amp; Loop Control in Practice</div>
-            <pre class="code-block"># Raw exam marks dataset (with a dirty corrupted score -1)
+            <div class="code-head">1.4.1 · Conditional Branching, Filtering &amp; Loop Control in Practice</div>
+            <pre class="code"># Raw exam marks dataset (with a dirty corrupted score -1)
 student_marks = [78, 85, 32, 91, 64, -1, 88]
 
 # ==========================================================
@@ -1169,122 +744,93 @@ for mark in student_marks:
 
 print(&quot;Filtered passing scores:&quot;, passing_scores)
 print(f&quot;Total passing students: {passing_count}&quot;)</pre>
-            <pre class="output-block"><strong>Output:</strong>
-Score 82 received Grade: A
+            <pre class="out">Output: Score 82 received Grade: A
 Skipping failing mark: 32
 ALERT: Corrupted record -1 encountered! Aborting loop.
 Filtered passing scores: [78, 85, 91, 64]
 Total passing students: 4</pre>
           </div>
-      
 
       
-        <h3 class="subhead">Common Mistakes to Avoid</h3>
-        <table class="mistakes-tbl">
-          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
-          <tbody>
-            
-              <tr>
-                <td><strong>Using assignment &quot;=&quot; instead of equality comparison &quot;==&quot; in conditions (e.g. if marks = 75:)</strong></td>
-                <td>&quot;=&quot; is used to bind variable names to objects. In Python 3, using &quot;=&quot; inside an if condition raises a SyntaxError: invalid syntax.</td>
-                <td>Use &quot;==&quot; to test equality: if marks == 75:.</td>
-              </tr>
-              <tr>
-                <td><strong>Forgetting the mandatory trailing colon &quot;:&quot; after if, elif, else, for, or while headers</strong></td>
-                <td>Python's parser requires a colon to denote the start of an indented block. Omitting it causes an immediate SyntaxError: expected ':'.</td>
-                <td>Always terminate control structure statements with a colon.</td>
-              </tr>
-              <tr>
-                <td><strong>Assuming range(5) or range(1, 5) includes the stop number 5</strong></td>
-                <td>Python ranges follow 0-indexed half-open intervals [start, stop). range(5) produces 0, 1, 2, 3, 4 (5 numbers total, stopping before 5).</td>
-                <td>To include 5, set the stop boundary to 6: range(1, 6).</td>
-              </tr>
-              <tr>
-                <td><strong>Creating an infinite while loop by forgetting to update the loop counter variable</strong></td>
-                <td>If the condition <code class="inline-code">while count &lt;= 5:</code> never becomes False because <code class="inline-code">count += 1</code> was omitted, the loop runs forever, freezing your program and consuming 100% CPU.</td>
-                <td>Always ensure the loop body updates the condition variables toward the termination state.</td>
-              </tr>
-              <tr>
-                <td><strong>Confusing break and continue</strong></td>
-                <td>&quot;break&quot; terminates the ENTIRE loop permanently, skipping all remaining iterations. &quot;continue&quot; only skips the CURRENT iteration and proceeds to the next item.</td>
-                <td>Use break for emergency exits / early termination; use continue for row filtering.</td>
-              </tr>
-              <tr>
-                <td><strong>Inconsistent indentation (mixing tabs and spaces or varying indent depths)</strong></td>
-                <td>Python requires consistent 4-space indentation for blocks. Mixing tabs and spaces raises an IndentationError or TabError.</td>
-                <td>Standardize on 4 spaces per indentation level.</td>
-              </tr>
-          </tbody>
-        </table>
-      
-
-      <div class="summary-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 1.4</strong>
-        <ul><li>Control flow allows programs to make decisions (if/elif/else), repeat actions (for/while), skip iterations (continue), and terminate early (break).</li><li>Comparison operators (==, !=, &gt;, &lt;, &gt;=, &lt;=) evaluate to Boolean True or False.</li><li>if/elif/else chains evaluate top-to-bottom and execute only the first matching branch.</li><li>range(start, stop, step) generates integer sequences up to, but excluding, the stop boundary.</li><li>Always ensure while loops have an updating state to prevent infinite loops.</li><li>Control flow logic forms the mental foundation for data filtering and preprocessing before vectorization.</li></ul>
-      </div>
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Control flow allows programs to make decisions (if/elif/else), repeat actions (for/while), skip iterations (continue), and terminate early (break).</li><li>Comparison operators (==, !=, &gt;, &lt;, &gt;=, &lt;=) evaluate to Boolean True or False.</li><li>if/elif/else chains evaluate top-to-bottom and execute only the first matching branch.</li></ul>
+        </div>
     </section>
 
-    <section class="page-break">
+    <section class="topic-section">
       <div class="topic-header">
-        <div class="topic-kicker">Module 01 · Topic 1.5 · Beginner · ~30 min</div>
+        <div class="topic-kicker">Module 01 · Topic 1.5 · Beginner</div>
         <h2 class="topic-title">Functions &amp; Modularity</h2>
-        <p class="topic-subtitle">Packaging Reusable Computational Units &amp; Engineering Modular Pipelines</p>
+        <p class="topic-sub">Packaging Reusable Computational Units &amp; Engineering Modular Pipelines</p>
       </div>
 
-      <div class="objectives-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
-        <ul><li>Understand why functions exist and how they eliminate repetitive, copy-pasted code.</li><li>Master the anatomy of Python functions: definition (def), naming, parameter lists, colons, and indentation.</li><li>Differentiate clearly between Parameters (placeholders in definitions) and Arguments (actual incoming values).</li><li>Understand the fundamental difference between print() (terminal display) and return (passing computed values to callers).</li><li>Write functions with multiple parameters, default parameter fallbacks, and keyword arguments.</li><li>Understand local variable scope and namespace isolation inside function execution blocks.</li><li>Compose multiple functions into automated data processing pipelines.</li><li>Apply modular architecture principles to organize complex Data Science workflows into clean, testable units.</li></ul>
-      </div>
+      <div class="label">Explanation</div>
+      <p class="explain"><strong>Packaging Reusable Computational Units:</strong> A function is an isolated, reusable block of code designed to perform a specific task. It can accept inputs (parameters), execute operations, and return a result to the caller.</p>
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">Definition vs Call</div>
+              <div class="pillar-d">Defining a function (<code class="inline-code">def greet(name):</code>) registers the recipe with Python. It does nothing until it is explicitly called…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Parameters vs Arguments</div>
+              <div class="pillar-d">Parameters are the variable placeholders listed in the function definition. Arguments are the concrete values passed into those…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Return Value vs print()</div>
+              <div class="pillar-d">print() only outputs characters to the terminal screen and yields <code class="inline-code">None</code>. return sends the actual computational value back so…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Modularity &amp; Scope</div>
+              <div class="pillar-d">Variables created inside a function belong to its local scope and disappear when the function finishes, preventing accidental…</div>
+            </div>
+        </div>
 
-      <div class="hook-box">
-        <p><strong>The College Canteen Recipe:</strong> Imagine the head chef at a college canteen has a standard recipe for making masala dosa.
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 84" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Definition vs Call</text>
+      
+      <line x1="164.5" y1="42" x2="180.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="178.5,38 183.5,42 178.5,46" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Parameters vs</text>
+      <text x="261.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Arguments</text>
+      <line x1="341" y1="42" x2="357" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="355,38 360,42 355,46" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Return Value vs</text>
+      <text x="438.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">print()</text>
+      <line x1="517.5" y1="42" x2="533.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="531.5,38 536.5,42 531.5,46" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="47" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Modularity &amp; Scope</text>
+      
+      </svg>
+    </div>
 
-Every time a student orders a dosa, the cashier doesn't recite the 15-step batter fermentation and griddle temperature instructions from scratch. The recipe is defined ONCE in the kitchen. The cashier simply says: &quot;Make 1 Masala Dosa, extra spicy.&quot;
-
-In software engineering, a function works the exact same way:
-1. Define the logic once.
-2. Give it a meaningful name (e.g. calculate_average).
-3. Pass inputs (arguments).
-4. Return the computed result.
-
-Without functions, you would copy-paste 15 lines of statistical formulas for every single student or dataset column, multiplying bugs across your codebase.</p>
-        <p><strong>Analogy:</strong> A function is like a self-contained coffee machine: you insert coffee beans and water (inputs/arguments), it executes an internal brewing process (function body), and it pours a fresh cup of espresso (return value).</p>
-      </div>
-
-      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
-      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>Packaging Reusable Computational Units</strong> — A function is an isolated, reusable block of code designed to perform a specific task. It can accept inputs (parameters), execute operations, and return a result to the caller.</p>
-      <div class="pillars-grid">
-        
-          <div class="pillar-card">
-            <div class="pillar-title">Definition vs Call</div>
-            <div class="pillar-desc">Defining a function (<code class="inline-code">def greet(name):</code>) registers the recipe with Python. It does nothing until it is explicitly called (<code class="inline-code">greet(&quot;Aisha&quot;)</code>).</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Parameters vs Arguments</div>
-            <div class="pillar-desc">Parameters are the variable placeholders listed in the function definition. Arguments are the concrete values passed into those slots during a call.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Return Value vs print()</div>
-            <div class="pillar-desc">print() only outputs characters to the terminal screen and yields <code class="inline-code">None</code>. return sends the actual computational value back so other functions or variables can continue using it.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Modularity &amp; Scope</div>
-            <div class="pillar-desc">Variables created inside a function belong to its local scope and disappear when the function finishes, preventing accidental variable corruption across your program.</div>
-          </div>
-      </div>
-
-      <h3 class="subhead">Function Execution Flow, Scope &amp; Modularity in Data Science</h3>
-      <p class="dd-para">When Python invokes a function, it pushes a new Stack Frame containing the function's local variables. When the function reaches a <code class="inline-code">return</code> statement, the frame is popped and control resumes at the call site. Splitting large 500-line monolithic scripts into clean 10-line single-responsibility functions allows automated unit testing and easy vectorization.</p>
-      <ul class="dd-list" style="margin-bottom:7pt;"><li>Positional vs Keyword Arguments: <code class="inline-code">calc(500, 3)</code> relies on order; <code class="inline-code">calc(quantity=3, price=500)</code> specifies parameter names explicitly.</li><li>Default Parameters: <code class="inline-code">def greet(name, greeting=&quot;Hello&quot;):</code> uses &quot;Hello&quot; automatically if no second argument is supplied.</li><li>Local vs Global Scope: Variables assigned inside a function cannot be accessed from outside without an explicit return.</li><li>Composition: Functions can pass their outputs directly as inputs to other functions: <code class="inline-code">final = add_tax(apply_discount(price))</code>.</li></ul>
+      
+        <div class="label">Example</div>
+        <div class="example-box">
+          <strong>The College Canteen Recipe:</strong> Imagine the head chef at a college canteen has a standard recipe for making masala dosa. Every time a student orders a dosa, the cashier doesn't recite the 15-step batter fermentation and griddle temperature instructions from scratch. The recipe is defined…
+        </div>
 
       
 
       
-        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        <div class="label">Code Example</div>
         
           <div class="code-wrap">
-            <div class="code-header">Example 1.5.1: Building Reusable Statistical &amp; Data Preprocessing Functions</div>
-            <pre class="code-block"># Raw unnormalized exam marks
+            <div class="code-head">1.5.1 · Building Reusable Statistical &amp; Data Preprocessing Functions</div>
+            <pre class="code"># Raw unnormalized exam marks
 student_scores = [78, 85, 92, 64, 88]
 
 # ==========================================================
@@ -1331,111 +877,91 @@ report = summarize_student(&quot;Aisha&quot;, student_scores, curve_bonus=3.0)
 print(f&quot;Student: {report['student']}&quot;)
 print(f&quot;Raw Avg: {report['raw_avg']} | Curved Avg: {report['curved_avg']}&quot;)
 print(f&quot;Final Grade: {report['grade']}&quot;)</pre>
-            <pre class="output-block"><strong>Output:</strong>
-Student: Aisha
+            <pre class="out">Output: Student: Aisha
 Raw Avg: 81.4 | Curved Avg: 84.4
 Final Grade: A</pre>
           </div>
-      
 
       
-        <h3 class="subhead">Common Mistakes to Avoid</h3>
-        <table class="mistakes-tbl">
-          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
-          <tbody>
-            
-              <tr>
-                <td><strong>Defining a function but forgetting to call it (e.g. defining def greet(): print(&quot;Hello&quot;) and wondering why nothing happens)</strong></td>
-                <td><code class="inline-code">def</code> only saves the instructions in memory. The body never executes until you explicitly call <code class="inline-code">greet()</code>.</td>
-                <td>Always add a call statement: <code class="inline-code">greet()</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>Forgetting parentheses when calling a function (e.g. writing greet instead of greet())</strong></td>
-                <td>Writing <code class="inline-code">greet</code> without parentheses refers to the function object itself rather than executing its code.</td>
-                <td>Always append parentheses <code class="inline-code">()</code> to invoke the function: <code class="inline-code">greet()</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>Using print() inside a function when return is required</strong></td>
-                <td><code class="inline-code">print()</code> outputs characters to the terminal and returns <code class="inline-code">None</code>. If you try <code class="inline-code">total = add(5, 3) * 2</code>, Python throws a <code class="inline-code">TypeError: unsupported operand type for *: NoneType and int</code>.</td>
-                <td>Use <code class="inline-code">return a + b</code> so calling code can store and reuse the computed output.</td>
-              </tr>
-              <tr>
-                <td><strong>Attempting to access a local variable outside its function</strong></td>
-                <td>Variables initialized inside a function exist only during the function's execution frame (local scope).</td>
-                <td>Return the variable from the function: <code class="inline-code">return score</code>, and assign it outside: <code class="inline-code">my_score = calculate()</code>.</td>
-              </tr>
-              <tr>
-                <td><strong>Confusing Parameters and Arguments</strong></td>
-                <td>Parameters are the variable names in the <code class="inline-code">def</code> line (<code class="inline-code">def add(x, y):</code>). Arguments are the concrete values passed during the call (<code class="inline-code">add(10, 20)</code>).</td>
-                <td>Remember: Parameter = empty slot; Argument = value filling the slot.</td>
-              </tr>
-              <tr>
-                <td><strong>Creating monolithic &quot;do_everything()&quot; functions with too many responsibilities</strong></td>
-                <td>A 100-line function that downloads data, cleans rows, calculates math, and generates plots is hard to debug and impossible to test.</td>
-                <td>Break monolithic tasks into small, single-responsibility functions (e.g. <code class="inline-code">load_data()</code>, <code class="inline-code">clean_data()</code>, <code class="inline-code">calculate_stats()</code>).</td>
-              </tr>
-          </tbody>
-        </table>
-      
-
-      <div class="summary-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 1.5</strong>
-        <ul><li>Functions package logic into named, reusable units (Define Once, Call Many Times).</li><li>Parameters are variable placeholders in the definition; arguments are the concrete values passed during the call.</li><li>Always use return (not print) for data calculations so values can be reused by other functions or stored in variables.</li><li>Default parameters provide fallbacks; keyword arguments allow passing inputs in any order.</li><li>Local scope keeps variables isolated inside functions, preventing global state corruption.</li><li>Modularity breaks monolithic data pipelines into clean, testable, and maintainable operations.</li></ul>
-      </div>
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Functions package logic into named, reusable units (Define Once, Call Many Times).</li><li>Parameters are variable placeholders in the definition; arguments are the concrete values passed during the call.</li><li>Always use return (not print) for data calculations so values can be reused by other functions or stored in variables.</li></ul>
+        </div>
     </section>
 
-    <section class="page-break">
+    <section class="topic-section">
       <div class="topic-header">
-        <div class="topic-kicker">Module 01 · Topic 1.6 · Beginner · ~25 min</div>
+        <div class="topic-kicker">Module 01 · Topic 1.6 · Beginner</div>
         <h2 class="topic-title">Introduction to Jupyter Notebook</h2>
-        <p class="topic-subtitle">Interactive Computing, Computational Kernels, Markdown &amp; Reproducible Data Science</p>
+        <p class="topic-sub">Interactive Computing, Computational Kernels, Markdown &amp; Reproducible Data Science</p>
       </div>
 
-      <div class="objectives-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
-        <ul><li>Understand what a Jupyter Notebook is and why Data Scientists choose it over standard scripts.</li><li>Master the two fundamental cell types: Code cells for execution and Markdown cells for documentation.</li><li>Understand the interactive execution model: how the browser UI communicates with the background computational Kernel.</li><li>Dismantle the &quot;Hidden State Trap&quot;: why cell execution order matters and how out-of-order execution breaks notebooks.</li><li>Learn how variables persist across cells in Kernel memory and how &quot;Restart Kernel &amp; Run All&quot; ensures reproducibility.</li><li>Design clean, structured Data Science notebooks that tell an end-to-end analytical story from question to insight.</li></ul>
-      </div>
+      <div class="label">Explanation</div>
+      <p class="explain"><strong>Where Code, Explanation, Visuals &amp; Insight Live Together:</strong> A Jupyter Notebook is not just a code editor—it is an interactive computing environment. A notebook document (.ipynb file) consists of an ordered sequence of cells. Code cells send instructions to an underlying computational process called the Kernel, which evaluates the code, remembers created variables in RAM, and sends rich outputs (tables, numbers, charts, error logs) directly back to display underneath the cell.</p>
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">The Notebook Interface vs The Kernel Engine</div>
+              <div class="pillar-d">The Notebook is the visual document in your browser where you write text and code. The Kernel is the background Python process…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Two Essential Cell Types: Code &amp; Markdown</div>
+              <div class="pillar-d">Code cells execute live Python statements and produce immediate results. Markdown cells render formatted text, headings, bullet…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Chronological Execution Counter: In [N]</div>
+              <div class="pillar-d">The prompt In [N] records the exact chronological sequence in which cells were sent to the Kernel. In [1] ran first, In [2]…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Persistent Kernel Memory Namespace</div>
+              <div class="pillar-d">Variables created in Cell 1 stay alive in the Kernel memory. Any cell you execute later can access, modify, or compute with those…</div>
+            </div>
+        </div>
 
-      <div class="hook-box">
-        <p><strong>Imagine Your Python Code Had a Laboratory Notebook:</strong> For centuries, experimental scientists kept physical lab notebooks. On the left page, they wrote their hypothesis and experimental setup; on the right page, they recorded sensor measurements, sketched graphs, and documented their conclusions. Traditional software programming was isolated from this: you wrote Python code in one file, ran it in a dark terminal, and copied numbers into a spreadsheet to make a chart. Jupyter (Julia, Python, R) changes this forever by uniting executable code, live mathematical outputs, interactive charts, and rich narrative prose into a single living computational document.</p>
-        <p><strong>Analogy:</strong> A traditional Python script (.py file) is like a pre-recorded movie: you press play and it runs straight through from start to finish. A Jupyter Notebook is like an interactive chemistry lab bench: you can mix chemicals in beaker 1, inspect the temperature in beaker 2, pause time, tweak the formula, and re-run only that specific step without restarting the whole experiment.</p>
-      </div>
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 84" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">The Notebook</text>
+      <text x="85.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Interface vs The Kerne</text>
+      <line x1="164.5" y1="42" x2="180.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="178.5,38 183.5,42 178.5,46" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Two Essential Cell</text>
+      <text x="261.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Types: Code &amp; Markdown</text>
+      <line x1="341" y1="42" x2="357" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="355,38 360,42 355,46" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Chronological</text>
+      <text x="438.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Execution Counter: In </text>
+      <line x1="517.5" y1="42" x2="533.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="531.5,38 536.5,42 531.5,46" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Persistent Kernel</text>
+      <text x="614.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Memory Namespace</text>
+      </svg>
+    </div>
 
-      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
-      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>Where Code, Explanation, Visuals &amp; Insight Live Together</strong> — A Jupyter Notebook is not just a code editor—it is an interactive computing environment. A notebook document (.ipynb file) consists of an ordered sequence of cells. Code cells send instructions to an underlying computational process called the Kernel, which evaluates the code, remembers created variables in RAM, and sends rich outputs (tables, numbers, charts, error logs) directly back to display underneath the cell.</p>
-      <div class="pillars-grid">
-        
-          <div class="pillar-card">
-            <div class="pillar-title">The Notebook Interface vs The Kernel Engine</div>
-            <div class="pillar-desc">The Notebook is the visual document in your browser where you write text and code. The Kernel is the background Python process that actually executes the code and stores your variables in memory.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Two Essential Cell Types: Code &amp; Markdown</div>
-            <div class="pillar-desc">Code cells execute live Python statements and produce immediate results. Markdown cells render formatted text, headings, bullet lists, mathematical equations, and analytical observations.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Chronological Execution Counter: In [N]</div>
-            <div class="pillar-desc">The prompt In [N] records the exact chronological sequence in which cells were sent to the Kernel. In [1] ran first, In [2] second, and so on—regardless of where the cells are physically placed on the screen.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Persistent Kernel Memory Namespace</div>
-            <div class="pillar-desc">Variables created in Cell 1 stay alive in the Kernel memory. Any cell you execute later can access, modify, or compute with those same variables.</div>
-          </div>
-      </div>
-
-      <h3 class="subhead">The Decoupled Architecture &amp; The Execution Order Dilemma</h3>
-      <p class="dd-para">Understanding how Jupyter works under the hood makes you immune to the common traps that confuse beginners. The notebook operates as a client-server system. When you press Shift + Enter inside a code cell, the browser packages your text and sends it via WebSockets to the Kernel process. The Kernel compiles the Python bytecode, updates its internal symbol table (global namespace), and sends back output streams (stdout, stderr, display data).</p>
-<p class="dd-para">Because you can click and run cells in any arbitrary order, the visual order of cells on your screen can differ completely from the chronological order inside the Kernel memory. If you define a variable in Cell 3, run it, and then go up to Cell 1 and run code that uses that variable, it will work in your current session—but when a colleague opens your notebook and runs top-to-bottom, Cell 1 will crash with a NameError! That is why the golden rule of notebook engineering is &quot;Restart Kernel and Run All&quot;.</p>
-      <ul class="dd-list" style="margin-bottom:7pt;"><li>The Kernel maintains state: Variables, imported libraries, and defined functions stay loaded until you restart the Kernel.</li><li>Execution counter In [ ]: Empty brackets mean the cell has never been run; In [*] means the cell is currently computing; In [5] means it was the 5th execution.</li><li>Markdown supports formatting: # Header 1, ## Header 2, <strong>bold</strong>, *italic*, <code class="inline-code">code</code>, and bulleted lists for clean narrative explanations.</li><li>Last expression auto-display: In a Jupyter code cell, the result of the final line is automatically printed without needing an explicit print() call.</li><li>Restarting clears everything: Restarting the Kernel is like wiping a whiteboard clean—all variable names and imported modules vanish from RAM.</li></ul>
+      
+        <div class="label">Example</div>
+        <div class="example-box">
+          <strong>Imagine Your Python Code Had a Laboratory Notebook:</strong> For centuries, experimental scientists kept physical lab notebooks. On the left page, they wrote their hypothesis and experimental setup; on the right page, they recorded sensor measurements, sketched graphs, and documented their conclusions. Traditional…
+        </div>
 
       
 
       
-        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        <div class="label">Code Example</div>
         
           <div class="code-wrap">
-            <div class="code-header">Example 1.6.1: A Clean 4-Cell Data Science Notebook Pipeline</div>
-            <pre class="code-block"># Cell 1 [Markdown]:
+            <div class="code-head">1.6.1 · A Clean 4-Cell Data Science Notebook Pipeline</div>
+            <pre class="code"># Cell 1 [Markdown]:
 # # 📊 Student Examination Performance Analysis
 # In this notebook, we calculate summary statistics and performance benchmarks for DS-201 students.
 
@@ -1457,111 +983,90 @@ lowest_score = min(marks)
 # ## 💡 Key Observations
 # - The class average stands at **78.2%**, indicating strong overall comprehension.
 # - The score spread ranges from a low of **61%** to a peak of **95%**.</pre>
-            <pre class="output-block"><strong>Output:</strong>
-Loaded records for 10 students.
+            <pre class="out">Output: Loaded records for 10 students.
 (78.2, 95, 61)</pre>
           </div>
-      
 
       
-        <h3 class="subhead">Common Mistakes to Avoid</h3>
-        <table class="mistakes-tbl">
-          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
-          <tbody>
-            
-              <tr>
-                <td><strong>Running cells out of order and trusting invisible memory state</strong></td>
-                <td>If you execute Cell 3, then Cell 1, then Cell 2, the Kernel state reflects your clicking sequence, not the page order. When someone else opens the notebook and runs top-to-bottom, it fails with NameError or produces incorrect results.</td>
-                <td>Always design notebooks to run strictly from top to bottom. Before finishing, select &quot;Kernel → Restart &amp; Run All&quot; to prove reproducibility.</td>
-              </tr>
-              <tr>
-                <td><strong>Forgetting that deleting a cell does NOT delete its variable from Kernel RAM</strong></td>
-                <td>If you define x = 50 in a cell, run it, and then delete the cell from your notebook, the variable x STILL lives inside the Kernel memory. You might write code that relies on x without realizing the cell that created it is gone.</td>
-                <td>Restart the Kernel whenever you delete or heavily reorganize code cells.</td>
-              </tr>
-              <tr>
-                <td><strong>Using code cells for long narrative explanations (or Markdown cells for code)</strong></td>
-                <td>Writing long paragraphs in code cells requires prefixing every line with # comments, which looks messy and unrendered. Putting code in Markdown cells prevents it from executing.</td>
-                <td>Use Markdown cells (M shortcut) for rich headers, paragraphs, and lists. Use Code cells (Y shortcut) exclusively for runnable Python logic.</td>
-              </tr>
-              <tr>
-                <td><strong>Running the same accumulator cell multiple times (e.g. total += 10)</strong></td>
-                <td>If a cell contains total = total + 10 and you press Shift + Enter 4 times, total increases by 40 because the cell runs against existing Kernel state every time.</td>
-                <td>Make cells idempotent where possible (assigning fresh calculations rather than mutating state repeatedly).</td>
-              </tr>
-              <tr>
-                <td><strong>Leaving messy scratchpad cells scattered across a project notebook</strong></td>
-                <td>Experimental cells left midway through a notebook confuse reviewers and clutter the analytical story.</td>
-                <td>Clean up temporary exploratory cells before sharing. Keep notebooks structured: Question → Data → Code → Chart → Insight.</td>
-              </tr>
-              <tr>
-                <td><strong>Not distinguishing between In [ ] (not run), In [*] (busy), and In [N] (completed)</strong></td>
-                <td>Attempting to run downstream cells while an upstream cell is still In [*] (processing) can lead to race conditions or unexpected outputs.</td>
-                <td>Look at the left margin: wait for In [*] to become a numbered In [N] before interpreting downstream results.</td>
-              </tr>
-          </tbody>
-        </table>
-      
-
-      <div class="summary-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 1.6</strong>
-        <ul><li>Jupyter combines code, output, mathematical visualization, and narrative text in one interactive workspace.</li><li>Code cells execute Python; Markdown cells document the analytical story.</li><li>The background Kernel evaluates code and stores persistent variable state in RAM.</li><li>Notebook execution order depends on your click sequence, not visual screen placement.</li><li>Always verify reproducibility with &quot;Kernel → Restart &amp; Run All&quot; before sharing.</li><li>Jupyter is the essential foundation for upcoming NumPy and Pandas data analysis!</li></ul>
-      </div>
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Jupyter combines code, output, mathematical visualization, and narrative text in one interactive workspace.</li><li>Code cells execute Python; Markdown cells document the analytical story.</li><li>The background Kernel evaluates code and stores persistent variable state in RAM.</li></ul>
+        </div>
     </section>
 
-    <section class="page-break">
+    <section class="topic-section">
       <div class="topic-header">
-        <div class="topic-kicker">Module 01 · Topic 1.7 · Beginner · ~35 min</div>
+        <div class="topic-kicker">Module 01 · Topic 1.7 · Beginner</div>
         <h2 class="topic-title">NumPy Basics &amp; Vectorization</h2>
-        <p class="topic-subtitle">The Foundation of Numerical Computing: ndarrays, Vectorized Math, Broadcasting &amp; Dimensional Reductions</p>
+        <p class="topic-sub">The Foundation of Numerical Computing: ndarrays, Vectorized Math, Broadcasting &amp; Dimensional Reductions</p>
       </div>
 
-      <div class="objectives-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Learning Objectives</strong>
-        <ul><li>Understand why NumPy exists and how ndarrays fundamentally differ from standard Python lists.</li><li>Master the NumPy ndarray structure: inspecting shape, number of dimensions (ndim), size, and dtype.</li><li>Create structured numerical arrays using np.array(), np.zeros(), np.ones(), np.arange(), and np.linspace().</li><li>Navigate 1D and 2D arrays with zero-based indexing and multidimensional slicing syntax.</li><li>Harness the power of vectorized operations and broadcasting to perform element-wise arithmetic without manual loops.</li><li>Calculate essential statistical aggregations (mean, sum, std, min, max) and master directional axes (axis=0 vs axis=1).</li><li>Reshape arrays while maintaining element consistency and understand why homogeneous dtypes enable rapid computing.</li><li>Complete the Module 1 Capstone Challenge: &quot;Analyze a Class&quot; and transition to thinking like a Data Scientist.</li></ul>
-      </div>
+      <div class="label">Explanation</div>
+      <p class="explain"><strong>Structured Numerical Computing with the N-Dimensional Array (ndarray):</strong> NumPy (Numerical Python) is the core library for scientific computing in Python. Its fundamental building block is the ndarray (N-dimensional array)—a homogeneous, multidimensional grid of numbers. Because all elements share the exact same data type (dtype) and reside contiguously in memory, NumPy can execute mathematical computations directly in compiled C at lightning speed.</p>
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">Homogeneous &amp; Contiguous Memory Buffer</div>
+              <div class="pillar-d">Unlike Python lists which hold references to scattered objects, an ndarray stores raw numerical values right next to each other…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Array Structure: Shape, ndim, Size &amp; dtype</div>
+              <div class="pillar-d">Every array has a shape (e.g. 3 rows by 4 columns), ndim (number of axes: 1D vector, 2D matrix), size (total elements), and dtype…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Vectorization (Array-Level Computing)</div>
+              <div class="pillar-d">Expressing mathematical operations on entire arrays (e.g. arr + 5 or arr * 2) instead of manually writing Python loops. The…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Directional Axis Reductions</div>
+              <div class="pillar-d">Aggregating multidimensional data along specific dimensions: axis=0 collapses down rows (column-wise statistics); axis=1…</div>
+            </div>
+        </div>
 
-      <div class="hook-box">
-        <p><strong>Python Can Handle Numbers. What Happens When You Have 10 Million of Them?:</strong> Imagine you are tracking daily temperature readings across 1,000 meteorological stations. If you want to increase every temperature by 2°C, calculate the national average, find the highest reading, and filter extreme heatwaves using a standard Python list, you have to write manual for-loops, create empty lists, and append elements one by one. In a Python list, every single number is an isolated Python object scattered across RAM. NumPy changes everything: it stores numbers in a continuous, uninterrupted block of memory and performs operations on the entire array in a single stroke.</p>
-        <p><strong>Analogy:</strong> A Python list is like a box of assorted chocolates of different shapes and wrappers scattered across multiple rooms—to check them, you must walk to each room one by one. A NumPy array is a precision-machined tray of identical steel ball bearings sitting in tight, unbroken rows—you can tilt the tray and all of them move together instantaneously.</p>
-      </div>
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 84" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Homogeneous &amp;</text>
+      <text x="85.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Contiguous Memory Buff</text>
+      <line x1="164.5" y1="42" x2="180.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="178.5,38 183.5,42 178.5,46" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Array Structure:</text>
+      <text x="261.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Shape, ndim, Size &amp; dt</text>
+      <line x1="341" y1="42" x2="357" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="355,38 360,42 355,46" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Vectorization</text>
+      <text x="438.25" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">(Array-Level Computing</text>
+      <line x1="517.5" y1="42" x2="533.5" y2="42" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="531.5,38 536.5,42 531.5,46" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="60" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="40" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">Directional Axis</text>
+      <text x="614.75" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">Reductions</text>
+      </svg>
+    </div>
 
-      <h3 class="subhead">Core Concept &amp; Key Pillars</h3>
-      <p style="font-size:8.6pt;margin:0 0 6pt;"><strong>Structured Numerical Computing with the N-Dimensional Array (ndarray)</strong> — NumPy (Numerical Python) is the core library for scientific computing in Python. Its fundamental building block is the ndarray (N-dimensional array)—a homogeneous, multidimensional grid of numbers. Because all elements share the exact same data type (dtype) and reside contiguously in memory, NumPy can execute mathematical computations directly in compiled C at lightning speed.</p>
-      <div class="pillars-grid">
-        
-          <div class="pillar-card">
-            <div class="pillar-title">Homogeneous &amp; Contiguous Memory Buffer</div>
-            <div class="pillar-desc">Unlike Python lists which hold references to scattered objects, an ndarray stores raw numerical values right next to each other in RAM, maximizing CPU cache efficiency.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Array Structure: Shape, ndim, Size &amp; dtype</div>
-            <div class="pillar-desc">Every array has a shape (e.g. 3 rows by 4 columns), ndim (number of axes: 1D vector, 2D matrix), size (total elements), and dtype (element data type like int64 or float64).</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Vectorization (Array-Level Computing)</div>
-            <div class="pillar-desc">Expressing mathematical operations on entire arrays (e.g. arr + 5 or arr * 2) instead of manually writing Python loops. The operation executes across all elements simultaneously.</div>
-          </div>
-          <div class="pillar-card">
-            <div class="pillar-title">Directional Axis Reductions</div>
-            <div class="pillar-desc">Aggregating multidimensional data along specific dimensions: axis=0 collapses down rows (column-wise statistics); axis=1 collapses across columns (row-wise statistics).</div>
-          </div>
-      </div>
-
-      <h3 class="subhead">Vectorization, Broadcasting &amp; Slicing Views Under the Hood</h3>
-      <p class="dd-para">When you perform an operation like <code class="inline-code">marks + 5</code> in pure Python, the interpreter must inspect each object, check its type, look up the addition method, allocate a new integer, and append it. In NumPy, <code class="inline-code">marks + 5</code> is executed in a single vectorized C loop using SIMD (Single Instruction, Multiple Data) CPU instructions that transform multiple numbers in a single clock cycle.</p>
-<p class="dd-para">Broadcasting is NumPy’s rule set for applying arithmetic between arrays of different shapes without copying data into memory. When adding a scalar <code class="inline-code">5</code> to an array <code class="inline-code">[60, 70, 80]</code>, NumPy conceptually stretches the <code class="inline-code">5</code> across all 3 elements.</p>
-<p class="dd-para">Another critical distinction: Slicing a NumPy array produces a VIEW into the original memory buffer, not an independent copy. Modifying a slice directly alters the original parent array unless you explicitly create an isolated copy using <code class="inline-code">.copy()</code>.</p>
-      <ul class="dd-list" style="margin-bottom:7pt;"><li>Standard Import: Always import as <code class="inline-code">import numpy as np</code>.</li><li>Array Creation: <code class="inline-code">np.array([1, 2, 3])</code>, <code class="inline-code">np.zeros(5)</code>, <code class="inline-code">np.ones((2, 3))</code>, <code class="inline-code">np.arange(0, 10, 2)</code>, <code class="inline-code">np.linspace(0, 1, 5)</code>.</li><li>2D Indexing: <code class="inline-code">matrix[row_idx, col_idx]</code>. Example: <code class="inline-code">matrix[0, 2]</code> selects the element at row 0, column 2.</li><li>2D Slicing: <code class="inline-code">matrix[row_start:row_end, col_start:col_end]</code>. Example: <code class="inline-code">matrix[0:2, 1:3]</code> extracts a 2x2 sub-matrix.</li><li>Aggregations: <code class="inline-code">np.mean(arr)</code>, <code class="inline-code">np.sum(arr)</code>, <code class="inline-code">np.min(arr)</code>, <code class="inline-code">np.max(arr)</code>, <code class="inline-code">np.std(arr)</code>.</li><li>Reshaping: <code class="inline-code">arr.reshape(rows, cols)</code> restructures the grid without altering the total number of elements (rows * cols must equal size).</li></ul>
+      
+        <div class="label">Example</div>
+        <div class="example-box">
+          <strong>Python Can Handle Numbers. What Happens When You Have 10 Million of Them?:</strong> Imagine you are tracking daily temperature readings across 1,000 meteorological stations. If you want to increase every temperature by 2°C, calculate the national average, find the highest reading, and filter extreme heatwaves using a standard Python list,…
+        </div>
 
       
 
       
-        <h3 class="subhead">Python Examples &amp; Verified Outputs</h3>
+        <div class="label">Code Examples</div>
         
           <div class="code-wrap">
-            <div class="code-header">Example 1.7.1: Python List vs NumPy Vectorization &amp; Aggregation</div>
-            <pre class="code-block">import numpy as np
+            <div class="code-head">1.7.1 · Python List vs NumPy Vectorization &amp; Aggregation</div>
+            <pre class="code">import numpy as np
 
 # 1. Plain Python List approach:
 scores_list = [78, 85, 92, 67, 74]
@@ -1584,8 +1089,7 @@ print(&quot;Standard Deviation:&quot;, np.std(curved_arr)) # 8.86
 # 4. Boolean Mask (Students &gt;= 85):
 top_performers = curved_arr[curved_arr &gt;= 85]
 print(&quot;Top Performers (&gt;=85):&quot;, top_performers) # [90, 97]</pre>
-            <pre class="output-block"><strong>Output:</strong>
-Curved List (with loop): [83, 90, 97, 72, 79]
+            <pre class="out">Output: Curved List (with loop): [83, 90, 97, 72, 79]
 Curved Array (vectorized): [83 90 97 72 79]
 Class Mean: 84.2
 Highest Score: 97
@@ -1594,8 +1098,8 @@ Standard Deviation: 8.86
 Top Performers (&gt;=85): [90 97]</pre>
           </div>
           <div class="code-wrap">
-            <div class="code-header">Example 1.7.2: 2D Matrix Indexing, Slicing &amp; Axis Operations</div>
-            <pre class="code-block">import numpy as np
+            <div class="code-head">1.7.2 · 2D Matrix Indexing, Slicing &amp; Axis Operations</div>
+            <pre class="code">import numpy as np
 
 # Student records matrix: 3 students (rows) x 3 subjects (columns)
 # Columns: [Math, Physics, Chemistry]
@@ -1621,8 +1125,7 @@ student_averages = np.mean(grades, axis=1)  # Across cols -&gt; [Student 0, 1, 2
 
 print(&quot;Subject Averages (axis=0):&quot;, subject_averages)  # [77.33, 84.33, 83.33]
 print(&quot;Student Averages (axis=1):&quot;, student_averages)  # [80.0, 73.33, 91.67]</pre>
-            <pre class="output-block"><strong>Output:</strong>
-Shape: (3, 3)
+            <pre class="out">Output: Shape: (3, 3)
 Dimensions: 2
 Student 0 Physics: 90
 Math &amp; Physics Subgrid:
@@ -1632,686 +1135,13 @@ Math &amp; Physics Subgrid:
 Subject Averages (axis=0): [77.33333333 84.33333333 83.33333333]
 Student Averages (axis=1): [80.         73.33333333 91.66666667]</pre>
           </div>
-      
 
       
-        <h3 class="subhead">Common Mistakes to Avoid</h3>
-        <table class="mistakes-tbl">
-          <thead><tr><th style="width:28%;">Mistake</th><th style="width:36%;">Why It Hurts</th><th style="width:36%;">Correction</th></tr></thead>
-          <tbody>
-            
-              <tr>
-                <td><strong>Assuming NumPy arrays are just Python lists with a different name</strong></td>
-                <td>Python lists are heterogeneous collections of pointers. NumPy ndarrays are contiguous homogeneous memory buffers designed specifically for high-speed mathematical operations.</td>
-                <td>Use Python lists for general-purpose programming and mixed collections; use NumPy ndarrays for numerical tables, vectors, matrices, and scientific computing.</td>
-              </tr>
-              <tr>
-                <td><strong>Thinking that indexing in NumPy starts at 1</strong></td>
-                <td>Just like Python, NumPy uses zero-based indexing. The first element is always at index 0, and the second is at index 1.</td>
-                <td>To access the first element, use arr[0]. For the last element, use arr[-1].</td>
-              </tr>
-              <tr>
-                <td><strong>Assuming that reshape() can change the total number of elements</strong></td>
-                <td>Reshape reorganizes the grid layout, but it cannot create or destroy elements. An array with 6 elements can become (2, 3) or (3, 2), but attempting (4, 2) fails because 4 * 2 = 8 != 6.</td>
-                <td>Ensure rows * columns equals array.size before calling .reshape().</td>
-              </tr>
-              <tr>
-                <td><strong>Misinterpreting axis=0 as &quot;always rows&quot;</strong></td>
-                <td>The axis parameter specifies the dimension along which the operation collapses. In a 2D array, axis=0 collapses down the rows, yielding one summary value per column (e.g. subject means). axis=1 collapses across columns, yielding one value per row.</td>
-                <td>Remember: axis=0 operates vertically down columns; axis=1 operates horizontally across rows.</td>
-              </tr>
-              <tr>
-                <td><strong>Forgetting that NumPy slices are VIEWS, not isolated copies</strong></td>
-                <td>If you create sub = arr[0:3] and modify sub[0] = 999, the original parent array arr[0] is also modified to 999!</td>
-                <td>If you want an independent copy that does not affect the original array, explicitly call .copy(): sub = arr[0:3].copy().</td>
-              </tr>
-              <tr>
-                <td><strong>Writing Python for-loops to perform math on each element of an ndarray</strong></td>
-                <td>Iterating over an ndarray with for x in arr destroys performance by dropping back into the slow Python interpreter loop on every step.</td>
-                <td>Always write vectorized expressions directly: arr = arr * 2 or arr += 10.</td>
-              </tr>
-          </tbody>
-        </table>
-      
-
-      <div class="summary-box">
-        <strong style="font-size:8pt;color:#0043ce;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;">Key Takeaways — Topic 1.7</strong>
-        <ul><li>NumPy <code class="inline-code">ndarray</code> is the cornerstone of scientific computing, storing homogeneous data in contiguous memory for high-speed SIMD math.</li><li>Vectorization replaces manual Python loops with fast, array-level arithmetic.</li><li>Broadcasting enables seamless operations between scalars and arrays of compatible shapes.</li><li>Slices in NumPy are memory views; always use <code class="inline-code">.copy()</code> when you need isolated mutation.</li><li>Master directional axis: axis=0 collapses rows (column statistics); axis=1 collapses columns (row statistics).</li><li>Reshape reorganizes array dimensions while strictly conserving the total element count.</li><li>Congratulations! You have completed Module 1 and built the computational foundation for Data Collection, Preprocessing &amp; EDA!</li></ul>
-      </div>
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>NumPy <code class="inline-code">ndarray</code> is the cornerstone of scientific computing, storing homogeneous data in contiguous memory for high-speed SIMD math.</li><li>Vectorization replaces manual Python loops with fast, array-level arithmetic.</li><li>Broadcasting enables seamless operations between scalars and arrays of compatible shapes.</li></ul>
+        </div>
     </section>
   
-  <section class="page-break">
-    <h2 class="section-title">Module 01 Formula Sheet</h2>
-    <p style="font-size:8.6pt;color:#525252;margin:0 0 10pt;">All key equations collected from Topics 1.1–1.7 for rapid exam review.</p>
-    <p style="font-size:8.8pt;color:#525252;">This foundational module focuses on conceptual frameworks, roles, and Python tooling rather than symbolic formulas.</p>
-  </section>
-  
-  <section class="page-break">
-    <h2 class="section-title">Rapid-Revision Checklist</h2>
-    <p style="font-size:8.6pt;color:#525252;margin:0 0 10pt;">Check off every objective before sitting the Module 01 exam.</p>
-    
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.1]</strong> Define what data actually is and how raw recordings transform into actionable decisions (Data → Information → Insight → Decision).</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.1]</strong> Deconstruct why Data Science is a multi-disciplinary team sport (Code + Math + Domain + Communication) rather than just &quot;Python + ML&quot;.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.1]</strong> Trace the 9-stage iterative Data Science lifecycle (Ask → Collect → Clean → Explore → Analyze → Visualize → Model → Communicate → Decide).</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.1]</strong> Distinguish between the 4 major analytical questions: Descriptive, Diagnostic, Predictive, and Prescriptive.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.1]</strong> Internalize the 7-question Data Scientist thinking protocol before writing code.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.1]</strong> Understand why Data Science is not magic and how better reasoning beats raw data volume.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.2]</strong> Understand why Data Science work is divided across specialized roles in real engineering teams.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.2]</strong> Master the core responsibilities, primary questions, and tool stacks of Data Analysts, Data Scientists, Data Engineers, ML Engineers, and Business Analysts.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.2]</strong> Recognize that real-world roles often overlap and collaborate dynamically across the project lifecycle.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.2]</strong> Understand the exact problem each major Data Science tool (Python, NumPy, Pandas, SQL, Jupyter, Scikit-learn, etc.) was designed to solve.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.2]</strong> Trace how a single business initiative flows from business requirement to deployed machine learning product.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.3]</strong> Understand that a Python variable is a reference name pointing to an object in memory, not a fixed physical box.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.3]</strong> Master the 4 fundamental primitive types: int, float, str, and bool.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.3]</strong> Understand dynamic typing and how Python variables can be reassigned to objects of different types.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.3]</strong> Perform multiple and chained variable assignments cleanly and readably.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.3]</strong> Inspect types with type() and perform safe type conversions with int(), float(), str(), and bool().</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.3]</strong> Follow PEP 8 variable naming rules and distinguish valid syntax from readable engineering style.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.3]</strong> Trace how single Python variables scale into lists, NumPy arrays, and Pandas DataFrames in Data Science.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.4]</strong> Understand what control flow means and how programs decide what to execute, skip, repeat, or terminate.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.4]</strong> Master Boolean comparison operators (==, !=, &gt;, &lt;, &gt;=, &lt;=) and logical operators (and, or, not).</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.4]</strong> Write conditional branching structures with if, if/else, and if/elif/else.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.4]</strong> Traverse datasets using for loops and generate numerical sequences with range(start, stop, step).</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.4]</strong> Implement condition-driven while loops and avoid infinite loop traps.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.4]</strong> Control iteration execution with break (immediate exit) and continue (skip iteration).</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.4]</strong> Understand why control structures are the foundation for data filtering, cleaning, and validation before NumPy vectorization.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.5]</strong> Understand why functions exist and how they eliminate repetitive, copy-pasted code.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.5]</strong> Master the anatomy of Python functions: definition (def), naming, parameter lists, colons, and indentation.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.5]</strong> Differentiate clearly between Parameters (placeholders in definitions) and Arguments (actual incoming values).</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.5]</strong> Understand the fundamental difference between print() (terminal display) and return (passing computed values to callers).</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.5]</strong> Write functions with multiple parameters, default parameter fallbacks, and keyword arguments.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.5]</strong> Understand local variable scope and namespace isolation inside function execution blocks.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.5]</strong> Compose multiple functions into automated data processing pipelines.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.5]</strong> Apply modular architecture principles to organize complex Data Science workflows into clean, testable units.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.6]</strong> Understand what a Jupyter Notebook is and why Data Scientists choose it over standard scripts.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.6]</strong> Master the two fundamental cell types: Code cells for execution and Markdown cells for documentation.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.6]</strong> Understand the interactive execution model: how the browser UI communicates with the background computational Kernel.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.6]</strong> Dismantle the &quot;Hidden State Trap&quot;: why cell execution order matters and how out-of-order execution breaks notebooks.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.6]</strong> Learn how variables persist across cells in Kernel memory and how &quot;Restart Kernel &amp; Run All&quot; ensures reproducibility.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.6]</strong> Design clean, structured Data Science notebooks that tell an end-to-end analytical story from question to insight.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.7]</strong> Understand why NumPy exists and how ndarrays fundamentally differ from standard Python lists.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.7]</strong> Master the NumPy ndarray structure: inspecting shape, number of dimensions (ndim), size, and dtype.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.7]</strong> Create structured numerical arrays using np.array(), np.zeros(), np.ones(), np.arange(), and np.linspace().</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.7]</strong> Navigate 1D and 2D arrays with zero-based indexing and multidimensional slicing syntax.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.7]</strong> Harness the power of vectorized operations and broadcasting to perform element-wise arithmetic without manual loops.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.7]</strong> Calculate essential statistical aggregations (mean, sum, std, min, max) and master directional axes (axis=0 vs axis=1).</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.7]</strong> Reshape arrays while maintaining element consistency and understand why homogeneous dtypes enable rapid computing.</span>
-      </div>
-      <div class="checklist-item">
-        <span class="chk-box">☐</span>
-        <span><strong style="font-family:'IBM Plex Mono',monospace;font-size:7.6pt;color:#0f62fe;">[1.7]</strong> Complete the Module 1 Capstone Challenge: &quot;Analyze a Class&quot; and transition to thinking like a Data Scientist.</span>
-      </div>
-  </section>
-  
-  <section class="page-break">
-    <h2 class="section-title">Practice Question Bank — Module 01</h2>
-    
-      <h3 class="subhead">Part A — Short Answer (3 Marks) (40 Questions)</h3>
-      
-        <div class="q-card">
-          <div class="q-meta">Q1 · Part A · 3 Marks · Data Science Fundamentals</div>
-          <div class="q-head">What is Data Science? Explain its importance.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> Data Science is an interdisciplinary field combining Domain Expertise, Mathematics/Statistics, and Computer Science to extract actionable insights from structured and unstructured data.</div>
-              <ul><li>Definition: Interdisciplinary domain at the intersection of Domain Knowledge, Math/Stats, and Computer Science (Drew Conway Venn diagram).</li><li>Core Purpose: Transforming raw data into Information ➔ Insights ➔ Automated Business Decisions.</li><li>Importance: Enables predictive maintenance, fraud prevention, recommendation systems, personalized medicine, and evidence-based decision-making across global industries.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q2 · Part A · 3 Marks · Roles &amp; Responsibilities</div>
-          <div class="q-head">Mention any three roles in Data Science and their responsibilities.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Data Analyst: Cleans data, performs exploratory data analysis (EDA), identifies historical trends, and builds executive BI dashboards (SQL, Tableau, Power BI).</li><li>Data Engineer: Architects resilient data ingestion pipelines, maintains ETL workflows, database clusters, and data lakes (Spark, Airflow, Kafka, SQL).</li><li>Data Scientist / ML Engineer: Formulates statistical hypotheses, trains machine learning models, tunes hyperparameters, and deploys predictive APIs into production (Python, Scikit-Learn, PyTorch).</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q3 · Part A · 3 Marks · Tools &amp; Ecosystem</div>
-          <div class="q-head">Mention any three commonly used tools in Data Science.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Python: The premier programming language for data manipulation, scientific computing, and machine learning (Pandas, NumPy, Scikit-Learn).</li><li>Jupyter Notebook: An interactive computational environment allowing seamless interleaving of live code, visualizations, and explanatory Markdown narrative.</li><li>SQL (Structured Query Language): The industry standard for querying, filtering, joining, and aggregating relational database tables at scale.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q4 · Part A · 3 Marks · Python Ecosystem</div>
-          <div class="q-head">Why is Python widely used in Data Science?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Rich Specialized Ecosystem: Comprehensive, mature libraries for numerical math (NumPy), tabular wrangling (Pandas), visualization (Matplotlib, Seaborn), and ML (Scikit-Learn, PyTorch).</li><li>Readable &amp; Expressive Syntax: Clean, English-like syntax drastically reduces development overhead, allowing researchers to focus on data algorithms rather than boilerplate syntax.</li><li>Broad Industry &amp; Community Support: Massive global developer community, extensive documentation, pre-trained models, and seamless integration with web backends and cloud services.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q5 · Part A · 3 Marks · Python Control Flow</div>
-          <div class="q-head">What are control structures in Python? Mention their types.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> Control structures determine the sequential, conditional, or repetitive execution flow of statements based on evaluated Boolean logic.</div>
-              <ul><li>Sequential Control: Default top-to-bottom line execution.</li><li>Conditional / Selection Control: Branching execution based on conditions using <code class="inline-code">if</code>, <code class="inline-code">elif</code>, and <code class="inline-code">else</code>.</li><li>Iterative / Repetition Control: Repeating blocks of code using loops (<code class="inline-code">for</code> and <code class="inline-code">while</code>), managed by control keywords like <code class="inline-code">break</code>, <code class="inline-code">continue</code>, and <code class="inline-code">pass</code>.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q6 · Part A · 3 Marks · Loops &amp; Iteration</div>
-          <div class="q-head">Differentiate between <code class="inline-code">for</code> and <code class="inline-code">while</code> loops in Python.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>for loop (Definite Iteration): Iterates over a predetermined sequence (list, tuple, range, or string). The number of iterations is known or bounded in advance.</li><li>while loop (Indefinite / Conditional Iteration): Continues executing as long as a Boolean test condition remains True. Iterations terminate when condition becomes False.</li><li>Example: <code class="inline-code">for x in range(5):</code> executes exactly 5 times; <code class="inline-code">while balance &gt; 0:</code> runs until balance is depleted.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q7 · Part A · 3 Marks · Functions &amp; Modularity</div>
-          <div class="q-head">What is a function in Python? State its advantages.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> A function is a reusable, named block of code defined using the <code class="inline-code">def</code> keyword that executes specific tasks upon invocation.</div>
-              <ul><li>Code Reusability (DRY Principle): Write once, invoke multiple times across pipelines without duplicating logic.</li><li>Modularity &amp; Abstraction: Decomposes complex data workflows into isolated, manageable, testable components.</li><li>Maintainability &amp; Scope Isolation: Encapsulates local variables within local namespace, avoiding accidental global state pollution.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q8 · Part A · 3 Marks · Jupyter Ecosystem</div>
-          <div class="q-head">What is Jupyter Notebook? Mention its advantages.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> Jupyter Notebook is a web-based interactive development environment allowing researchers to create documents containing live executable code, equations, visualizations, and narrative text.</div>
-              <ul><li>Interactive Execution: Execute code in isolated cells and view output tables/plots immediately below.</li><li>Reproducible Research: Combines documentation (Markdown/LaTeX), data transformations, and charts in a single sharable <code class="inline-code">.ipynb</code> file.</li><li>Rapid Prototyping: Facilitates iterative data exploration and visualization without rerunning entire end-to-end scripts.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q9 · Part A · 3 Marks · Jupyter Ecosystem</div>
-          <div class="q-head">What are the basic features of Jupyter Notebook?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Cell-Based Architecture: Supports distinct Code cells (executable Python/R) and Markdown cells (formatted documentation and LaTeX equations).</li><li>Kernel Management: Decoupled computational engine with controls to Run, Interrupt, and Restart kernel state.</li><li>Inline Visualizations &amp; Magic Commands: Direct rendering of Matplotlib/Seaborn plots and convenient <code class="inline-code">%timeit</code>, <code class="inline-code">%matplotlib inline</code>, and <code class="inline-code">!</code> shell commands.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q10 · Part A · 3 Marks · NumPy Fundamentals</div>
-          <div class="q-head">What is NumPy? Why is it used in Data Science?</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> NumPy (Numerical Python) is the foundational Python library for scientific computing, providing high-performance multidimensional array objects (ndarray) and vectorized mathematical routines.</div>
-              <ul><li>Fast C-Speed Operations: Contiguous memory storage and vectorized operations written in precompiled C eliminate Python loop overhead.</li><li>Vectorization &amp; Broadcasting: Executes elementwise operations on arrays of matching or broadcastable shapes without manual loops.</li><li>Core Foundation: Serves as the mathematical backbone for Pandas, Scikit-Learn, SciPy, and PyTorch.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q11 · Part A · 3 Marks · NumPy vs Lists</div>
-          <div class="q-head">What is a NumPy array? How is it different from a Python list?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Data Homogeneity: NumPy arrays contain elements of a single uniform data type (e.g. all <code class="inline-code">int64</code>), whereas Python lists can hold heterogeneous types.</li><li>Memory Layout: NumPy stores data in contiguous memory blocks; Python lists store references/pointers to disparate memory locations.</li><li>Vectorized Mathematics: Arithmetic on NumPy arrays (<code class="inline-code">arr * 2</code>) operates elementwise; on Python lists (<code class="inline-code">list * 2</code>), it duplicates the sequence.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q12 · Part A · 3 Marks · NumPy Array Creation</div>
-          <div class="q-head">How do you create a NumPy array? Give an example.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Arrays are instantiated using <code class="inline-code">np.array()</code> from Python sequences, or built-in creators like <code class="inline-code">np.zeros()</code>, <code class="inline-code">np.ones()</code>, <code class="inline-code">np.arange()</code>, and <code class="inline-code">np.linspace()</code>.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q13 · Part A · 3 Marks · Array Dimensions</div>
-          <div class="q-head">What is the difference between one-dimensional and two-dimensional NumPy arrays?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>One-Dimensional (1D) Array: A single rank-1 vector of elements with shape <code class="inline-code">(n,)</code> (e.g. <code class="inline-code">[10, 20, 30]</code>).</li><li>Two-Dimensional (2D) Array: A rank-2 matrix of rows and columns with shape <code class="inline-code">(m, n)</code> (e.g. <code class="inline-code">[[1, 2], [3, 4]]</code>).</li><li>Axis Access: 1D array has only <code class="inline-code">axis=0</code>; 2D array supports <code class="inline-code">axis=0</code> (down columns/across rows) and <code class="inline-code">axis=1</code> (across columns/along rows).</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q14 · Part A · 3 Marks · NumPy Functions</div>
-          <div class="q-head">Mention any three important NumPy functions used in Data Science.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li><code class="inline-code">np.mean(arr, axis=...)</code>: Calculates the arithmetic average across all elements or along a specified axis.</li><li><code class="inline-code">np.sum(arr, axis=...)</code>: Sums elements across array dimensions.</li><li><code class="inline-code">np.where(condition, x, y)</code>: Applies vectorized conditional logic to create new feature values based on truth checks.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q15 · Part A · 3 Marks · NumPy in Data Science</div>
-          <div class="q-head">What is the role of NumPy in Data Science projects?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Linear Algebra &amp; Matrix Math: Computes dot products, matrix inverses, eigenvalues, and coordinate transformations.</li><li>Memory Efficiency: Compact contiguous array buffers enable in-memory processing of gigabyte-scale numerical features.</li><li>Interoperability Buffer: Acts as the universal memory tensor exchange format between data loaders, Pandas, and ML algorithms.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q16 · Part A · 3 Marks · Lifecycle &amp; Problem Formulation</div>
-          <div class="q-head">Why is problem formulation considered the first and most critical step in a Data Science project?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Translates Vague Goals: Converts ambiguous business objectives (e.g. &quot;reduce churn&quot;) into measurable mathematical targets (e.g. &quot;binary classification with recall &gt;= 0.85&quot;).</li><li>Prevents Wasted Resources: Solves the right business problem before investing weeks in data ingestion, annotation, and model training.</li><li>Defines Success Criteria: Establishes clear baseline benchmarks and deployment constraints before writing code.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q17 · Part A · 3 Marks · Data Preprocessing Needs</div>
-          <div class="q-head">Mention any three reasons why most real-world datasets require preprocessing before analysis.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Missing &amp; Incomplete Data: Sensor dropouts, survey non-responses, and ETL ingestion breaks introduce NaNs that crash algorithms.</li><li>Noise &amp; Measurement Outliers: Data entry typos (e.g. Age = 250) and transmission errors distort statistical summaries like mean and variance.</li><li>Inconsistent Formatting &amp; Encoding: Mixed date conventions (DD/MM vs MM/DD), mixed casing, and string numbers prevent proper grouping and mathematical operations.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q18 · Part A · 3 Marks · Collaboration &amp; Git</div>
-          <div class="q-head">How does version control help teams collaborate effectively in Data Science projects?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Code &amp; Pipeline Tracking: Git maintains an immutable history of pipeline changes, preventing destructive overwrites.</li><li>Branching &amp; Experimentation: Allows multiple engineers to test independent features, models, and transformations simultaneously without polluting production code.</li><li>Reproducibility &amp; Rollbacks: Enables instant reversion to known working model scripts in the event of pipeline regression.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q19 · Part A · 3 Marks · Industry Adoption</div>
-          <div class="q-head">Why is Python widely adopted in industry for Data Science applications?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Full-Stack Unification: Connects exploratory data analysis, data engineering pipelines, ML model training, and production REST API deployment in a single language.</li><li>Interoperable Libraries: Seamless handoff between Pandas (wrangling), Scikit-Learn (modeling), and FastAPI/Flask (microservices).</li><li>Fast Time-to-Market: Rapid prototyping and low cognitive syntax load reduce corporate development cycles.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q20 · Part A · 3 Marks · Data Ingestion Challenges</div>
-          <div class="q-head">What challenges arise when integrating data from APIs, databases, and flat files?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Schema Mismatches &amp; Type Conflicts: Nested JSON from REST APIs, relational SQL schemas, and unstructured CSV strings require harmonization.</li><li>Rate Limiting &amp; Network Latency: API throughput quotas, pagination, and network connection timeouts during streaming ingestion.</li><li>Identifier Inconsistencies: Non-standardized foreign keys (e.g. <code class="inline-code">cust_id</code> vs <code class="inline-code">customer_id</code> vs UUIDs) make table joins error-prone.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q21 · Part A · 3 Marks · Data Validation</div>
-          <div class="q-head">Why is data validation essential before running analytics or machine learning models?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>GIGO Principle: Garbage In, Garbage Out—flawed data guarantees mathematically unsound predictions and misleading analytics.</li><li>Detects Schema &amp; Data Drift: Identifies unexpected null surges, changed column names, or distribution shifts before models fail in production.</li><li>Ensures Regulatory &amp; Audit Compliance: Guarantees data conforms to domain boundary rules (e.g. positive prices, valid dates).</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q22 · Part A · 3 Marks · Missing Values Impact</div>
-          <div class="q-head">How does improper handling of missing values affect model performance?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Crash Failures: Most standard ML algorithms (e.g. Linear Regression, SVM) throw exceptions when encountering NaN values.</li><li>Statistical Bias: Blindly deleting rows with missing data (complete-case analysis) distorts distributions when missingness is MNAR or MAR.</li><li>Variance Distortion: Indiscriminate mean imputation artificially shrinks feature variance and deflates standard errors.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q23 · Part A · 3 Marks · EDA Importance</div>
-          <div class="q-head">Why is Exploratory Data Analysis (EDA) important before building predictive models?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Reveals Underlying Distributions: Uncovers skewness, bimodality, and non-normal behavior requiring transformation (e.g. log scaling).</li><li>Detects Multicollinearity: Identifies redundant, highly correlated features that inflate model variance.</li><li>Guides Feature Selection: Discovers non-linear relationships and interactions between predictor variables and targets.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q24 · Part A · 3 Marks · EDA &amp; Business Risks</div>
-          <div class="q-head">How can EDA help identify potential business risks early in a project?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Target Imbalance Discovery: Identifies severe class imbalances (e.g. 99.9% non-fraud vs 0.1% fraud) where naive models appear accurate but fail completely in practice.</li><li>Data Leakage Detection: Flags features containing future information (e.g. <code class="inline-code">cancellation_date</code> present in churn training set).</li><li>Cohort Gaps: Spots underrepresented demographic segments that could cause biased or unfair algorithmic decisions.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q25 · Part A · 3 Marks · Anomaly Investigation</div>
-          <div class="q-head">What are anomalies in data, and why should they be investigated during EDA?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Definition: Observations that deviate substantially from the general distribution of the dataset.</li><li>Dual Nature: An anomaly can represent a critical data entry/sensor error OR a high-value real-world breakthrough (e.g. credit card fraud, cyber intrusion).</li><li>Action: Must be audited with domain context before deciding whether to trim, cap (Winsorize), or isolate into an anomaly detection model.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q26 · Part A · 3 Marks · Time Series Applications</div>
-          <div class="q-head">Give two industry use cases where time series analysis is crucial.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>E-Commerce &amp; Retail Demand Forecasting: Predicting weekly inventory replenishment needs to prevent stockouts and reduce warehouse holding costs.</li><li>Energy Grid Load Management: Forecasting hourly megawatt consumption based on temperature and historical seasonal trends to balance electrical power generation.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q27 · Part A · 3 Marks · Time Series Seasonality</div>
-          <div class="q-head">Why do most real-world time series datasets exhibit seasonality?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Human Behavioral Cycles: Weekly work/weekend rhythms, holiday shopping surges (Diwali, Black Friday), and morning/evening commute spikes.</li><li>Environmental &amp; Calendar Factors: Four-season agricultural cycles, heating/cooling energy demands, and quarterly corporate fiscal tax reporting.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q28 · Part A · 3 Marks · Cross-Validation</div>
-          <div class="q-head">How does cross-validation improve model reliability compared to a single train-test split?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Mitigates Sampling Variance: A single train-test split can produce misleadingly high or low scores depending on lucky/unlucky data partitioning.</li><li>Full Data Utilization: K-Fold CV tests the model across K distinct validation folds, ensuring every sample serves in both training and testing.</li><li>Robust Generalization Estimate: Yields a mean score and standard deviation (<span class="inline-math">mu pm sigma</span>) reflecting true real-world stability.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q29 · Part A · 3 Marks · Generalization vs Overfitting</div>
-          <div class="q-head">Why is model generalization more important than training accuracy in industry projects?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Avoids Overfitting: High training accuracy often reflects memorization of training noise rather than true underlying patterns.</li><li>Real-World Value: Deployed models only encounter previously unseen live inference data; generalization dictates actual business ROI.</li><li>Graceful Degeneracy: Generalizable models withstand minor distribution shifts without catastrophic prediction failures.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q30 · Part A · 3 Marks · Data Quality Cascades</div>
-          <div class="q-head">How does poor data quality propagate into incorrect business insights?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Distorted Aggregates: Duplicate rows and unstandardized categories (e.g. &quot;Mumbai&quot; vs &quot; mumbai&quot;) splinter metrics, misrepresenting market share.</li><li>False Correlation: Unhandled outliers distort covariance and regression coefficients, leading leaders to fund flawed initiatives.</li><li>Misallocated Capital: Flawed customer churn models misdirect millions in marketing subsidies to the wrong user segments.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q31 · Part A · 3 Marks · MLOps &amp; Monitoring</div>
-          <div class="q-head">What is the purpose of automated monitoring in deployed ML systems?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Detects Data &amp; Concept Drift: Alerts engineers when input feature distributions or real-world consumer relationships shift over time.</li><li>Monitors Performance Degradation: Tracks live latency, memory usage, error rates, and prediction accuracy drops in production.</li><li>Triggers Automated Retraining: Initiates continuous training pipelines when model performance breaches acceptable baseline thresholds.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q32 · Part A · 3 Marks · Documentation &amp; Ethics</div>
-          <div class="q-head">Why is documentation critical throughout the Data Science lifecycle?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Reproducibility: Explains data lineage, imputation assumptions, and hyperparameter choices so teammates can verify and replicate findings.</li><li>Knowledge Transfer &amp; Maintainability: Enables seamless onboarding and maintenance when team members transition.</li><li>Regulatory Compliance: Provides auditable evidence for model fairness, data privacy, and ethical decision boundaries (e.g. GDPR, Basel III).</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q33 · Part A · 3 Marks · Team Collaboration</div>
-          <div class="q-head">How does collaboration between Data Scientists and Data Engineers improve outcomes?</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Scalable Productionization: Data Engineers build robust ETL data pipelines, while Data Scientists design predictive algorithms.</li><li>Prevents Pipeline Drift: Ensures training data pipelines match low-latency production inference streams exactly, avoiding training-serving skew.</li><li>Faster Deployment Cycles: Bridges research experimentation and automated CI/CD deployment architectures.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q34 · Part A · 3 Marks · Python Programming</div>
-          <div class="q-head">Write a Python program to find the largest of three numbers.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Uses conditional branching (<code class="inline-code">if-elif-else</code>) to compare three numeric variables.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q35 · Part A · 3 Marks · Python Programming</div>
-          <div class="q-head">Write a Python program to calculate the factorial of a given number using a loop.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Initializes factorial accumulator to 1 and iterates from 1 to n.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q36 · Part A · 3 Marks · Python Programming</div>
-          <div class="q-head">Write a Python program to check whether a given number is prime or not.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Checks divisibility up to <span class="inline-math">√(n)</span> for numbers greater than 1.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q37 · Part A · 3 Marks · Python Programming</div>
-          <div class="q-head">Write a Python function to calculate the average of three numbers.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Defines a function accepting 3 arguments and returns <span class="inline-math">(a + b + c) / 3</span>.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q38 · Part A · 3 Marks · NumPy Programming</div>
-          <div class="q-head">Write a NumPy program to create an array and find its sum, mean, maximum, and minimum values.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Uses <code class="inline-code">np.array()</code>, <code class="inline-code">np.sum()</code>, <code class="inline-code">np.mean()</code>, <code class="inline-code">np.max()</code>, and <code class="inline-code">np.min()</code>.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q39 · Part A · 3 Marks · NumPy Programming</div>
-          <div class="q-head">Write a NumPy program to create a 2D array and display its shape, number of dimensions, and size.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Inspects <code class="inline-code">.shape</code>, <code class="inline-code">.ndim</code>, and <code class="inline-code">.size</code> attributes on a 2D matrix.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q40 · Part A · 3 Marks · Python Programming</div>
-          <div class="q-head">Write a Python program to print the multiplication table of a given number.</div>
-          
-            <div class="q-ans">
-              
-              <ul><li>Iterates <code class="inline-code">for i in range(1, 11)</code> and prints formatted product strings.</li></ul>
-            </div>
-        </div>
-    
-      <h3 class="subhead">Part B — Long Answer / Worked (14 Marks) (7 Questions)</h3>
-      
-        <div class="q-card">
-          <div class="q-meta">Q1 · Part B · 14 Marks · End-to-End Lifecycle</div>
-          <div class="q-head">Explain the complete Data Science lifecycle with an industry-oriented example.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> The Data Science Lifecycle is an iterative 9-stage engineering framework that translates an organizational business objective into a validated, deployed machine learning system.</div>
-              <ul><li>Industry Case Study Example: E-Commerce Churn Prediction at Flipkart/Amazon.</li><li>Business Goal: Predict customer churn 30 days in advance to trigger targeted retention coupons.</li><li>Data Sources: Transaction history (PostgreSQL), clickstream events (Kafka), and customer support tickets (REST API).</li><li>Metrics: Prioritize Recall over Precision because missing a churning customer costs significantly more than sending a coupon to a loyal user.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q2 · Part B · 14 Marks · Data Ingestion &amp; Integration</div>
-          <div class="q-head">Discuss challenges in data collection from multiple heterogeneous sources.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> Integrating disparate data streams across relational databases, web APIs, legacy flat files, and real-time IoT queues presents major structural, velocity, and semantic challenges.</div>
-              <ul><li>1. Structural &amp; Format Heterogeneity: Merging tabular relational tables (SQL), hierarchical nested documents (JSON/XML from APIs), and unstructured textual logs.</li><li>2. Velocity &amp; Ingestion Latency Discrepancies: Coordinating batch periodic updates (nightly data warehouse dumps) with sub-second real-time streaming pipelines (Apache Kafka).</li><li>3. Schema Drift &amp; API Deprecations: Upstream REST API endpoints modifying response keys or data types without notice, breaking downstream parsers.</li><li>4. Entity Resolution &amp; Key Ambiguity: Merging duplicate customer records lacking unified universal IDs (e.g. matching phone numbers vs emails vs account numbers).</li><li>5. Data Governance, Privacy &amp; Security: Complying with regulatory frameworks (GDPR, HIPAA, DPDP Act) across encrypted endpoints and tokenized storage.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q3 · Part B · 14 Marks · Data Preprocessing Techniques</div>
-          <div class="q-head">Explain preprocessing techniques for handling missing values and outliers.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> Preprocessing establishes data integrity by mathematically addressing absent values (Missing Data) and extreme anomalous observations (Outliers) before model ingestion.</div>
-              <ul><li>Part 1: Missing Data Imputation Strategies:</li><li>• Missingness Mechanisms: MCAR (Missing Completely at Random), MAR (Missing at Random), MNAR (Missing Not at Random).</li><li>• Complete-Case Analysis (Deletion): <code class="inline-code">df.dropna()</code>—only valid when missingness is under 3–5% and MCAR.</li><li>• Central Tendency Imputation: Mean (symmetric normal data) vs Median (skewed data with outliers) vs Mode (categorical classes).</li><li>• Advanced Imputation: KNN Imputer (distance-weighted neighbors) and Iterative Multivariate Imputation (MICE).</li><li>Part 2: Outlier Detection &amp; Treatment Techniques:</li><li>• Statistical Detection: Tukey's 1.5 × IQR Rule (Boxplot bounds: <span class="inline-math">Q1 - 1.5 × IQR</span> to <span class="inline-math">Q3 + 1.5 × IQR</span>) and Z-Score Rule (<span class="inline-math">|Z| &amp;gt; 3</span>).</li><li>• Treatment Protocols: Trimming (dropping verified entry errors), Winsorization / Capping (clamping to 1st/99th percentiles), and Log Transformation.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q4 · Part B · 14 Marks · Exploratory Data Analysis</div>
-          <div class="q-head">Perform EDA steps required before building a predictive model.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> Exploratory Data Analysis (EDA) is the disciplined process of performing initial investigations on data to discover patterns, spot anomalies, test hypotheses, and verify assumptions.</div>
-              <ul><li>Deliverable: A clean, documented statistical blueprint informing model architecture selection and feature engineering pipelines.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q5 · Part B · 14 Marks · Project Failure Analysis</div>
-          <div class="q-head">Analyze reasons for failure of Data Science projects.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> Over 80% of corporate data science initiatives fail to reach production due to a combination of organizational misalignment, flawed data foundations, and lack of MLOps deployment engineering.</div>
-              <ul><li>1. Flawed Problem Formulation: Solving a technical novelty rather than a high-impact business problem with clear ROI metrics.</li><li>2. Data Quality &amp; Label Scarcity: Insufficient training volume, severe target label noise, or irremediable sampling bias.</li><li>3. Data Leakage &amp; Overfitting: Model achieves 99% accuracy in Jupyter Notebook by accidentally learning future features, then fails in production.</li><li>4. The &quot;Proof of Concept (PoC) Trap&quot;: Developing unscalable prototype code in isolation without integrating into enterprise software architecture.</li><li>5. Lack of Data Engineering &amp; MLOps Infrastructure: Inability to deploy low-latency pipelines, monitor data drift, or manage automated model retraining.</li><li>6. Cultural &amp; Change Management Barriers: End-users and business stakeholders distrusting &quot;black-box&quot; model outputs due to lack of explainability (XAI).</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q6 · Part B · 14 Marks · Model Evaluation &amp; Validation</div>
-          <div class="q-head">Discuss the importance of cross-validation in model evaluation.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> Cross-Validation (CV) is a statistical resampling technique used to evaluate machine learning models on limited data samples, providing an unbiased estimate of out-of-sample generalization error.</div>
-              <ul><li>1. Limitations of Simple Train-Test Split: A single 80/20 split is vulnerable to high variance; lucky/unlucky data splits create misleading metrics.</li><li>2. K-Fold Cross-Validation Mechanism: Partitions dataset into K equal folds; trains on K-1 folds and validates on the remaining fold, repeating K times.</li><li>3. Stratified K-Fold for Imbalanced Data: Preserves the exact target class percentage across all folds (critical for fraud/medical diagnosis).</li><li>4. Hyperparameter Optimization (GridSearchCV): Combines CV loops to tune hyperparameters without contaminating final test sets.</li><li>5. Time Series Split (Rolling-Origin): Enforces temporal ordering (<span class="inline-math">t<sub>1</sub>, t<sub>2</sub>, …, t<sub>k</sub></span>) preventing future information from leaking into past training folds.</li></ul>
-            </div>
-        </div>
-        <div class="q-card">
-          <div class="q-meta">Q7 · Part B · 14 Marks · Production Deployment &amp; MLOps</div>
-          <div class="q-head">Explain deployment challenges of ML models in production.</div>
-          
-            <div class="q-ans">
-              <div><strong>Answer:</strong> Transitioning a machine learning model from a research notebook to a live, low-latency, resilient production service requires solving critical engineering and operational hurdles.</div>
-              <ul><li>1. Training-Serving Skew: Preprocessing and feature engineering logic written in Python notebooks differing from high-speed production streaming logic (e.g. Java/Go).</li><li>2. Latency &amp; Throughput SLA Constraints: Heavy deep learning or ensemble models exceeding millisecond response windows during high-concurrency peak traffic.</li><li>3. Data Drift &amp; Concept Drift: Real-world customer behaviors or macroeconomic conditions changing, causing model degradation over time.</li><li>4. Automated Monitoring &amp; Alerting: Tracking statistical distribution shifts, endpoint uptime, memory leaks, and prediction confidence intervals in real time.</li><li>5. CI/CD &amp; Model Governance: Managing model artifact versioning (MLflow, DVC), canary deployments, A/B testing, and rollback protocols.</li></ul>
-            </div>
-        </div>
-    
-  </section>
 </body>
 </html>
