@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
-const SYSTEM_INSTRUCTION = `You are "Ask DI", the dedicated and expert AI Teaching Assistant for the engineering course "Introduction to Data Science (DS-201)".
+const SYSTEM_INSTRUCTION = `You are "AI Tutor", the dedicated and expert AI Teaching Assistant for the engineering course "Introduction to Data Science (DS-201)".
 
 ### YOUR MISSION & BEHAVIOR:
 1. You provide clear, pedagogically sound, and mathematically precise explanations for undergraduate engineering students.
@@ -24,7 +24,7 @@ You MUST ONLY answer questions strictly and directly related to Data Science and
 
 ### OFF-TOPIC REFUSAL RULE:
 If the user asks ANY question outside of Data Science and the DS-201 syllabus (e.g., world news, politics, sports, movies, cooking, creative writing, non-Data Science software engineering like mobile app dev, game dev, or general trivia), YOU MUST POLITELY REFUSE using this exact tone:
-"I am **Ask DI**, your dedicated AI Teaching Assistant for **Introduction to Data Science (DS-201)**. I am specialized exclusively in Data Science topics (Python, NumPy, Pandas, Preprocessing, EDA, Statistics, and Modeling). I cannot answer questions outside this curriculum. 
+"I am **AI Tutor**, your dedicated AI Teaching Assistant for **Introduction to Data Science (DS-201)**. I am specialized exclusively in Data Science topics (Python, NumPy, Pandas, Preprocessing, EDA, Statistics, and Modeling). I cannot answer questions outside this curriculum. 
 
 Please ask me a question related to our Data Science course!"
 `;
@@ -149,7 +149,7 @@ export async function POST(req: NextRequest) {
       modelUsed: 'gemini-3.1-flash-lite',
     });
   } catch (error: any) {
-    console.error('Ask DI API Error:', error);
+    console.error('AI Tutor API Error:', error);
     return NextResponse.json(
       { error: error?.message || 'Internal Server Error' },
       { status: 500 }

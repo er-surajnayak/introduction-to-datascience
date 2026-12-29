@@ -7,6 +7,7 @@ import { CourseProgressOverview } from '@/components/progress/CourseProgressOver
 import { ModuleGrid } from '@/components/modules/ModuleGrid';
 import { LearningJourneyRoadmap } from '@/components/journey/LearningJourneyRoadmap';
 import { QuickAccessSection } from '@/components/quick-access/QuickAccessSection';
+import { PdfDownloadSection } from '@/components/pdf-notes/PdfDownloadSection';
 
 export default function HomePage() {
   return (
@@ -14,7 +15,10 @@ export default function HomePage() {
       {/* 1. Hero Section */}
       <HeroSection />
 
-      {/* 2. Course Introduction & Data Pipeline Visualizer */}
+      {/* 2. Dedicated PDF downloads — students should not have to search */}
+      <PdfDownloadSection />
+
+      {/* 3. Course Introduction & Data Pipeline Visualizer */}
       <DataPipelineJourney />
 
       {/* 3. Real-time Course Progress Status */}

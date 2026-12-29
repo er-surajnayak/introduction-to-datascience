@@ -22,10 +22,10 @@ export function Footer() {
           <div style={{ maxWidth: '340px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.375rem' }}>
               <span style={{ fontWeight: 700, fontSize: '1.125rem', color: 'var(--ds-text-primary)', letterSpacing: '-0.02em' }}>
-                DI NOTES
+                DATA SCIENCE
               </span>
               <span style={{ color: 'var(--ds-cyan)', fontWeight: 600, fontSize: '1rem' }}>
-                DATA SCIENCE
+                NOTES
               </span>
             </div>
             <div
@@ -38,7 +38,7 @@ export function Footer() {
                 letterSpacing: '0.02em',
               }}
             >
-              A product by NayakLabs
+              Introduction to Data Science · DS-201
             </div>
             <p style={{ lineHeight: 1.6, color: 'var(--ds-text-secondary)', fontSize: '0.875rem', margin: '0 0 1.25rem 0' }}>
               A high-craft interactive learning laboratory built for 2nd-year engineering students. Bridging mathematical models and real-world Python code.
@@ -115,6 +115,11 @@ export function Footer() {
             </div>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
               <li>
+                <Link href="/#pdf-notes" style={{ color: 'var(--ds-text-secondary)', textDecoration: 'none' }}>
+                  Download PDF Notes <Tag size="sm" type="cyan">5 PDFs</Tag>
+                </Link>
+              </li>
+              <li>
                 <Link href="/question-bank" style={{ color: 'var(--ds-text-secondary)', textDecoration: 'none' }}>
                   Question Bank <Tag size="sm" type="cyan">Active</Tag>
                 </Link>
@@ -126,7 +131,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/ask-di" style={{ color: 'var(--ds-text-secondary)', textDecoration: 'none' }}>
-                  Ask DI Assistant <Tag size="sm" type="purple">AI Active</Tag>
+                  AI Tutor <Tag size="sm" type="purple">AI Active</Tag>
                 </Link>
               </li>
               <li>
@@ -175,7 +180,7 @@ export function Footer() {
           }}
         >
           <div>
-            © {new Date().getFullYear()} DI Notes — Introduction to Data Science (DS-201). A product by <strong style={{ color: 'var(--ds-text-primary)' }}>NayakLabs</strong>. All rights reserved.
+            © {new Date().getFullYear()} Data Science Notes — Introduction to Data Science (DS-201). All rights reserved.
           </div>
           <div style={{ display: 'flex', gap: '1.5rem' }}>
             <span>Explore → Experiment → Analyze → Build</span>

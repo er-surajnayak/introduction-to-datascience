@@ -46,7 +46,7 @@ export function Navbar() {
 
   return (
     <>
-      <Header aria-label="DI Notes - Introduction to Data Science" className="ds-glass-panel">
+      <Header aria-label="Data Science Notes - Introduction to Data Science" className="ds-glass-panel">
         <HeaderMenuButton
           aria-label={isSideNavExpanded ? 'Close navigation' : 'Open navigation'}
           onClick={() => setIsSideNavExpanded(!isSideNavExpanded)}
@@ -55,21 +55,9 @@ export function Navbar() {
         />
         
         <Link href="/" passHref legacyBehavior>
-          <HeaderName prefix="DI NOTES">
+          <HeaderName prefix="DATA SCIENCE">
             <span style={{ color: 'var(--ds-cyan)', fontWeight: 600, marginLeft: '4px' }}>
-              DATA SCIENCE
-            </span>
-            <span
-              className="ds-hide-on-small"
-              style={{
-                marginLeft: '8px',
-                fontSize: '0.6875rem',
-                color: 'var(--ds-text-muted)',
-                fontFamily: 'var(--ds-font-mono)',
-                fontWeight: 400,
-              }}
-            >
-              by NayakLabs
+              NOTES
             </span>
           </HeaderName>
         </Link>
@@ -79,7 +67,7 @@ export function Navbar() {
             <HeaderMenuItem isActive={pathname === '/'}>Dashboard</HeaderMenuItem>
           </Link>
           <HeaderMenuItem href="/#modules">Modules</HeaderMenuItem>
-          <HeaderMenuItem href="/#journey">Learning Journey</HeaderMenuItem>
+          <HeaderMenuItem href="/#pdf-notes">PDF Notes</HeaderMenuItem>
           <Link href="/question-bank" passHref legacyBehavior>
             <HeaderMenuItem href="/question-bank">
               Question Bank
@@ -106,7 +94,7 @@ export function Navbar() {
           </Link>
           <Link href="/ask-di" passHref legacyBehavior>
             <HeaderMenuItem href="/ask-di" isActive={pathname === '/ask-di'}>
-              Ask DI
+              AI Tutor
               <Tag type="cyan" size="sm" style={{ marginLeft: '6px', fontSize: '0.65rem' }}>
                 AI
               </Tag>
@@ -154,8 +142,8 @@ export function Navbar() {
             tooltipAlignment="end"
             onClick={() =>
               handleOpenInfo(
-                'About DI Notes (by NayakLabs)',
-                'DI Notes is a next-generation interactive learning laboratory engineered by NayakLabs for 2nd-year engineering students. Bridging mathematical models, interactive visualizers, and production Python code.'
+                'About These Notes',
+                'These notes are a next-generation interactive learning laboratory for 2nd-year engineering students. Bridging mathematical models, interactive visualizers, and production Python code.'
               )
             }
           >
@@ -200,6 +188,12 @@ export function Navbar() {
               Modules (5)
             </SideNavLink>
             <SideNavLink
+              href="/#pdf-notes"
+              onClick={() => setIsSideNavExpanded(false)}
+            >
+              Download PDF Notes
+            </SideNavLink>
+            <SideNavLink
               href="/#journey"
               onClick={() => setIsSideNavExpanded(false)}
             >
@@ -237,7 +231,7 @@ export function Navbar() {
                 isActive={pathname === '/ask-di'}
                 onClick={() => setIsSideNavExpanded(false)}
               >
-                Ask DI (AI Assistant)
+                AI Tutor
               </SideNavLink>
             </Link>
           </SideNavItems>
