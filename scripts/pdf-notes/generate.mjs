@@ -177,10 +177,28 @@ function formatInline(text) {
   return s;
 }
 
-function shorten(text, max = 140) {
+function shorten(text, max = 165) {
   const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
-  return clean.slice(0, max).replace(/\s+\S*$/, '') + '…';
+  const trimmed = clean.slice(0, max).replace(/\s+\S*$/, '').replace(/[,;:\-–—]+$/, '').trim();
+  return `${trimmed}…`;
+}
+
+// Balanced 2-line label wrapper for SVG concept-flow diagram nodes
+function wrapLabel(label, maxChars = 19) {
+  const words = label.split(/\s+/).filter(Boolean);
+  if (label.length <= maxChars || words.length <= 1) return [label];
+  let bestIdx = 1;
+  let bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const l1 = words.slice(0, i).join(' ');
+    const l2 = words.slice(i).join(' ');
+    const diff = Math.abs(l1.length - l2.length);
+    if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+  }
+  const line1 = words.slice(0, bestIdx).join(' ').replace(/[,;:\-]+$/, '');
+  const line2 = words.slice(bestIdx).join(' ').replace(/[,;:\-]+$/, '');
+  return [line1, line2];
 }
 
 // Generate a crisp inline SVG concept-flow diagram from the topic's key pillars
@@ -189,25 +207,26 @@ function renderConceptDiagram(lesson) {
   if (pillars.length === 0) return '';
   const n = pillars.length;
   const W = 700;
-  const H = 84;
+  const H = 86;
   const gap = 22;
   const boxW = (W - gap * (n - 1) - 16) / n;
   const colors = ['#0f62fe', '#007d79', '#6929c4', '#24a148'];
 
   const nodes = pillars.map((p, i) => {
     const x = 8 + i * (boxW + gap);
-    const label = String(p.title || '').replace(/^\d+\.\s*/, '');
-    const line1 = label.length > 22 ? label.slice(0, 22).replace(/\s+\S*$/, '') : label;
-    const line2 = label.length > 22 ? label.slice(line1.length).trim().slice(0, 22) : '';
+    const label = String(p.title || '').replace(/^\d+\.\s*/, '').trim();
+    const lines = wrapLabel(label, 19);
+    const line1 = lines[0];
+    const line2 = lines[1] || '';
     const arrow = i < n - 1
-      ? `<line x1="${x + boxW + 2}" y1="${H / 2}" x2="${x + boxW + gap - 4}" y2="${H / 2}" stroke="#0f62fe" stroke-width="1.8" />
-         <polygon points="${x + boxW + gap - 6},${H / 2 - 4} ${x + boxW + gap - 1},${H / 2} ${x + boxW + gap - 6},${H / 2 + 4}" fill="#0f62fe" />`
+      ? `<line x1="${x + boxW + 2}" y1="${H / 2 + 2}" x2="${x + boxW + gap - 5}" y2="${H / 2 + 2}" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="${x + boxW + gap - 7},${H / 2 - 2.5} ${x + boxW + gap - 1},${H / 2 + 2} ${x + boxW + gap - 7},${H / 2 + 6.5}" fill="#0f62fe" />`
       : '';
     return `
       <rect x="${x}" y="12" width="${boxW}" height="${H - 24}" rx="4" fill="#f4f4f4" stroke="${colors[i % 4]}" stroke-width="1.4" />
       <rect x="${x}" y="12" width="${boxW}" height="5" fill="${colors[i % 4]}" />
-      <text x="${x + boxW / 2}" y="${line2 ? 40 : 47}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="700" fill="#161616">${esc(line1)}</text>
-      ${line2 ? `<text x="${x + boxW / 2}" y="54" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.5" fill="#525252">${esc(line2)}</text>` : ''}
+      <text x="${x + boxW / 2}" y="${line2 ? 41 : 49}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">${esc(line1)}</text>
+      ${line2 ? `<text x="${x + boxW / 2}" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">${esc(line2)}</text>` : ''}
       ${arrow}`;
   }).join('');
 
@@ -264,7 +283,7 @@ function renderStyles(modNum, modTitle) {
     body {
       margin: 0; padding: 0; background: #fff; color: #161616;
       font-family: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
-      font-size: 8.6pt; line-height: 1.4;
+      font-size: 9pt; line-height: 1.46;
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
 
@@ -322,64 +341,66 @@ function renderStyles(modNum, modTitle) {
       margin: 7pt 0 3pt; border-bottom: 0.6pt solid #d0e2ff; padding-bottom: 1.5pt;
       break-after: avoid;
     }
-    .explain { font-size: 8.3pt; color: #262626; margin: 0 0 5pt; line-height: 1.42; }
+    .explain { font-size: 8.8pt; color: #262626; margin: 0 0 6pt; line-height: 1.48; }
 
     .pillars-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4.5pt; margin-bottom: 6pt;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5.5pt; margin-bottom: 7pt;
     }
     .pillar {
-      border: 0.6pt solid #d0d0d0; border-left: 2.2pt solid #0f62fe;
-      padding: 4pt 7pt; background: #fafafa; break-inside: avoid;
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #0f62fe;
+      padding: 5pt 8pt; background: #fafafa; break-inside: avoid;
+      display: flex; flex-direction: column; justify-content: flex-start;
     }
-    .pillar-t { font-weight: 700; font-size: 7.9pt; color: #161616; }
-    .pillar-d { font-size: 7.5pt; color: #393939; line-height: 1.32; }
+    .pillar-t { font-weight: 700; font-size: 8.3pt; color: #161616; margin-bottom: 2pt; }
+    .pillar-d { font-size: 7.9pt; color: #393939; line-height: 1.38; }
 
     /* Diagram */
     .diagram-box {
       border: 0.6pt solid #d0d0d0; background: #ffffff;
-      padding: 5pt 6pt 3pt; margin: 5pt 0 6pt; break-inside: avoid;
+      padding: 6pt 7pt 4pt; margin: 6pt 0 7pt; break-inside: avoid;
     }
     .diagram-label {
-      font-family: 'IBM Plex Mono', monospace; font-size: 6.4pt;
-      font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 2pt;
+      font-family: 'IBM Plex Mono', monospace; font-size: 6.7pt;
+      font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 3pt;
     }
 
     /* Example / Real-world snippet */
     .example-box {
       border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #007d79;
-      background: #fafafa; padding: 4.5pt 8pt; font-size: 7.8pt;
-      color: #262626; margin-bottom: 5pt; break-inside: avoid;
+      background: #fafafa; padding: 5.5pt 9pt; font-size: 8.2pt;
+      color: #262626; margin-bottom: 6pt; line-height: 1.44; break-inside: avoid;
     }
 
     /* Compact 2-column equation grid */
-    .eq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt; margin-bottom: 5pt; }
+    .eq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt; margin-bottom: 6pt; align-items: stretch; }
     .eq-box {
       background: #edf5ff; border: 0.6pt solid #a6c8ff; border-left: 2.5pt solid #0f62fe;
-      padding: 3.5pt 6pt; font-family: 'IBM Plex Mono', monospace;
-      font-size: 7.3pt; color: #161616; overflow-wrap: anywhere; break-inside: avoid;
+      padding: 5.5pt 8pt; font-family: 'IBM Plex Mono', monospace;
+      font-size: 7.7pt; line-height: 1.45; color: #161616;
+      display: block; overflow-wrap: anywhere; break-inside: avoid;
     }
 
     /* Code */
-    .code-wrap { border: 0.6pt solid #c6c6c6; margin-bottom: 5.5pt; break-inside: avoid; }
+    .code-wrap { border: 0.7pt solid #c6c6c6; margin-bottom: 6.5pt; break-inside: avoid; }
     .code-head {
-      background: #e0e0e0; padding: 2.5pt 7pt;
-      font-size: 7.4pt; font-weight: 700; color: #161616;
+      background: #e0e0e0; padding: 3.5pt 8pt;
+      font-size: 7.9pt; font-weight: 700; color: #161616;
     }
     pre.code {
-      margin: 0; padding: 4.5pt 7pt; background: #f4f4f4;
-      font-family: 'IBM Plex Mono', monospace; font-size: 6.5pt; line-height: 1.32;
+      margin: 0; padding: 6pt 8pt; background: #f4f4f4;
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.3pt; line-height: 1.42;
       white-space: pre-wrap; overflow-wrap: anywhere; color: #161616;
     }
     pre.out {
-      margin: 0; padding: 3.5pt 7pt; background: #defbe6;
-      border-top: 0.6pt solid #24a148;
-      font-family: 'IBM Plex Mono', monospace; font-size: 6.4pt; line-height: 1.3;
+      margin: 0; padding: 4.5pt 8pt; background: #defbe6;
+      border-top: 0.7pt solid #24a148;
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.2pt; line-height: 1.38;
       white-space: pre-wrap; overflow-wrap: anywhere; color: #0e6027;
     }
 
     .takeaway-box {
       background: #f4f4f4; border-left: 2.5pt solid #0f62fe;
-      padding: 4.5pt 8pt; font-size: 7.7pt; margin-top: 5pt; break-inside: avoid;
+      padding: 5.5pt 9pt; font-size: 8.1pt; line-height: 1.42; margin-top: 6pt; break-inside: avoid;
     }
     .takeaway-box ul { margin: 2pt 0 0; padding-left: 12pt; }
     .takeaway-box li { margin-bottom: 1.2pt; }
@@ -455,7 +476,7 @@ function buildModuleHtml(moduleMeta, lessons) {
           ${pillars.map((p) => `
             <div class="pillar">
               <div class="pillar-t">${esc(p.title)}</div>
-              <div class="pillar-d">${formatInline(shorten(p.description, 130))}</div>
+              <div class="pillar-d">${formatInline(shorten(p.description, 165))}</div>
             </div>`).join('')}
         </div>` : ''}
 
@@ -464,7 +485,7 @@ function buildModuleHtml(moduleMeta, lessons) {
       ${l.hook?.story ? `
         <div class="label">Example</div>
         <div class="example-box">
-          <strong>${esc(l.hook.title || 'Example')}:</strong> ${formatInline(shorten(l.hook.story, 260))}
+          <strong>${esc(l.hook.title || 'Example')}:</strong> ${formatInline(shorten(l.hook.story, 320))}
         </div>` : ''}
 
       ${eqs.length ? `
