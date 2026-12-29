@@ -84,7 +84,7 @@ export function Navbar() {
             <HeaderMenuItem href="/question-bank">
               Question Bank
               <Tag type="cyan" size="sm" style={{ marginLeft: '6px', fontSize: '0.65rem' }}>
-                Units 1-4
+                Units 1-5
               </Tag>
             </HeaderMenuItem>
           </Link>
@@ -209,7 +209,7 @@ export function Navbar() {
                 href="/question-bank"
                 onClick={() => setIsSideNavExpanded(false)}
               >
-                Question Bank (Units 1-4)
+                Question Bank (Units 1-5)
               </SideNavLink>
             </Link>
             <SideNavLink

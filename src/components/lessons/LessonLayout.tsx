@@ -10,6 +10,7 @@ import { module1LessonList } from '@/data/lessons/module1';
 import { module2LessonList } from '@/data/lessons/module2';
 import { module3LessonList } from '@/data/lessons/module3';
 import { module4LessonList } from '@/data/lessons/module4';
+import { module5LessonList } from '@/data/lessons/module5';
 import { useCourseProgress } from '@/context/CourseProgressContext';
 
 import { LessonHero } from './LessonHero';
@@ -372,6 +373,13 @@ import {
 import { T41Extra1, T41Extra2, T41Extra3, T41Extra4, T41Extra5, T41Extra6, T41Extra7, T42Extra1, T42Extra2, T42Extra3, T42Extra4, T42Extra5, T42Extra6, T42Extra7 } from './interactives/time-series/Topic41to42Visuals';
 import { T43Extra1, T43Extra2, T43Extra3, T43Extra4, T43Extra5, T43Extra6, T43Extra7, T44Extra1, T44Extra2, T44Extra3, T44Extra4, T44Extra5, T44Extra6, T44Extra7 } from './interactives/time-series/Topic43to44Visuals';
 import { T45Extra1, T45Extra2, T45Extra3, T45Extra4, T45Extra5, T45Extra6, T45Extra7, T46Extra1, T46Extra2, T46Extra3, T46Extra4, T46Extra5, T46Extra6, T46Extra7 } from './interactives/time-series/Topic45to46Visuals';
+// Module 5 (Tara half: Topics 5.1-5.3) animated teaching visuals — 10 blocks/topic
+import { T51Early1, T51Early2, T51Mid1, T51Mid2, T51MainLab, T51Mid3, T51Mid4, T51PostCode, T51Capstone, T51Summary } from './interactives/regression/Topic51Visuals';
+import { T52Early1, T52Early2, T52Mid1, T52Mid2, T52MainLab, T52Mid3, T52Mid4, T52PostCode, T52Capstone, T52Summary } from './interactives/regression/Topic52Visuals';
+import { T53Early1, T53Early2, T53Mid1, T53Mid2, T53MainLab, T53Mid3, T53Mid4, T53PostCode, T53Capstone, T53Summary } from './interactives/regression/Topic53Visuals';
+import { TrainTestSplitAnimator, PolynomialOverfitLab, TrainTestCurveCrossingLab, BiasVarianceDartboardLab, BiasVarianceDecompLab, KFoldRotationLab, DataLeakageTrapLab, LearningCurveSimulator, RegularizationShrinkageLab, OverfitDetectiveChecklist } from './interactives/module5/Topic54Visuals';
+import { PredictionLineBuilder, ResidualAnatomyVisualizer, ResidualMorphGallery, NormalityQQPlotLab, LeverageAndOutlierLab, RSquaredDecompositionLab, AdjRSquaredPenaltyLab, CoefficientInterpreterLab, ConfidenceVsPredictionBandLab, ErrorMetricsComparatorLab } from './interactives/module5/Topic55Visuals';
+import { SklearnApiLifecycleLab, XyShapeValidatorLab, FitTransformVsTransformLab, PipelineAssemblerLab, ColumnTransformerRouterLab, EstimatorSwapLab, HyperparameterGridExplorer, ModelPersistenceFlowLab, ScoringMetricsSwitchLab, SklearnEstimatorCheatSheet } from './interactives/module5/Topic56Visuals';
 
 export function LessonLayout({ lesson }: { lesson: LessonContent }) {
   const pathname = usePathname();
@@ -423,6 +431,12 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
     lesson.id === 'm4-t6' ||
     lesson.slug === 'autocorrelation-acf-pacf' ||
     lesson.slug === 'autocorrelation-and-acf-pacf';
+  const isTopic5_1 = lesson.id === 'm5-t1' || lesson.slug === 'linear-regression-theory-and-loss';
+  const isTopic5_2 = lesson.id === 'm5-t2' || lesson.slug === 'multiple-linear-regression';
+  const isTopic5_3 = lesson.id === 'm5-t3' || lesson.slug === 'feature-scaling-and-standardization';
+  const isTopic5_4 = lesson.id === 'm5-t4' || lesson.slug === 'model-training-and-overfitting';
+  const isTopic5_5 = lesson.id === 'm5-t5' || lesson.slug === 'prediction-residuals-and-interpretation';
+  const isTopic5_6 = lesson.id === 'm5-t6' || lesson.slug === 'introduction-to-scikit-learn';
 
   const renderInteractiveBlock = () => {
     switch (lesson.interactiveType) {
@@ -452,7 +466,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             </BreadcrumbItem>
             <BreadcrumbItem>
               <Link href={`/modules/${lesson.moduleId}`}>
-                {lesson.moduleId === 'module-4'
+                {lesson.moduleId === 'module-5'
+                  ? 'Module 5: Linear Regression and Model Building'
+                  : lesson.moduleId === 'module-4'
                   ? 'Module 4: Time Series and Trend Analysis'
                   : lesson.moduleId === 'module-3'
                   ? 'Module 3: Exploratory Data Analysis'
@@ -532,6 +548,19 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic4_5 && <T45Extra2 />}
             {isTopic4_6 && <T46Extra1 />}
             {isTopic4_6 && <T46Extra2 />}
+            {/* Module 5 Early Animated Teaching Visuals */}
+            {isTopic5_1 && <T51Early1 />}
+            {isTopic5_1 && <T51Early2 />}
+            {isTopic5_2 && <T52Early1 />}
+            {isTopic5_2 && <T52Early2 />}
+            {isTopic5_3 && <T53Early1 />}
+            {isTopic5_3 && <T53Early2 />}
+            {isTopic5_4 && <TrainTestSplitAnimator />}
+            {isTopic5_4 && <PolynomialOverfitLab />}
+            {isTopic5_5 && <PredictionLineBuilder />}
+            {isTopic5_5 && <ResidualAnatomyVisualizer />}
+            {isTopic5_6 && <SklearnApiLifecycleLab />}
+            {isTopic5_6 && <XyShapeValidatorLab />}
 
             {/* Topic 2.1 Interactive 1: The Restaurant Analogy */}
             {isTopic2_1 && <ApiRestaurantAnalogy />}
@@ -806,6 +835,37 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic4_6 && <T46Extra3 />}
             {isTopic4_6 && <T46Extra4 />}
             {isTopic4_6 && <T46Extra5 />}
+            {/* Module 5 Core Interactive Suite */}
+            {isTopic5_1 && <T51Mid1 />}
+            {isTopic5_1 && <T51Mid2 />}
+            {isTopic5_1 && <T51MainLab />}
+            {isTopic5_1 && <T51Mid3 />}
+            {isTopic5_1 && <T51Mid4 />}
+            {isTopic5_2 && <T52Mid1 />}
+            {isTopic5_2 && <T52Mid2 />}
+            {isTopic5_2 && <T52MainLab />}
+            {isTopic5_2 && <T52Mid3 />}
+            {isTopic5_2 && <T52Mid4 />}
+            {isTopic5_3 && <T53Mid1 />}
+            {isTopic5_3 && <T53Mid2 />}
+            {isTopic5_3 && <T53MainLab />}
+            {isTopic5_3 && <T53Mid3 />}
+            {isTopic5_3 && <T53Mid4 />}
+            {isTopic5_4 && <TrainTestCurveCrossingLab />}
+            {isTopic5_4 && <BiasVarianceDartboardLab />}
+            {isTopic5_4 && <BiasVarianceDecompLab />}
+            {isTopic5_4 && <KFoldRotationLab />}
+            {isTopic5_4 && <DataLeakageTrapLab />}
+            {isTopic5_5 && <ResidualMorphGallery />}
+            {isTopic5_5 && <NormalityQQPlotLab />}
+            {isTopic5_5 && <LeverageAndOutlierLab />}
+            {isTopic5_5 && <RSquaredDecompositionLab />}
+            {isTopic5_5 && <AdjRSquaredPenaltyLab />}
+            {isTopic5_6 && <FitTransformVsTransformLab />}
+            {isTopic5_6 && <PipelineAssemblerLab />}
+            {isTopic5_6 && <ColumnTransformerRouterLab />}
+            {isTopic5_6 && <EstimatorSwapLab />}
+            {isTopic5_6 && <HyperparameterGridExplorer />}
 
             {/* Topic 1.1 Interactive 2: 9-Stage Iterative Lifecycle */}
             {isTopic1_1 && <LifecycleExplorer />}
@@ -1004,6 +1064,19 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic4_5 && <T45Extra7 />}
             {isTopic4_6 && <T46Extra6 />}
             {isTopic4_6 && <T46Extra7 />}
+            {/* Module 5 Post-Code Visuals & Capstones */}
+            {isTopic5_1 && <T51PostCode />}
+            {isTopic5_1 && <T51Capstone />}
+            {isTopic5_2 && <T52PostCode />}
+            {isTopic5_2 && <T52Capstone />}
+            {isTopic5_3 && <T53PostCode />}
+            {isTopic5_3 && <T53Capstone />}
+            {isTopic5_4 && <LearningCurveSimulator />}
+            {isTopic5_4 && <RegularizationShrinkageLab />}
+            {isTopic5_5 && <CoefficientInterpreterLab />}
+            {isTopic5_5 && <ConfidenceVsPredictionBandLab />}
+            {isTopic5_6 && <ModelPersistenceFlowLab />}
+            {isTopic5_6 && <ScoringMetricsSwitchLab />}
 
             <CommonMistakes mistakes={lesson.commonMistakes} />
             <ThinkingApproach strategies={lesson.thinkingStrategies} />
@@ -1028,6 +1101,13 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic3_9 && <T39Summary />}
             {isTopic3_10 && <T310Summary />}
             {isTopic3_11 && <T311Summary />}
+            {/* Module 5 Visual Summaries */}
+            {isTopic5_1 && <T51Summary />}
+            {isTopic5_2 && <T52Summary />}
+            {isTopic5_3 && <T53Summary />}
+            {isTopic5_4 && <OverfitDetectiveChecklist />}
+            {isTopic5_5 && <ErrorMetricsComparatorLab />}
+            {isTopic5_6 && <SklearnEstimatorCheatSheet />}
 
             {/* Topic 3.1 Transition to 3.2 Distributions */}
             {isTopic3_1 && <TransitionToDistributionsLab />}
@@ -1063,7 +1143,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                 <span style={{ fontSize: '0.75rem', fontFamily: 'var(--ds-font-mono)', color: 'var(--ds-cyan)', textTransform: 'uppercase' }}>
-                  {lesson.moduleId === 'module-4'
+                  {lesson.moduleId === 'module-5'
+                    ? 'Module 5 Progress'
+                    : lesson.moduleId === 'module-4'
                     ? 'Module 4 Progress'
                     : lesson.moduleId === 'module-3'
                     ? 'Module 3 Progress'
@@ -1081,7 +1163,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
                 size="small"
                 hideLabel
                 label={
-                  lesson.moduleId === 'module-4'
+                  lesson.moduleId === 'module-5'
+                    ? 'Module 5'
+                    : lesson.moduleId === 'module-4'
                     ? 'Module 4'
                     : lesson.moduleId === 'module-3'
                     ? 'Module 3'
@@ -1115,7 +1199,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
               >
                 <Catalog size={16} style={{ color: 'var(--ds-cyan)' }} />
                 <span>
-                  {lesson.moduleId === 'module-4'
+                  {lesson.moduleId === 'module-5'
+                    ? `Module 5 Topics (${module5LessonList.length})`
+                    : lesson.moduleId === 'module-4'
                     ? `Module 4 Topics (${module4LessonList.length})`
                     : lesson.moduleId === 'module-3'
                     ? `Module 3 Topics (${module3LessonList.length})`
@@ -1126,7 +1212,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
               </div>
 
               <div style={{ padding: '0.5rem 0' }}>
-                {(lesson.moduleId === 'module-4'
+                {(lesson.moduleId === 'module-5'
+                  ? module5LessonList
+                  : lesson.moduleId === 'module-4'
                   ? module4LessonList
                   : lesson.moduleId === 'module-3'
                   ? module3LessonList
