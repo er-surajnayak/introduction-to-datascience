@@ -24,7 +24,8 @@ export type InteractiveType =
   | 'anova-lab'
   | 'confidence-lab'
   | 'modelling-lab'
-  | 'time-series-lab';
+  | 'time-series-lab'
+  | 'regression-lab';
 
 export interface CodeExample {
   title: string;

@@ -115,6 +115,22 @@ export default function QuestionBankPage() {
             >
               Unit 4: Time Series and Trend Analysis (36 Questions)
             </button>
+            <button
+              onClick={() => setSelectedModuleId('module-5')}
+              style={{
+                padding: '8px 16px',
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                border: selectedModuleId === 'module-5' ? '1px solid var(--ds-cyan)' : '1px solid var(--ds-border-subtle)',
+                background: selectedModuleId === 'module-5' ? 'var(--ds-cyan-dim)' : 'var(--ds-bg-core)',
+                color: selectedModuleId === 'module-5' ? 'var(--ds-cyan)' : 'var(--ds-text-secondary)',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              Unit 5: Linear Regression and Model Building (36 Questions)
+            </button>
           </div>
         </div>
 
