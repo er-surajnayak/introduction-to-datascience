@@ -540,7 +540,7 @@ Spearman r: 0.00000`,
     title: '3.3 Data Visualization with Matplotlib & Seaborn',
   },
   nextTopic: {
-    slug: 'covariance',
-    title: '3.5 Covariance',
+    slug: 'covariance-matrices',
+    title: '3.5 Covariance Matrices',
   },
 };

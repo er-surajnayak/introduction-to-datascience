@@ -9,6 +9,7 @@ import { LessonContent } from '@/types/lesson';
 import { module1LessonList } from '@/data/lessons/module1';
 import { module2LessonList } from '@/data/lessons/module2';
 import { module3LessonList } from '@/data/lessons/module3';
+import { module4LessonList } from '@/data/lessons/module4';
 import { useCourseProgress } from '@/context/CourseProgressContext';
 
 import { LessonHero } from './LessonHero';
@@ -279,6 +280,99 @@ import {
   TransitionToCovarianceLab,
 } from './interactives/correlation';
 
+// Topics 3.5-3.11 Interactives Suite
+import { CovarianceMatrixLab } from './interactives/module3completion/CovarianceMatrixLab';
+import { FeatureAnalysisLab } from './interactives/module3completion/FeatureAnalysisLab';
+import { ProbabilityDistributionLab } from './interactives/module3completion/ProbabilityDistributionLab';
+import { HypothesisTestingLab } from './interactives/module3completion/HypothesisTestingLab';
+import { AnovaLab } from './interactives/module3completion/AnovaLab';
+import { ConfidenceIntervalLab } from './interactives/module3completion/ConfidenceIntervalLab';
+import { StatisticalModellingLab } from './interactives/module3completion/StatisticalModellingLab';
+import {
+  T35Early1,
+  T35Early2,
+  T35Mid1,
+  T35Mid2,
+  T35Mid3,
+  T35Mid4,
+  T35Capstone,
+  T35Summary,
+  T36Early1,
+  T36Early2,
+  T36Mid1,
+  T36Mid2,
+  T36Mid3,
+  T36Mid4,
+  T36Capstone,
+  T36Summary,
+  T37Early1,
+  T37Early2,
+  T37Mid1,
+  T37Mid2,
+  T37Mid3,
+  T37Mid4,
+  T37Capstone,
+  T37Summary,
+  T38Early1,
+  T38Early2,
+  T38Mid1,
+  T38Mid2,
+  T38Mid3,
+  T38Mid4,
+  T38Capstone,
+  T38Summary,
+} from './interactives/module3completion/Topic35to38Visuals';
+import {
+  T39Early1,
+  T39Early2,
+  T39Mid1,
+  T39Mid2,
+  T39Mid3,
+  T39Mid4,
+  T39Capstone,
+  T39Summary,
+  T310Early1,
+  T310Early2,
+  T310Mid1,
+  T310Mid2,
+  T310Mid3,
+  T310Mid4,
+  T310Capstone,
+  T310Summary,
+  T311Early1,
+  T311Early2,
+  T311Mid1,
+  T311Mid2,
+  T311Mid3,
+  T311Mid4,
+  T311Capstone,
+  T311Summary,
+} from './interactives/module3completion/Topic39to311Visuals';
+// Module 4: Time Series Interactives Suite
+import {
+  TimeSeriesVsCrossSectionCards,
+  TimeSeriesExplorerLab,
+  ComponentsAnatomyLab,
+  SpuriousCorrelationDemo,
+  TrendStationarityLab,
+  AdfDecisionFlowLab,
+  SlidingWindowAnimator,
+  MovingAveragesLab,
+  SmaVsEmaQuickCompare,
+  ErrorCorrectionStepper,
+  ExponentialSmoothingLab,
+  SmoothingMethodSelector,
+  AdditiveVsMultiplicativeLab,
+  SeasonalityDecompositionLab,
+  SeasonalAdjustmentDemo,
+  LagShiftVisualizer,
+  AutocorrelationLab,
+  ArMaSignatureMatcher,
+} from './interactives/time-series';
+import { T41Extra1, T41Extra2, T41Extra3, T41Extra4, T41Extra5, T41Extra6, T41Extra7, T42Extra1, T42Extra2, T42Extra3, T42Extra4, T42Extra5, T42Extra6, T42Extra7 } from './interactives/time-series/Topic41to42Visuals';
+import { T43Extra1, T43Extra2, T43Extra3, T43Extra4, T43Extra5, T43Extra6, T43Extra7, T44Extra1, T44Extra2, T44Extra3, T44Extra4, T44Extra5, T44Extra6, T44Extra7 } from './interactives/time-series/Topic43to44Visuals';
+import { T45Extra1, T45Extra2, T45Extra3, T45Extra4, T45Extra5, T45Extra6, T45Extra7, T46Extra1, T46Extra2, T46Extra3, T46Extra4, T46Extra5, T46Extra6, T46Extra7 } from './interactives/time-series/Topic45to46Visuals';
+
 export function LessonLayout({ lesson }: { lesson: LessonContent }) {
   const pathname = usePathname();
   const { isTopicCompleted, modules } = useCourseProgress();
@@ -310,6 +404,25 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
     lesson.slug === 'correlation' ||
     lesson.slug === 'correlation-and-multicollinearity' ||
     lesson.slug === 'topic-4';
+  const isTopic3_5 = lesson.id === 'm3-t5' || lesson.slug === 'covariance-matrices';
+  const isTopic3_6 = lesson.id === 'm3-t6' || lesson.slug === 'feature-analysis';
+  const isTopic3_7 = lesson.id === 'm3-t7' || lesson.slug === 'probability-distributions';
+  const isTopic3_8 = lesson.id === 'm3-t8' || lesson.slug === 'hypothesis-testing';
+  const isTopic3_9 = lesson.id === 'm3-t9' || lesson.slug === 'anova';
+  const isTopic3_10 = lesson.id === 'm3-t10' || lesson.slug === 'confidence-intervals-and-p-values';
+  const isTopic3_11 = lesson.id === 'm3-t11' || lesson.slug === 'statistical-modelling';
+  const isTopic4_1 = lesson.id === 'm4-t1' || lesson.slug === 'introduction-to-time-series';
+  const isTopic4_2 = lesson.id === 'm4-t2' || lesson.slug === 'trends-and-stationarity';
+  const isTopic4_3 =
+    lesson.id === 'm4-t3' ||
+    lesson.slug === 'moving-averages' ||
+    lesson.slug === 'moving-averages-sma-ema';
+  const isTopic4_4 = lesson.id === 'm4-t4' || lesson.slug === 'exponential-smoothing';
+  const isTopic4_5 = lesson.id === 'm4-t5' || lesson.slug === 'seasonality-and-cycle-analysis';
+  const isTopic4_6 =
+    lesson.id === 'm4-t6' ||
+    lesson.slug === 'autocorrelation-acf-pacf' ||
+    lesson.slug === 'autocorrelation-and-acf-pacf';
 
   const renderInteractiveBlock = () => {
     switch (lesson.interactiveType) {
@@ -339,7 +452,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             </BreadcrumbItem>
             <BreadcrumbItem>
               <Link href={`/modules/${lesson.moduleId}`}>
-                {lesson.moduleId === 'module-3'
+                {lesson.moduleId === 'module-4'
+                  ? 'Module 4: Time Series and Trend Analysis'
+                  : lesson.moduleId === 'module-3'
                   ? 'Module 3: Exploratory Data Analysis'
                   : lesson.moduleId === 'module-2'
                   ? 'Module 2: Data Collection'
@@ -358,6 +473,22 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
           <div style={{ minWidth: 0 }}>
             <LessonHero lesson={lesson} />
             <StorySection hook={lesson.hook} />
+
+            {/* Topics 3.5-3.11 Early Interactives */}
+            {isTopic3_5 && <T35Early1 />}
+            {isTopic3_5 && <T35Early2 />}
+            {isTopic3_6 && <T36Early1 />}
+            {isTopic3_6 && <T36Early2 />}
+            {isTopic3_7 && <T37Early1 />}
+            {isTopic3_7 && <T37Early2 />}
+            {isTopic3_8 && <T38Early1 />}
+            {isTopic3_8 && <T38Early2 />}
+            {isTopic3_9 && <T39Early1 />}
+            {isTopic3_9 && <T39Early2 />}
+            {isTopic3_10 && <T310Early1 />}
+            {isTopic3_10 && <T310Early2 />}
+            {isTopic3_11 && <T311Early1 />}
+            {isTopic3_11 && <T311Early2 />}
 
             {/* Topic 3.1 Early Interactives: Data Detective & Population vs Sample & Count */}
             {isTopic3_1 && <DataDetectiveHeroLab />}
@@ -380,6 +511,27 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic3_4 && <CorrelationScaleLab />}
             {isTopic3_4 && <StrengthComparatorLab />}
             {isTopic3_4 && <PerfectCorrelationVisualizer />}
+
+            {/* Module 4 Early Visual & Animated Openers (before ConceptSection) */}
+            {isTopic4_1 && <TimeSeriesVsCrossSectionCards />}
+            {isTopic4_2 && <SpuriousCorrelationDemo />}
+            {isTopic4_3 && <SlidingWindowAnimator />}
+            {isTopic4_4 && <ErrorCorrectionStepper />}
+            {isTopic4_5 && <AdditiveVsMultiplicativeLab />}
+            {isTopic4_6 && <LagShiftVisualizer />}
+            {/* Module 4 Early Animated Teaching Visuals (density fix: 10 blocks/topic) */}
+            {isTopic4_1 && <T41Extra1 />}
+            {isTopic4_1 && <T41Extra2 />}
+            {isTopic4_2 && <T42Extra1 />}
+            {isTopic4_2 && <T42Extra2 />}
+            {isTopic4_3 && <T43Extra1 />}
+            {isTopic4_3 && <T43Extra2 />}
+            {isTopic4_4 && <T44Extra1 />}
+            {isTopic4_4 && <T44Extra2 />}
+            {isTopic4_5 && <T45Extra1 />}
+            {isTopic4_5 && <T45Extra2 />}
+            {isTopic4_6 && <T46Extra1 />}
+            {isTopic4_6 && <T46Extra2 />}
 
             {/* Topic 2.1 Interactive 1: The Restaurant Analogy */}
             {isTopic2_1 && <ApiRestaurantAnalogy />}
@@ -578,6 +730,83 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic3_4 && <RestaurantAnalyticsCaseStudy />}
             {isTopic3_4 && <StatisticsDetectiveChallenge />}
 
+            {/* Topic 3.5 Interactives Suite */}
+            {isTopic3_5 && <T35Mid1 />}
+            {isTopic3_5 && <T35Mid2 />}
+            {isTopic3_5 && <CovarianceMatrixLab />}
+            {isTopic3_5 && <T35Mid3 />}
+            {isTopic3_5 && <T35Mid4 />}
+            {isTopic3_5 && <CorrelationMatrixExplorer />}
+            {/* Topic 3.6 Interactives Suite */}
+            {isTopic3_6 && <T36Mid1 />}
+            {isTopic3_6 && <T36Mid2 />}
+            {isTopic3_6 && <FeatureAnalysisLab />}
+            {isTopic3_6 && <T36Mid3 />}
+            {isTopic3_6 && <T36Mid4 />}
+            {isTopic3_6 && <CorrelationFeatureAnalysisLab />}
+            {/* Topic 3.7 Interactives Suite */}
+            {isTopic3_7 && <T37Mid1 />}
+            {isTopic3_7 && <T37Mid2 />}
+            {isTopic3_7 && <ProbabilityDistributionLab />}
+            {isTopic3_7 && <T37Mid3 />}
+            {isTopic3_7 && <T37Mid4 />}
+            {isTopic3_7 && <EmpiricalVsTheoreticalLab />}
+            {isTopic3_7 && <NormalCurveExplorer />}
+            {/* Topic 3.8 Interactives Suite */}
+            {isTopic3_8 && <T38Mid1 />}
+            {isTopic3_8 && <T38Mid2 />}
+            {isTopic3_8 && <HypothesisTestingLab />}
+            {isTopic3_8 && <T38Mid3 />}
+            {isTopic3_8 && <T38Mid4 />}
+            {isTopic3_8 && <PopulationVsSampleLab />}
+            {/* Topic 3.9 Interactives Suite */}
+            {isTopic3_9 && <T39Mid1 />}
+            {isTopic3_9 && <T39Mid2 />}
+            {isTopic3_9 && <AnovaLab />}
+            {isTopic3_9 && <T39Mid3 />}
+            {isTopic3_9 && <T39Mid4 />}
+            {isTopic3_9 && <FiveNumberAndBoxPlotVisualizer />}
+            {/* Topic 3.10 Interactives Suite */}
+            {isTopic3_10 && <T310Mid1 />}
+            {isTopic3_10 && <T310Mid2 />}
+            {isTopic3_10 && <ConfidenceIntervalLab />}
+            {isTopic3_10 && <T310Mid3 />}
+            {isTopic3_10 && <T310Mid4 />}
+            {isTopic3_10 && <PercentileAndQuartileRuler />}
+            {/* Topic 3.11 Interactives Suite */}
+            {isTopic3_11 && <T311Mid1 />}
+            {isTopic3_11 && <T311Mid2 />}
+            {isTopic3_11 && <StatisticalModellingLab />}
+            {isTopic3_11 && <T311Mid3 />}
+            {isTopic3_11 && <T311Mid4 />}
+            {isTopic3_11 && <ScatterPlotRelationshipExplorer />}
+            {/* Module 4 Core Interactive Labs (after ConceptSection) */}
+            {isTopic4_1 && <TimeSeriesExplorerLab />}
+            {isTopic4_2 && <TrendStationarityLab />}
+            {isTopic4_3 && <MovingAveragesLab />}
+            {isTopic4_4 && <ExponentialSmoothingLab />}
+            {isTopic4_5 && <SeasonalityDecompositionLab />}
+            {isTopic4_6 && <AutocorrelationLab />}
+            {/* Module 4 Core Animated Teaching Visuals (density fix: 10 blocks/topic) */}
+            {isTopic4_1 && <T41Extra3 />}
+            {isTopic4_1 && <T41Extra4 />}
+            {isTopic4_1 && <T41Extra5 />}
+            {isTopic4_2 && <T42Extra3 />}
+            {isTopic4_2 && <T42Extra4 />}
+            {isTopic4_2 && <T42Extra5 />}
+            {isTopic4_3 && <T43Extra3 />}
+            {isTopic4_3 && <T43Extra4 />}
+            {isTopic4_3 && <T43Extra5 />}
+            {isTopic4_4 && <T44Extra3 />}
+            {isTopic4_4 && <T44Extra4 />}
+            {isTopic4_4 && <T44Extra5 />}
+            {isTopic4_5 && <T45Extra3 />}
+            {isTopic4_5 && <T45Extra4 />}
+            {isTopic4_5 && <T45Extra5 />}
+            {isTopic4_6 && <T46Extra3 />}
+            {isTopic4_6 && <T46Extra4 />}
+            {isTopic4_6 && <T46Extra5 />}
+
             {/* Topic 1.1 Interactive 2: 9-Stage Iterative Lifecycle */}
             {isTopic1_1 && <LifecycleExplorer />}
 
@@ -747,6 +976,35 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {/* Topic 3.4 Capstone Challenge */}
             {isTopic3_4 && <StudentSuccessChallenge />}
 
+            {/* Topics 3.5-3.11 Capstone Challenges */}
+            {isTopic3_5 && <T35Capstone />}
+            {isTopic3_6 && <T36Capstone />}
+            {isTopic3_7 && <T37Capstone />}
+            {isTopic3_8 && <T38Capstone />}
+            {isTopic3_9 && <T39Capstone />}
+            {isTopic3_10 && <T310Capstone />}
+            {isTopic3_11 && <T311Capstone />}
+            {/* Module 4 Post-Code Visual Guides & Case Studies */}
+            {isTopic4_1 && <ComponentsAnatomyLab />}
+            {isTopic4_2 && <AdfDecisionFlowLab />}
+            {isTopic4_3 && <SmaVsEmaQuickCompare />}
+            {isTopic4_4 && <SmoothingMethodSelector />}
+            {isTopic4_5 && <SeasonalAdjustmentDemo />}
+            {isTopic4_6 && <ArMaSignatureMatcher />}
+            {/* Module 4 Post-Code Animated Teaching Visuals (density fix: 10 blocks/topic) */}
+            {isTopic4_1 && <T41Extra6 />}
+            {isTopic4_1 && <T41Extra7 />}
+            {isTopic4_2 && <T42Extra6 />}
+            {isTopic4_2 && <T42Extra7 />}
+            {isTopic4_3 && <T43Extra6 />}
+            {isTopic4_3 && <T43Extra7 />}
+            {isTopic4_4 && <T44Extra6 />}
+            {isTopic4_4 && <T44Extra7 />}
+            {isTopic4_5 && <T45Extra6 />}
+            {isTopic4_5 && <T45Extra7 />}
+            {isTopic4_6 && <T46Extra6 />}
+            {isTopic4_6 && <T46Extra7 />}
+
             <CommonMistakes mistakes={lesson.commonMistakes} />
             <ThinkingApproach strategies={lesson.thinkingStrategies} />
             <InteractiveQuiz questions={lesson.quiz} />
@@ -761,6 +1019,15 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic3_4 && <CorrelationTopicSummary />}
 
             <TopicSummary lesson={lesson} />
+
+            {/* Topics 3.5-3.11 Visual Summaries */}
+            {isTopic3_5 && <T35Summary />}
+            {isTopic3_6 && <T36Summary />}
+            {isTopic3_7 && <T37Summary />}
+            {isTopic3_8 && <T38Summary />}
+            {isTopic3_9 && <T39Summary />}
+            {isTopic3_10 && <T310Summary />}
+            {isTopic3_11 && <T311Summary />}
 
             {/* Topic 3.1 Transition to 3.2 Distributions */}
             {isTopic3_1 && <TransitionToDistributionsLab />}
@@ -796,7 +1063,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                 <span style={{ fontSize: '0.75rem', fontFamily: 'var(--ds-font-mono)', color: 'var(--ds-cyan)', textTransform: 'uppercase' }}>
-                  {lesson.moduleId === 'module-3'
+                  {lesson.moduleId === 'module-4'
+                    ? 'Module 4 Progress'
+                    : lesson.moduleId === 'module-3'
                     ? 'Module 3 Progress'
                     : lesson.moduleId === 'module-2'
                     ? 'Module 2 Progress'
@@ -812,7 +1081,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
                 size="small"
                 hideLabel
                 label={
-                  lesson.moduleId === 'module-3'
+                  lesson.moduleId === 'module-4'
+                    ? 'Module 4'
+                    : lesson.moduleId === 'module-3'
                     ? 'Module 3'
                     : lesson.moduleId === 'module-2'
                     ? 'Module 2'
@@ -844,7 +1115,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
               >
                 <Catalog size={16} style={{ color: 'var(--ds-cyan)' }} />
                 <span>
-                  {lesson.moduleId === 'module-3'
+                  {lesson.moduleId === 'module-4'
+                    ? `Module 4 Topics (${module4LessonList.length})`
+                    : lesson.moduleId === 'module-3'
                     ? `Module 3 Topics (${module3LessonList.length})`
                     : lesson.moduleId === 'module-2'
                     ? `Module 2 Topics (${module2LessonList.length})`
@@ -853,7 +1126,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
               </div>
 
               <div style={{ padding: '0.5rem 0' }}>
-                {(lesson.moduleId === 'module-3'
+                {(lesson.moduleId === 'module-4'
+                  ? module4LessonList
+                  : lesson.moduleId === 'module-3'
                   ? module3LessonList
                   : lesson.moduleId === 'module-2'
                   ? module2LessonList
