@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Tag, ProgressBar } from '@carbon/react';
 import { CheckmarkFilled, Idea, WarningAlt } from '@carbon/icons-react';
+import { Topic11VisualSuite } from './module1/Module1Upgrades';
 
 interface ChecklistItem {
   id: number;
@@ -76,6 +77,7 @@ export function ThinkingChecklist() {
   const progressPercent = Math.round((checkedIds.length / checklist.length) * 100);
 
   return (
+    <>
     <div
       className="ds-glass-panel"
       style={{
@@ -143,7 +145,7 @@ export function ThinkingChecklist() {
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: isChecked ? '#000000' : 'var(--ds-text-muted)',
+                      color: isChecked ? '#0b1220' : 'var(--ds-text-muted)',
                       flexShrink: 0,
                     }}
                   >
@@ -190,5 +192,7 @@ export function ThinkingChecklist() {
         })}
       </div>
     </div>
+      <Topic11VisualSuite />
+    </>
   );
 }

@@ -16,8 +16,7 @@ export const topic1_3: LessonContent = {
     'Understand dynamic typing and how Python variables can be reassigned to objects of different types.',
     'Perform multiple and chained variable assignments cleanly and readably.',
     'Inspect types with type() and perform safe type conversions with int(), float(), str(), and bool().',
-    'Follow PEP 8 variable naming rules and distinguish valid syntax from readable engineering style.',
-    'Trace how single Python variables scale into lists, NumPy arrays, and Pandas DataFrames in Data Science.',
+    'Follow PEP 8 naming rules and trace how variables scale into lists, NumPy arrays, and DataFrames.',
   ],
   hook: {
     title: 'Python Isn\'t New. Let\'s Wake It Back Up.',
@@ -66,6 +65,11 @@ export const topic1_3: LessonContent = {
       'NumPy Vector: np.array([20, 21, 19, 22]) (Homogeneous contiguous 64-bit integers for 50x faster linear algebra).',
       'Pandas DataFrame: df = pd.DataFrame({"name": ["Aisha", "Rahul"], "age": [20, 21]}) (Tabular dataset with column types).',
       'Naming Rule: Names contain letters, numbers, underscores; cannot start with a digit; cannot use keywords like class or def; and are case-sensitive (Age != age).',
+    ],
+    equations: [
+      '\\text{Float Error: } 0.1 + 0.2 = 0.30000000000000004 \\neq 0.3',
+      '|a - b| \\le \\max(\\text{rel\\_tol} \\cdot \\max(|a|, |b|),\\; \\text{abs\\_tol})',
+      '\\text{Type Cast: } y = \\text{float}(\"42.5\") \\implies 42.5',
     ],
   },
   codeExamples: [
@@ -121,6 +125,32 @@ print(f"Final calculated price: ₹{total_with_tax:.2f}")`,
       ],
       output: '<class \'str\'>\n<class \'int\'>\n<class \'float\'>\n<class \'bool\'>\nInitial score: 75 <class \'int\'>\nReassigned score: Grade A <class \'str\'>\nFinal calculated price: ₹589.41',
     },
+    {
+      title: 'IEEE-754 Float Precision & math.isclose()',
+      description: 'See why 0.1 + 0.2 fails exact equality and how to compare floats safely.',
+      language: 'python',
+      code: `import math
+a, b = 0.1, 0.2
+print(f"a+b={a+b!r}, eq_0.3={a+b == 0.3}, isclose={math.isclose(a+b, 0.3)}")`,
+      lineExplanations: [
+        { line: 3, text: 'Binary float representation introduces a tiny rounding tail.' },
+      ],
+      output: 'a+b=0.30000000000000004, eq_0.3=False, isclose=True',
+    },
+    {
+      title: 'List Aliasing vs. Explicit .copy()',
+      description: 'Prevent accidental shared-state bugs when copying mutable collections.',
+      language: 'python',
+      code: `x = [1, 2]; y = x; y.append(3)
+print(f"aliasing: x={x}, y={y}")
+z = x.copy(); z.append(4)
+print(f"copied: x={x}, z={z}")`,
+      lineExplanations: [
+        { line: 1, text: 'y = x binds a second name to the exact same list object.' },
+        { line: 3, text: '.copy() allocates an independent list.' },
+      ],
+      output: 'aliasing: x=[1, 2, 3], y=[1, 2, 3]\ncopied: x=[1, 2, 3], z=[1, 2, 3, 4]',
+    },
   ],
   commonMistakes: [
     {
@@ -153,6 +183,16 @@ print(f"Final calculated price: ₹{total_with_tax:.2f}")`,
       why: '"=" is the assignment operator that binds a name to an object. "==" is the equality comparison operator that tests if two values are equal and returns True or False.',
       correction: 'Use "=" to set values, and "==" to test conditions.',
     },
+    {
+      mistake: 'Using == to compare calculated floating-point numbers',
+      why: 'IEEE-754 rounding makes 0.1 + 0.2 == 0.3 evaluate to False.',
+      correction: 'Use math.isclose(a, b) or np.isclose(a, b).',
+    },
+    {
+      mistake: 'Assuming b = a copies a Python list',
+      why: 'Lists are mutable, so b.append() silently mutates a as well.',
+      correction: 'Call b = a.copy() (or copy.deepcopy for nested lists).',
+    },
   ],
   thinkingStrategies: [
     {
@@ -168,6 +208,12 @@ print(f"Final calculated price: ₹{total_with_tax:.2f}")`,
       reasoning:
         'Calling `float("₹499")` directly causes a `ValueError: could not convert string to float`. You must first strip the currency symbol or percentage sign using string methods (`.replace("₹", "").strip()`) before converting to a float.',
       ruleOfThumb: 'Clean non-numeric formatting characters first; convert to numeric types second.',
+    },
+    {
+      question: 'Should this ID column be int or str?',
+      context: 'Loading zip codes or student roll numbers like "00421".',
+      reasoning: 'If you never add or average it, store it as str so leading zeros are preserved.',
+      ruleOfThumb: 'Identifiers → str. Measured quantities → int/float.',
     },
   ],
   quiz: [

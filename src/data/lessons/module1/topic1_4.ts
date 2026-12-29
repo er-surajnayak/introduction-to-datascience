@@ -16,8 +16,7 @@ export const topic1_4: LessonContent = {
     'Write conditional branching structures with if, if/else, and if/elif/else.',
     'Traverse datasets using for loops and generate numerical sequences with range(start, stop, step).',
     'Implement condition-driven while loops and avoid infinite loop traps.',
-    'Control iteration execution with break (immediate exit) and continue (skip iteration).',
-    'Understand why control structures are the foundation for data filtering, cleaning, and validation before NumPy vectorization.',
+    'Control iteration with break/continue — the foundation for data filtering and validation.',
   ],
   hook: {
     title: 'The Attendance Gatekeeper',
@@ -65,6 +64,11 @@ export const topic1_4: LessonContent = {
       'range(start, stop, step): Generates integers up to, but EXCLUDING, the stop value (e.g. range(0, 5) -> 0, 1, 2, 3, 4).',
       'Short-circuit logic: Saves CPU time and prevents crashes (e.g. `if total > 0 and (sum / total) > 0.5:` avoids division by zero).',
       'Bridge to Data Science: Row-by-row Python loops are flexible for complex logic; later, NumPy and Pandas vectorize these operations for 50x faster execution.',
+    ],
+    equations: [
+      '\\text{Pass Rate} = \\frac{|\\{x \\in \\text{valid} : x \\ge 40\\}|}{|\\text{valid}|}',
+      '\\text{range}(a, b, s) = \\{a, a+s, \\dots < b\\}',
+      '\\text{De Morgan: } \\neg(A \\land B) \\equiv (\\neg A) \\lor (\\neg B)',
     ],
   },
   codeExamples: [
@@ -122,6 +126,31 @@ print(f"Total passing students: {passing_count}")`,
       ],
       output: 'Score 82 received Grade: A\nSkipping failing mark: 32\nALERT: Corrupted record -1 encountered! Aborting loop.\nFiltered passing scores: [78, 85, 91, 64]\nTotal passing students: 4',
     },
+    {
+      title: 'List Comprehensions to Filter Corrupted Scores',
+      description: 'Clean negative sentinel values and compute pass rate cleanly.',
+      language: 'python',
+      code: `marks = [78, 85, 32, 91, 64, -1, 88]
+clean = [m for m in marks if m >= 0]
+passed = [m for m in clean if m >= 40]
+print(f"clean={clean}, passed={len(passed)}/{len(clean)}, mean={sum(clean)/len(clean):.2f}")`,
+      lineExplanations: [
+        { line: 2, text: 'Filters out sentinel -1 values before aggregating.' },
+        { line: 3, text: 'Counts passing students (>=40) out of valid records.' },
+      ],
+      output: 'clean=[78, 85, 32, 91, 64, 88], passed=5/6, mean=73.00',
+    },
+    {
+      title: 'Tracking Index & Value With enumerate()',
+      description: 'Inspect each element alongside its position to log skipped records.',
+      language: 'python',
+      code: `for i, m in enumerate([78, -1, 91]):
+    print(f"i={i}: mark={m} -> {'SKIP' if m < 0 else 'KEEP'}")`,
+      lineExplanations: [
+        { line: 1, text: 'enumerate() yields (index, value) pairs cleanly.' },
+      ],
+      output: 'i=0: mark=78 -> KEEP\ni=1: mark=-1 -> SKIP\ni=2: mark=91 -> KEEP',
+    },
   ],
   commonMistakes: [
     {
@@ -154,6 +183,16 @@ print(f"Total passing students: {passing_count}")`,
       why: 'Python requires consistent 4-space indentation for blocks. Mixing tabs and spaces raises an IndentationError or TabError.',
       correction: 'Standardize on 4 spaces per indentation level.',
     },
+    {
+      mistake: 'Modifying a list while iterating over it',
+      why: 'Removing items shifts indices mid-loop and silently skips elements.',
+      correction: 'Build a new filtered list with a comprehension instead.',
+    },
+    {
+      mistake: 'Writing infinite while loops without updating the condition variable',
+      why: 'The termination guard never becomes False, hanging the kernel.',
+      correction: 'Always increment counters or include a safety break.',
+    },
   ],
   thinkingStrategies: [
     {
@@ -169,6 +208,12 @@ print(f"Total passing students: {passing_count}")`,
       reasoning:
         'Use `if / elif / else` when the options are mutually exclusive (a score can only be one Grade: A, B, or C). Use independent `if` statements when multiple conditions can simultaneously apply (e.g. `if is_raining:` and `if is_weekend:`).',
       ruleOfThumb: 'Mutually exclusive paths = if/elif/else chain; independent concurrent checks = multiple separate if blocks.',
+    },
+    {
+      question: 'for loop, while loop, or vectorized NumPy?',
+      context: 'Filtering 1,000,000 sensor rows.',
+      reasoning: 'Use for for known collections, while for convergence/unknown counts, and NumPy/Pandas masks for large arrays.',
+      ruleOfThumb: 'Big numeric data → vectorize instead of looping.',
     },
   ],
   quiz: [

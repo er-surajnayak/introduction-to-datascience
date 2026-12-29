@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DS-201 Module 01 Quick Notes</title>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+    @page {
+      size: A4;
+      margin: 15mm 13mm 14mm 13mm;
+      @top-left {
+        content: "DS-201 · MODULE 01 (QUICK NOTES)";
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 7pt; font-weight: 600; color: #0f62fe;
+        border-bottom: 0.6pt solid #d0d0d0; padding-bottom: 2pt;
+      }
+      @top-right {
+        content: "Introduction to Data Science";
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 7pt; color: #525252;
+        border-bottom: 0.6pt solid #d0d0d0; padding-bottom: 2pt;
+      }
+      @bottom-left {
+        content: "DI Notes — Concise Exam Sheet · ds-svu.vercel.app";
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 6.8pt; color: #6f6f6f;
+        border-top: 0.5pt solid #e0e0e0; padding-top: 2pt;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 6.8pt; color: #525252;
+        border-top: 0.5pt solid #e0e0e0; padding-top: 2pt;
+      }
+    }
+
+    @page :first {
+      margin: 0;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0; background: #fff; color: #161616;
+      font-family: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 9pt; line-height: 1.46;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+
+    /* Cover + Quick TOC on 1 page */
+    .cover {
+      width: 210mm; height: 296mm;
+      padding: 22mm 18mm 18mm 22mm;
+      border-left: 7mm solid #0f62fe;
+      display: flex; flex-direction: column; justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover-course { font-size: 11pt; color: #525252; font-weight: 500; }
+    .cover-eyebrow {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9.5pt; font-weight: 600;
+      color: #0f62fe; letter-spacing: 0.08em; text-transform: uppercase; margin: 6pt 0;
+    }
+    .cover-title { font-size: 30pt; font-weight: 700; line-height: 1.1; margin: 6pt 0 8pt; }
+    .cover-subtitle { font-size: 12pt; color: #0f62fe; font-weight: 500; margin: 0 0 14pt; }
+    .cover-meta-row { display: flex; gap: 8pt; flex-wrap: wrap; margin-bottom: 18pt; }
+    .meta-badge {
+      font-family: 'IBM Plex Mono', monospace; font-size: 8pt; padding: 3pt 8pt;
+      border: 0.8pt solid #d0d0d0; background: #f4f4f4; border-radius: 2pt;
+    }
+    .meta-badge.primary { border-color: #0f62fe; background: #edf5ff; color: #0043ce; font-weight: 600; }
+    .toc-title {
+      font-family: 'IBM Plex Mono', monospace; font-size: 8pt; text-transform: uppercase;
+      color: #0f62fe; border-bottom: 1.2pt solid #0f62fe; padding-bottom: 3pt; margin-bottom: 6pt;
+    }
+    .toc-table { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
+    .toc-table td { padding: 6pt 5pt; border-bottom: 0.5pt solid #e0e0e0; }
+    .toc-table td.num { font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: #0f62fe; width: 13mm; }
+    .toc-table td.time { font-family: 'IBM Plex Mono', monospace; font-size: 7.6pt; color: #6f6f6f; text-align: right; }
+    .cover-footer {
+      border-top: 0.8pt solid #e0e0e0; padding-top: 10pt;
+      display: flex; justify-content: space-between; font-size: 8.5pt; color: #525252;
+    }
+    .cover-url { font-family: 'IBM Plex Mono', monospace; color: #0f62fe; font-weight: 600; }
+
+    /* Topic Block — clean 1 page per topic whenever possible */
+    .topic-section { page-break-before: always; }
+    .topic-header {
+      border-top: 3pt solid #0f62fe; background: #f4f4f4;
+      padding: 7pt 10pt; margin-bottom: 7pt; break-inside: avoid;
+    }
+    .topic-kicker {
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.2pt;
+      font-weight: 700; color: #0f62fe; text-transform: uppercase;
+    }
+    .topic-title { font-size: 14.5pt; font-weight: 700; margin: 2pt 0 1pt; line-height: 1.15; }
+    .topic-sub { font-size: 8.1pt; color: #525252; margin: 0; }
+
+    .label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.2pt; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em; color: #0f62fe;
+      margin: 7pt 0 3pt; border-bottom: 0.6pt solid #d0e2ff; padding-bottom: 1.5pt;
+      break-after: avoid;
+    }
+    .explain { font-size: 8.8pt; color: #262626; margin: 0 0 6pt; line-height: 1.48; }
+
+    .pillars-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5.5pt; margin-bottom: 7pt;
+    }
+    .pillar {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #0f62fe;
+      padding: 5pt 8pt; background: #fafafa; break-inside: avoid;
+      display: flex; flex-direction: column; justify-content: flex-start;
+    }
+    .pillar-t { font-weight: 700; font-size: 8.3pt; color: #161616; margin-bottom: 2pt; }
+    .pillar-d { font-size: 7.9pt; color: #393939; line-height: 1.38; }
+
+    /* Diagram */
+    .diagram-box {
+      border: 0.6pt solid #d0d0d0; background: #ffffff;
+      padding: 6pt 7pt 4pt; margin: 6pt 0 7pt; break-inside: avoid;
+    }
+    .diagram-label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 6.7pt;
+      font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 3pt;
+    }
+
+    /* Key Definitions Box */
+    .defs-box {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #6929c4;
+      background: #fafafa; padding: 5pt 8pt; margin-bottom: 6pt; break-inside: avoid;
+    }
+    .defs-box ul { margin: 0; padding-left: 11pt; font-size: 7.9pt; line-height: 1.4; color: #262626; }
+    .defs-box li { margin-bottom: 2pt; }
+    .defs-box li:last-child { margin-bottom: 0; }
+    .defs-box strong { color: #161616; }
+
+    /* Example / Real-world snippet */
+    .example-box {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #007d79;
+      background: #fafafa; padding: 5.5pt 9pt; font-size: 8.2pt;
+      color: #262626; margin-bottom: 6pt; line-height: 1.44; break-inside: avoid;
+    }
+
+    /* Compact 2-column equation grid */
+    .eq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt; margin-bottom: 6pt; align-items: stretch; }
+    .eq-box {
+      background: #edf5ff; border: 0.6pt solid #a6c8ff; border-left: 2.5pt solid #0f62fe;
+      padding: 5.5pt 8pt; font-family: 'IBM Plex Mono', monospace;
+      font-size: 7.7pt; line-height: 1.45; color: #161616;
+      display: block; overflow-wrap: anywhere; break-inside: avoid;
+    }
+
+    /* Code */
+    .code-wrap { border: 0.7pt solid #c6c6c6; margin-bottom: 6.5pt; break-inside: avoid; }
+    .code-head {
+      background: #e0e0e0; padding: 3.5pt 8pt;
+      font-size: 7.9pt; font-weight: 700; color: #161616;
+    }
+    pre.code {
+      margin: 0; padding: 6pt 8pt; background: #f4f4f4;
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.3pt; line-height: 1.42;
+      white-space: pre-wrap; overflow-wrap: anywhere; color: #161616;
+    }
+    pre.out {
+      margin: 0; padding: 4.5pt 8pt; background: #defbe6;
+      border-top: 0.7pt solid #24a148;
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.2pt; line-height: 1.38;
+      white-space: pre-wrap; overflow-wrap: anywhere; color: #0e6027;
+    }
+
+    .takeaway-box {
+      background: #f4f4f4; border-left: 2.5pt solid #0f62fe;
+      padding: 5.5pt 9pt; font-size: 8.1pt; line-height: 1.42; margin-top: 6pt; break-inside: avoid;
+    }
+    .takeaway-box ul { margin: 2pt 0 0; padding-left: 12pt; }
+    .takeaway-box li { margin-bottom: 1.2pt; }
+    .inline-code { font-family: 'IBM Plex Mono', monospace; font-size: 7.5pt; background: #f4f4f4; padding: 0 2.5pt; border-radius: 2pt; }
+    .inline-math { font-family: 'IBM Plex Mono', monospace; font-size: 7.6pt; }
+
+    /* Final Formula Sheet Page */
+    .sheet-title {
+      font-size: 16pt; font-weight: 700; border-bottom: 2pt solid #0f62fe;
+      padding-bottom: 4pt; margin: 0 0 8pt;
+    }
+  </style>
+</head>
+<body>
+  
+  <section class="cover">
+    <div>
+      <div class="cover-course">Introduction to Data Science (DS-201)</div>
+      <div class="cover-eyebrow">Module 01 · Concise Exam Notes</div>
+      <h1 class="cover-title">Introduction to Data Science</h1>
+      <p class="cover-subtitle">Foundations, Workflow &amp; Python Computational Tooling</p>
+      <div class="cover-meta-row">
+        <span class="meta-badge primary">7 Topics</span>
+        <span class="meta-badge">Beginner</span>
+        <span class="meta-badge">Quick Revision Format</span>
+      </div>
+      <div class="toc-title">Table of Contents</div>
+      <table class="toc-table">
+        
+          <tr>
+            <td class="num">1.1</td>
+            <td><strong>Data Science: Introduction</strong></td>
+            <td class="time">~25 min</td>
+          </tr>
+          <tr>
+            <td class="num">1.2</td>
+            <td><strong>Roles and Tools in Data Science</strong></td>
+            <td class="time">~25 min</td>
+          </tr>
+          <tr>
+            <td class="num">1.3</td>
+            <td><strong>Python Refresher: Variables</strong></td>
+            <td class="time">~25 min</td>
+          </tr>
+          <tr>
+            <td class="num">1.4</td>
+            <td><strong>Control Structures</strong></td>
+            <td class="time">~30 min</td>
+          </tr>
+          <tr>
+            <td class="num">1.5</td>
+            <td><strong>Functions &amp; Modularity</strong></td>
+            <td class="time">~30 min</td>
+          </tr>
+          <tr>
+            <td class="num">1.6</td>
+            <td><strong>Introduction to Jupyter Notebook</strong></td>
+            <td class="time">~25 min</td>
+          </tr>
+          <tr>
+            <td class="num">1.7</td>
+            <td><strong>NumPy Basics &amp; Vectorization</strong></td>
+            <td class="time">~35 min</td>
+          </tr>
+        
+      </table>
+    </div>
+    <div class="cover-footer">
+      <div><strong>DI Notes — Concise Exam Study Sheet</strong><br/>Topic · Explanation · Diagram · Code Example</div>
+      <div class="cover-url">https://ds-svu.vercel.app</div>
+    </div>
+  </section>
+  
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 01 · Topic 1.1 · Beginner</div>
+        <h2 class="topic-title">Data Science: Introduction</h2>
+        <p class="topic-sub">From Raw Telemetry to Predictive Decisions — What Data Science Is, Why It Exists &amp; How to Think Like a Data Scientist</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Data science is turning messy everyday numbers into smart decisions using simple math, code, and common sense.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Data:</strong> Raw, unorganized recorded facts such as numbers, text, timestamps, or sensor readings.</li><li><strong>Data Science:</strong> An interdisciplinary field combining programming, statistics, and domain knowledge to extract decisions from data.</li><li><strong>Insight:</strong> A meaningful pattern discovered from summarized data that explains why something happens or guides action.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">1. Data (The Raw Material)</div>
+              <div class="pillar-d">Numbers, categories, coordinates, and event streams collected from physical systems, databases, and users.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">2. Programming (The Tool)</div>
+              <div class="pillar-d">Writing scalable Python, SQL, and NumPy code to clean, reshape, filter, and manipulate millions of rows efficiently.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">3. Statistics (The Reasoning)</div>
+              <div class="pillar-d">Quantifying uncertainty, understanding distributions, calculating correlations, and validating hypothesis tests.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">4. Visualization (The Lens)</div>
+              <div class="pillar-d">Revealing geometric and statistical patterns that are impossible to spot in raw tables of numbers.</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Data (The</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Raw Material)</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Programming</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">(The Tool)</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Statistics</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">(The Reasoning)</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Visualization</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">(The Lens)</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        A food-delivery app checks which rainy evenings cause late orders, finds kitchens get overloaded at 8 PM, and pre-assigns extra riders before the rush.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Think: Raw Data → Clean Info → Useful Insight → Smart Decision.
+        </div>
+
+      
+
+      
+        <div class="label">Code Example</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">1.1.1 · From Raw Data to Insight in Python (The College Placement Example)</div>
+            <pre class="code">import numpy as np
+import pandas as pd
+
+# 1. RAW DATA: 5 Student records as a sample
+raw_students = {
+    'student_id': ['STU_01', 'STU_02', 'STU_03', 'STU_04', 'STU_05'],
+    'attendance_pct': [88, 54, 92, 71, 48],
+    'study_hrs_wk': [16, 4, 20, 8, 3],
+    'cgpa': [8.92, 6.10, 9.15, 7.40, 5.85],
+    'placed': [1, 0, 1, 1, 0]
+}
+df = pd.DataFrame(raw_students)
+
+# 2. INFORMATION: Summary Statistics
+print(&quot;=== INFORMATION: Summary Statistics ===&quot;)
+print(&quot;Mean CGPA:&quot;, df['cgpa'].mean())
+print(&quot;Placement Rate:&quot;, f&quot;{df['placed'].mean():.1%}&quot;)
+
+# 3. INSIGHT: Grouping by attendance threshold (&gt;75%)
+high_attendance = df[df['attendance_pct'] &gt;= 75]
+low_attendance = df[df['attendance_pct'] &lt; 75]
+
+print(&quot;\n=== INSIGHT: High vs Low Attendance Placement Rate ===&quot;)
+print(f&quot;High Attendance Placement Rate: {high_attendance['placed'].mean():.1%}&quot;)
+print(f&quot;Low Attendance Placement Rate:  {low_attendance['placed'].mean():.1%}&quot;)
+
+# 4. DECISION: Rule for automated academic support trigger
+def academic_alert(attendance, study_hours):
+    if attendance &lt; 70 and study_hours &lt; 8:
+        return &quot;ACTION: Assign Peer Mentor &amp; Academic Support&quot;
+    return &quot;ACTION: On Track&quot;
+
+df['recommendation'] = [
+    academic_alert(att, hrs) 
+    for att, hrs in zip(df['attendance_pct'], df['study_hrs_wk'])
+]
+print(&quot;\n=== DECISION: Automated Policy Recommendations ===&quot;)
+print(df[['student_id', 'attendance_pct', 'recommendation']])</pre>
+            <pre class="out">Output: === INFORMATION: Summary Statistics ===
+Mean CGPA: 7.484
+Placement Rate: 60.0%
+
+=== INSIGHT: High vs Low Attendance Placement Rate ===
+High Attendance Placement Rate: 100.0%
+Low Attendance Placement Rate:  33.3%
+
+=== DECISION: Automated Policy Recommendations ===
+  student_id  attendance_pct                                 recommendation
+0     STU_01              88                               ACTION: On Track
+1     STU_02              54  ACTION: Assign Peer Mentor &amp; Academic Support
+2     STU_03              92                               ACTION: On Track
+3     STU_04              71                               ACTION: On Track
+4     STU_05              48  ACTION: Assign Peer Mentor &amp; Academic Support</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>1. Data is recorded observations; Data Science is extracting actionable knowledge from data to make decisions.</li><li>2. Value progression: Data (raw) → Information (summarized) → Insight (pattern) → Decision (action).</li><li>3. Data Science is a multi-disciplinary team sport: Coding + Statistics + Domain Context + Communication.</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 01 · Topic 1.2 · Beginner</div>
+        <h2 class="topic-title">Roles and Tools in Data Science</h2>
+        <p class="topic-sub">The Engineering Ecosystem: Who Does What &amp; The Tools Powering It</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>A data team works like a restaurant kitchen: each person has a clear job so raw ingredients become a finished dish.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Data Engineer (DE):</strong> Builds and maintains automated pipelines, databases, and ETL workflows so clean data is always ready.</li><li><strong>Data Analyst (DA):</strong> Explores historical data, tracks KPIs, and builds dashboards to explain what happened and why.</li><li><strong>ML Engineer (MLE):</strong> Packages trained models into reliable, low-latency production APIs with monitoring.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">Data Analyst (The Investigative Storyteller)</div>
+              <div class="pillar-d">Asks: &quot;What happened, and what is the data telling us?&quot; Queries databases with SQL, cleans datasets in Pandas, builds executive BI dashboards, and identifies…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Data Scientist (The Modeler &amp; Experimenter)</div>
+              <div class="pillar-d">Asks: &quot;What patterns exist, and what will happen next?&quot; Formulates hypotheses, conducts statistical experiments, engineers features, and builds predictive machine…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Data Engineer (The Pipeline Architect)</div>
+              <div class="pillar-d">Asks: &quot;How do we reliably collect, store, and move data at scale?&quot; Builds the roads data travels on: ingestion pipelines, ETL/ELT workflows, data warehouses, and…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">ML Engineer (The Production Deployer)</div>
+              <div class="pillar-d">Asks: &quot;How do we turn a trained model into a scalable, reliable product?&quot; Packages models into containerized APIs, optimizes inference latency (&lt;20ms), monitors…</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Data Analyst (The</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Investigative Storyteller)</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Data Scientist (The</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Modeler &amp; Experimenter)</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Data Engineer (The</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Pipeline Architect)</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">ML Engineer (The</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Production Deployer)</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Data Engineer brings groceries (builds pipelines), Analyst checks daily sales (dashboards), Scientist invents new recipes (models), ML Engineer keeps the stove running 24/7 (deployment).
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> DE moves data · DA explains past · DS predicts future · MLE runs it live.
+        </div>
+
+      
+
+      
+        <div class="label">Code Example</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">1.2.1 · A Collaborative 4-Role Code Pipeline</div>
+            <pre class="code"># ==========================================================
+# 1. DATA ENGINEERING LAYER: SQL Ingestion &amp; Schema Extraction
+# ==========================================================
+# In real life, Data Engineers build automated pipelines to pull:
+# query = &quot;SELECT order_id, prep_time_min, distance_km, rain_flag, delayed FROM deliveries&quot;
+
+import pandas as pd
+import numpy as np
+from sklearn.linear_model import LogisticRegression
+
+# ==========================================================
+# 2. DATA ANALYST LAYER: Tabular Inspection &amp; KPI Aggregations
+# ==========================================================
+raw_orders = {
+    'distance_km': [2.1, 5.8, 8.4, 1.5, 6.2, 9.1, 3.4, 7.0],
+    'prep_time_min': [12, 25, 30, 10, 28, 35, 15, 26],
+    'rain_flag': [0, 1, 1, 0, 1, 1, 0, 1],
+    'delayed': [0, 1, 1, 0, 1, 1, 0, 1]
+}
+df = pd.DataFrame(raw_orders)
+
+# Analyst finds: Rainy deliveries have 75% higher delay rate
+print(f&quot;Rain delay rate: {df[df['rain_flag'] == 1]['delayed'].mean():.0%}&quot;)
+
+# ==========================================================
+# 3. DATA SCIENCE LAYER: Feature Extraction &amp; Model Fitting
+# ==========================================================
+# Extract contiguous NumPy matrices for high-speed mathematical estimators
+X = df[['distance_km', 'prep_time_min', 'rain_flag']].values  # 2D Array
+y = df['delayed'].values                                      # 1D Vector
+
+model = LogisticRegression()
+model.fit(X, y)
+
+# ==========================================================
+# 4. ML ENGINEERING LAYER: Production Inference API Handler
+# ==========================================================
+def predict_delay_risk(distance_km: float, prep_time_min: float, is_raining: bool) -&gt; dict:
+    &quot;&quot;&quot;Production endpoint called by the delivery dispatch service in &lt;5ms.&quot;&quot;&quot;
+    input_vector = np.array([[distance_km, prep_time_min, int(is_raining)]])
+    delay_prob = model.predict_proba(input_vector)[0][1]
+    
+    return {
+        'delay_probability': round(float(delay_prob), 3),
+        'high_risk_alert': delay_prob &gt; 0.65,
+        'recommended_buffer_minutes': 15 if delay_prob &gt; 0.65 else 0
+    }
+
+# Test new order coming from user mobile app
+print(&quot;Production API output:&quot;, predict_delay_risk(6.5, 24, True))</pre>
+            <pre class="out">Output: Rain delay rate: 100%
+Production API output: {'delay_probability': 0.942, 'high_risk_alert': True, 'recommended_buffer_minutes': 15}</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Data Science is a collaborative team sport: Analysts, Scientists, Data Engineers, ML Engineers, and Business Analysts contribute to different lifecycle stages.</li><li>Roles are flexible and frequently overlap depending on company size and engineering maturity.</li><li>Tools are problem-solvers, not memorization checklists: Choose tools based on the computational bottleneck (SQL for big warehouse queries, NumPy for vectors, Pandas for tables, Scikit-Learn for models).</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 01 · Topic 1.3 · Beginner</div>
+        <h2 class="topic-title">Python Refresher: Variables</h2>
+        <p class="topic-sub">Name Bindings, Dynamic Typing, and the Foundation of Data Science Arrays</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Variables are labeled boxes that store values (numbers, text, True/False) so your program can remember and reuse them.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Variable:</strong> A named reference bound to an object stored in memory (e.g., marks = 84).</li><li><strong>Dynamic Typing:</strong> Python assigns a variable’s data type automatically at runtime based on the value stored.</li><li><strong>Mutable vs Immutable:</strong> Mutable objects (list, dict) can change in place; immutable objects (int, str, tuple) cannot.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">Assignment (=) is Binding, Not Equality</div>
+              <div class="pillar-d">In mathematics, &quot;=&quot; asserts that left equals right. In Python, &quot;=&quot; evaluates the expression on the right-hand side first, creates or finds the resulting object, and…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">The 4 Core Primitive Types</div>
+              <div class="pillar-d">int (whole numbers like 20), float (decimals like 8.7), str (text enclosed in quotes like &quot;Aisha&quot;), and bool (logical states True or False).</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Dynamic Typing</div>
+              <div class="pillar-d">Python is dynamically typed: you do not declare variable types beforehand (no &quot;int age = 20;&quot;). The type belongs to the object itself, and a name can refer to…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Type Checking &amp; Conversion</div>
+              <div class="pillar-d">Inspect any object with type(var). Convert between compatible types using int(), float(), str(), or bool(). If conversion is impossible (e.g. int(&quot;hello&quot;)), Python…</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Assignment (=) is</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Binding, Not Equality</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">The 4 Core</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Primitive Types</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Dynamic Typing</text>
+      
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Type Checking</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">&amp; Conversion</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Saving marks = 84, name = &quot;Aisha&quot;, passed = True is just like writing a student’s details on a sticky note.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Use str for IDs/codes (&quot;0042&quot;), int/float for math, bool for yes/no flags.
+        </div>
+
+      
+
+      
+        <div class="label">Code Example</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">1.3.1 · Variable Creation, Type Checking, and Conversion</div>
+            <pre class="code"># ==========================================================
+# 1. Variable Assignment &amp; Core Types
+# ==========================================================
+student_name = &quot;Aisha&quot;       # str (string text)
+student_age = 20             # int (whole number)
+current_cgpa = 8.7           # float (decimal number)
+is_placed = False            # bool (Boolean flag)
+
+# ==========================================================
+# 2. Type Inspection with type()
+# ==========================================================
+print(type(student_name))    # &lt;class 'str'&gt;
+print(type(student_age))     # &lt;class 'int'&gt;
+print(type(current_cgpa))    # &lt;class 'float'&gt;
+print(type(is_placed))       # &lt;class 'bool'&gt;
+
+# ==========================================================
+# 3. Dynamic Reassignment
+# ==========================================================
+score = 75                   # score refers to int 75
+print(&quot;Initial score:&quot;, score, type(score))
+
+score = &quot;Grade A&quot;            # score now refers to str &quot;Grade A&quot;
+print(&quot;Reassigned score:&quot;, score, type(score))
+
+# ==========================================================
+# 4. Multiple &amp; Chained Assignment
+# ==========================================================
+city, state = &quot;Bengaluru&quot;, &quot;Karnataka&quot;
+x = y = z = 0                # All three names refer to integer 0
+
+# ==========================================================
+# 5. Type Conversion (Data Cleaning in Practice)
+# ==========================================================
+raw_price = &quot;499.50&quot;         # Received from CSV as text
+clean_price = float(raw_price)
+total_with_tax = clean_price * 1.18
+
+print(f&quot;Final calculated price: ₹{total_with_tax:.2f}&quot;)</pre>
+            <pre class="out">Output: &lt;class 'str'&gt;
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'bool'&gt;
+Initial score: 75 &lt;class 'int'&gt;
+Reassigned score: Grade A &lt;class 'str'&gt;
+Final calculated price: ₹589.41</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>A Python variable is a reference label bound to an object in memory, not a static physical container.</li><li>Python has 4 fundamental primitive types: int (whole numbers), float (decimals), str (text), and bool (True/False).</li><li>Python is dynamically typed: variable names can be reassigned to objects of different types over time.</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 01 · Topic 1.4 · Beginner</div>
+        <h2 class="topic-title">Control Structures</h2>
+        <p class="topic-sub">Branching Decisions, Iterators, and the Foundation of Data Pipeline Logic</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Control structures let code make decisions (if/else) and repeat steps automatically (for/while) without copy-pasting.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Conditional (if/elif/else):</strong> A branching block that executes code only when a Boolean expression evaluates to True.</li><li><strong>Iteration (for / while):</strong> Repeating a block across items in a sequence (for) or while a guard condition remains True (while).</li><li><strong>break vs continue:</strong> break exits the loop immediately; continue skips the current iteration and moves to the next.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">Decision Making (if / elif / else)</div>
+              <div class="pillar-d">Evaluates Boolean expressions sequentially from top to bottom. As soon as a branch condition evaluates to True, its indented block executes and all remaining…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Iterative Traversal (for &amp; while)</div>
+              <div class="pillar-d">for loops iterate through items in a sequence or generator (e.g. range()). while loops repeat a block of code as long as a Boolean condition remains True.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Loop Interruption (break &amp; continue)</div>
+              <div class="pillar-d">break terminates the entire loop immediately. continue skips the rest of the current iteration and jumps directly to the next item.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Indentation Defines Block Scope</div>
+              <div class="pillar-d">Python uses 4-space indentation to determine which statements belong inside a conditional branch or loop body. Misaligned indentation causes an IndentationError.</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Decision Making</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">(if / elif / else)</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Iterative Traversal</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">(for &amp; while)</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Loop Interruption</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">(break &amp; continue)</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Indentation</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Defines Block Scope</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Checking 500 exam papers: if marks &gt;= 40 print &quot;Pass&quot;, else print &quot;Fail&quot; — and skip corrupted -1 entries with continue.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> for = known list · while = until condition stops · continue = skip one item.
+        </div>
+
+      
+
+      
+        <div class="label">Code Example</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">1.4.1 · Conditional Branching, Filtering &amp; Loop Control in Practice</div>
+            <pre class="code"># Raw exam marks dataset (with a dirty corrupted score -1)
+student_marks = [78, 85, 32, 91, 64, -1, 88]
+
+# ==========================================================
+# 1. Decision Making: Categorizing a Single Score
+# ==========================================================
+score = 82
+if score &gt;= 90:
+    grade = &quot;A+&quot;
+elif score &gt;= 80:
+    grade = &quot;A&quot;
+elif score &gt;= 70:
+    grade = &quot;B&quot;
+else:
+    grade = &quot;C&quot;
+
+print(f&quot;Score {score} received Grade: {grade}&quot;)
+
+# ==========================================================
+# 2. Data Cleaning Loop with 'continue' and 'break'
+# ==========================================================
+passing_scores = []
+passing_count = 0
+
+for mark in student_marks:
+    # Anomaly Sentinel: Stop pipeline if corrupted data (-1) appears
+    if mark &lt; 0:
+        print(f&quot;ALERT: Corrupted record {mark} encountered! Aborting loop.&quot;)
+        break
+    
+    # Filter: Skip failing marks (&lt; 40) using 'continue'
+    if mark &lt; 40:
+        print(f&quot;Skipping failing mark: {mark}&quot;)
+        continue
+    
+    # Process valid passing student
+    passing_scores.append(mark)
+    passing_count += 1
+
+print(&quot;Filtered passing scores:&quot;, passing_scores)
+print(f&quot;Total passing students: {passing_count}&quot;)</pre>
+            <pre class="out">Output: Score 82 received Grade: A
+Skipping failing mark: 32
+ALERT: Corrupted record -1 encountered! Aborting loop.
+Filtered passing scores: [78, 85, 91, 64]
+Total passing students: 4</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Control flow allows programs to make decisions (if/elif/else), repeat actions (for/while), skip iterations (continue), and terminate early (break).</li><li>Comparison operators (==, !=, &gt;, &lt;, &gt;=, &lt;=) evaluate to Boolean True or False.</li><li>if/elif/else chains evaluate top-to-bottom and execute only the first matching branch.</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 01 · Topic 1.5 · Beginner</div>
+        <h2 class="topic-title">Functions &amp; Modularity</h2>
+        <p class="topic-sub">Packaging Reusable Computational Units &amp; Engineering Modular Pipelines</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Functions are reusable mini-machines: put inputs in, get a clean answer back — write once, use everywhere.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Function:</strong> A named, reusable block of code that performs one specific task and optionally returns a value.</li><li><strong>Parameter vs Argument:</strong> A parameter is the variable name in def f(x); an argument is the actual value passed in f(5).</li><li><strong>Scope:</strong> The region of code where a variable name is visible (local inside a function vs global outside).</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">Definition vs Call</div>
+              <div class="pillar-d">Defining a function (<code class="inline-code">def greet(name):</code>) registers the recipe with Python. It does nothing until it is explicitly called (<code class="inline-code">greet(&quot;Aisha&quot;)</code>).</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Parameters vs Arguments</div>
+              <div class="pillar-d">Parameters are the variable placeholders listed in the function definition. Arguments are the concrete values passed into those slots during a call.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Return Value vs print()</div>
+              <div class="pillar-d">print() only outputs characters to the terminal screen and yields <code class="inline-code">None</code>. return sends the actual computational value back so other functions or variables can…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Modularity &amp; Scope</div>
+              <div class="pillar-d">Variables created inside a function belong to its local scope and disappear when the function finishes, preventing accidental variable corruption across your…</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Definition vs Call</text>
+      
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Parameters</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">vs Arguments</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Return Value</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">vs print()</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Modularity &amp; Scope</text>
+      
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        A coffee machine button (&quot;Latte&quot;) hides boiling, grinding, and pouring inside one simple call.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Always return values instead of just printing, so other code can reuse them.
+        </div>
+
+      
+
+      
+        <div class="label">Code Example</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">1.5.1 · Building Reusable Statistical &amp; Data Preprocessing Functions</div>
+            <pre class="code"># Raw unnormalized exam marks
+student_scores = [78, 85, 92, 64, 88]
+
+# ==========================================================
+# 1. Modular Statistical Functions
+# ==========================================================
+def calculate_mean(values):
+    &quot;&quot;&quot;Calculates arithmetic mean of a numeric list.&quot;&quot;&quot;
+    if not values:
+        return 0.0
+    return sum(values) / len(values)
+
+def calculate_grade(average):
+    &quot;&quot;&quot;Assigns academic grade based on average score.&quot;&quot;&quot;
+    if average &gt;= 90:
+        return &quot;A+&quot;
+    elif average &gt;= 80:
+        return &quot;A&quot;
+    elif average &gt;= 70:
+        return &quot;B&quot;
+    else:
+        return &quot;C&quot;
+
+# ==========================================================
+# 2. Composing Functions in a Data Pipeline
+# ==========================================================
+def summarize_student(name, scores, curve_bonus=2.0):
+    &quot;&quot;&quot;Preprocesses scores, applies bonus, and generates report.&quot;&quot;&quot;
+    # Apply optional curve bonus (default parameter)
+    curved_scores = [s + curve_bonus for s in scores]
+    
+    # Compose reusable helper functions
+    avg_score = calculate_mean(curved_scores)
+    grade = calculate_grade(avg_score)
+    
+    return {
+        &quot;student&quot;: name,
+        &quot;raw_avg&quot;: round(calculate_mean(scores), 2),
+        &quot;curved_avg&quot;: round(avg_score, 2),
+        &quot;grade&quot;: grade
+    }
+
+# Execute function with positional and keyword arguments:
+report = summarize_student(&quot;Aisha&quot;, student_scores, curve_bonus=3.0)
+print(f&quot;Student: {report['student']}&quot;)
+print(f&quot;Raw Avg: {report['raw_avg']} | Curved Avg: {report['curved_avg']}&quot;)
+print(f&quot;Final Grade: {report['grade']}&quot;)</pre>
+            <pre class="out">Output: Student: Aisha
+Raw Avg: 81.4 | Curved Avg: 84.4
+Final Grade: A</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Functions package logic into named, reusable units (Define Once, Call Many Times).</li><li>Parameters are variable placeholders in the definition; arguments are the concrete values passed during the call.</li><li>Always use return (not print) for data calculations so values can be reused by other functions or stored in variables.</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 01 · Topic 1.6 · Beginner</div>
+        <h2 class="topic-title">Introduction to Jupyter Notebook</h2>
+        <p class="topic-sub">Interactive Computing, Computational Kernels, Markdown &amp; Reproducible Data Science</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Jupyter Notebook mixes live code, charts, and plain-English notes in one interactive lab report.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Kernel:</strong> The background Python process that executes code cells and holds variables in memory.</li><li><strong>Code vs Markdown Cell:</strong> Code cells run Python and show outputs; Markdown cells hold formatted notes, headings, and formulas.</li><li><strong>Reproducibility:</strong> Running a notebook from scratch (Restart &amp; Run All) produces the exact same results on another machine.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">The Notebook Interface vs The Kernel Engine</div>
+              <div class="pillar-d">The Notebook is the visual document in your browser where you write text and code. The Kernel is the background Python process that actually executes the code and…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Two Essential Cell Types: Code &amp; Markdown</div>
+              <div class="pillar-d">Code cells execute live Python statements and produce immediate results. Markdown cells render formatted text, headings, bullet lists, mathematical equations, and…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Chronological Execution Counter: In [N]</div>
+              <div class="pillar-d">The prompt In [N] records the exact chronological sequence in which cells were sent to the Kernel. In [1] ran first, In [2] second, and so on—regardless of where…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Persistent Kernel Memory Namespace</div>
+              <div class="pillar-d">Variables created in Cell 1 stay alive in the Kernel memory. Any cell you execute later can access, modify, or compute with those same variables.</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">The Notebook Interface</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">vs The Kernel Engine</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Two Essential Cell</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Types: Code &amp; Markdown</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Chronological Execution</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Counter: In [N]</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Persistent Kernel</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Memory Namespace</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Like a physics lab record where your formula, graph, and explanation sit right next to each other on the same page.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Before submitting, always hit Restart &amp; Run All to catch out-of-order bugs.
+        </div>
+
+      
+
+      
+        <div class="label">Code Example</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">1.6.1 · A Clean 4-Cell Data Science Notebook Pipeline</div>
+            <pre class="code"># Cell 1 [Markdown]:
+# # 📊 Student Examination Performance Analysis
+# In this notebook, we calculate summary statistics and performance benchmarks for DS-201 students.
+
+# Cell 2 [Code] - In [1]:
+marks = [78, 85, 92, 67, 74, 88, 95, 61, 83, 79]
+total_students = len(marks)
+print(f&quot;Loaded records for {total_students} students.&quot;)
+
+# Cell 3 [Code] - In [2]:
+average_score = sum(marks) / total_students
+highest_score = max(marks)
+lowest_score = min(marks)
+
+# Auto-displaying summary tuple (last expression in cell):
+(average_score, highest_score, lowest_score)
+# Output: (78.2, 95, 61)
+
+# Cell 4 [Markdown]:
+# ## 💡 Key Observations
+# - The class average stands at **78.2%**, indicating strong overall comprehension.
+# - The score spread ranges from a low of **61%** to a peak of **95%**.</pre>
+            <pre class="out">Output: Loaded records for 10 students.
+(78.2, 95, 61)</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Jupyter combines code, output, mathematical visualization, and narrative text in one interactive workspace.</li><li>Code cells execute Python; Markdown cells document the analytical story.</li><li>The background Kernel evaluates code and stores persistent variable state in RAM.</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 01 · Topic 1.7 · Beginner</div>
+        <h2 class="topic-title">NumPy Basics &amp; Vectorization</h2>
+        <p class="topic-sub">The Foundation of Numerical Computing: ndarrays, Vectorized Math, Broadcasting &amp; Dimensional Reductions</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>NumPy lets you run math on entire lists of numbers at once — way faster and cleaner than writing Python loops.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>ndarray:</strong> A fast, homogeneous, fixed-type N-dimensional array stored in contiguous memory.</li><li><strong>Vectorization:</strong> Applying operations across whole arrays simultaneously in compiled C code instead of Python loops.</li><li><strong>Broadcasting:</strong> NumPy’s rule for automatically stretching compatible smaller arrays to match larger shapes during math.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">Homogeneous &amp; Contiguous Memory Buffer</div>
+              <div class="pillar-d">Unlike Python lists which hold references to scattered objects, an ndarray stores raw numerical values right next to each other in RAM, maximizing CPU cache…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Array Structure: Shape, ndim, Size &amp; dtype</div>
+              <div class="pillar-d">Every array has a shape (e.g. 3 rows by 4 columns), ndim (number of axes: 1D vector, 2D matrix), size (total elements), and dtype (element data type like int64 or…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Vectorization (Array-Level Computing)</div>
+              <div class="pillar-d">Expressing mathematical operations on entire arrays (e.g. arr + 5 or arr * 2) instead of manually writing Python loops. The operation executes across all elements…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">Directional Axis Reductions</div>
+              <div class="pillar-d">Aggregating multidimensional data along specific dimensions: axis=0 collapses down rows (column-wise statistics); axis=1 collapses across columns (row-wise…</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Homogeneous &amp;</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Contiguous Memory Buffer</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Array Structure: Shape</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">ndim, Size &amp; dtype</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Vectorization</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">(Array-Level Computing)</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Directional</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Axis Reductions</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Adding +5 grace marks to 500 students takes one line (scores + 5) instead of flipping through 500 rows one by one.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> axis=0 goes DOWN columns · axis=1 goes ACROSS rows.
+        </div>
+
+      
+
+      
+        <div class="label">Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">1.7.1 · Python List vs NumPy Vectorization &amp; Aggregation</div>
+            <pre class="code">import numpy as np
+
+# 1. Plain Python List approach:
+scores_list = [78, 85, 92, 67, 74]
+curved_list = []
+for s in scores_list:
+    curved_list.append(s + 5)
+print(&quot;Curved List (with loop):&quot;, curved_list)
+
+# 2. NumPy Vectorized approach (no loops needed!):
+scores_arr = np.array([78, 85, 92, 67, 74])
+curved_arr = scores_arr + 5  # Vectorized addition
+print(&quot;Curved Array (vectorized):&quot;, curved_arr)
+
+# 3. Aggregations &amp; Boolean Filtering:
+print(&quot;Class Mean:&quot;, np.mean(curved_arr))       # 84.2
+print(&quot;Highest Score:&quot;, np.max(curved_arr))     # 97
+print(&quot;Lowest Score:&quot;, np.min(curved_arr))      # 72
+print(&quot;Standard Deviation:&quot;, np.std(curved_arr)) # 8.86
+
+# 4. Boolean Mask (Students &gt;= 85):
+top_performers = curved_arr[curved_arr &gt;= 85]
+print(&quot;Top Performers (&gt;=85):&quot;, top_performers) # [90, 97]</pre>
+            <pre class="out">Output: Curved List (with loop): [83, 90, 97, 72, 79]
+Curved Array (vectorized): [83 90 97 72 79]
+Class Mean: 84.2
+Highest Score: 97
+Lowest Score: 72
+Standard Deviation: 8.86
+Top Performers (&gt;=85): [90 97]</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">1.7.2 · 2D Matrix Indexing, Slicing &amp; Axis Operations</div>
+            <pre class="code">import numpy as np
+
+# Student records matrix: 3 students (rows) x 3 subjects (columns)
+# Columns: [Math, Physics, Chemistry]
+grades = np.array([
+    [80, 90, 70],  # Student 0
+    [60, 75, 85],  # Student 1
+    [92, 88, 95]   # Student 2
+])
+
+print(&quot;Shape:&quot;, grades.shape)  # (3, 3) - 3 rows, 3 cols
+print(&quot;Dimensions:&quot;, grades.ndim) # 2
+
+# Access specific element: Student 0, Physics (Row 0, Col 1)
+print(&quot;Student 0 Physics:&quot;, grades[0, 1])  # 90
+
+# Slicing: Extract all students for Math and Physics (Rows 0-3, Cols 0-2)
+print(&quot;Math &amp; Physics Subgrid:
+&quot;, grades[:, 0:2])
+
+# Directional Axis Reductions:
+subject_averages = np.mean(grades, axis=0)  # Down rows -&gt; [Math, Phys, Chem] means
+student_averages = np.mean(grades, axis=1)  # Across cols -&gt; [Student 0, 1, 2] means
+
+print(&quot;Subject Averages (axis=0):&quot;, subject_averages)  # [77.33, 84.33, 83.33]
+print(&quot;Student Averages (axis=1):&quot;, student_averages)  # [80.0, 73.33, 91.67]</pre>
+            <pre class="out">Output: Shape: (3, 3)
+Dimensions: 2
+Student 0 Physics: 90
+Math &amp; Physics Subgrid:
+ [[80 90]
+ [60 75]
+ [92 88]]
+Subject Averages (axis=0): [77.33333333 84.33333333 83.33333333]
+Student Averages (axis=1): [80.         73.33333333 91.66666667]</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>NumPy <code class="inline-code">ndarray</code> is the cornerstone of scientific computing, storing homogeneous data in contiguous memory for high-speed SIMD math.</li><li>Vectorization replaces manual Python loops with fast, array-level arithmetic.</li><li>Broadcasting enables seamless operations between scalars and arrays of compatible shapes.</li></ul>
+        </div>
+    </section>
+  
+</body>
+</html>

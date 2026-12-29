@@ -27,7 +27,7 @@ import { ThemeToggle } from './ThemeToggle';
 
 export function Navbar() {
   const [isSideNavExpanded, setIsSideNavExpanded] = useState(false);
-  const [comingSoonModal, setComingSoonModal] = useState<{ isOpen: boolean; title: string; desc: string }>({
+  const [infoModal, setInfoModal] = useState<{ isOpen: boolean; title: string; desc: string }>({
     isOpen: false,
     title: '',
     desc: '',
@@ -36,8 +36,8 @@ export function Navbar() {
   const pathname = usePathname();
   const { completedCount, totalCount, overallProgress } = useCourseProgress();
 
-  const handleOpenUnavailable = (title: string, desc: string) => {
-    setComingSoonModal({
+  const handleOpenInfo = (title: string, desc: string) => {
+    setInfoModal({
       isOpen: true,
       title,
       desc,
@@ -78,8 +78,8 @@ export function Navbar() {
           <Link href="/" passHref legacyBehavior>
             <HeaderMenuItem isActive={pathname === '/'}>Dashboard</HeaderMenuItem>
           </Link>
-          <HeaderMenuItem href="#modules">Modules</HeaderMenuItem>
-          <HeaderMenuItem href="#journey">Learning Journey</HeaderMenuItem>
+          <HeaderMenuItem href="/#modules">Modules</HeaderMenuItem>
+          <HeaderMenuItem href="/#journey">Learning Journey</HeaderMenuItem>
           <Link href="/question-bank" passHref legacyBehavior>
             <HeaderMenuItem href="/question-bank">
               Question Bank
@@ -88,21 +88,22 @@ export function Navbar() {
               </Tag>
             </HeaderMenuItem>
           </Link>
-          <HeaderMenuItem
-            href="#quick-access"
-            onClick={(e) => {
-              e.preventDefault();
-              handleOpenUnavailable(
-                'Quiz Arena',
-                'The Quiz Arena features adaptive timed quizzes with step-by-step mathematical reasoning. Unlocking in Phase 2.'
-              );
-            }}
-          >
-            Quiz Arena
-            <Tag type="cool-gray" size="sm" style={{ marginLeft: '6px', fontSize: '0.65rem' }}>
-              Soon
-            </Tag>
-          </HeaderMenuItem>
+          <Link href="/quiz-arena" passHref legacyBehavior>
+            <HeaderMenuItem href="/quiz-arena" isActive={pathname === '/quiz-arena'}>
+              Quiz Arena
+              <Tag type="cyan" size="sm" style={{ marginLeft: '6px', fontSize: '0.65rem' }}>
+                Live
+              </Tag>
+            </HeaderMenuItem>
+          </Link>
+          <Link href="/real-world-tasks" passHref legacyBehavior>
+            <HeaderMenuItem href="/real-world-tasks" isActive={pathname === '/real-world-tasks'}>
+              Real-World Tasks
+              <Tag type="cyan" size="sm" style={{ marginLeft: '6px', fontSize: '0.65rem' }}>
+                Live
+              </Tag>
+            </HeaderMenuItem>
+          </Link>
           <Link href="/ask-di" passHref legacyBehavior>
             <HeaderMenuItem href="/ask-di" isActive={pathname === '/ask-di'}>
               Ask DI
@@ -152,7 +153,7 @@ export function Navbar() {
             aria-label="Platform Info"
             tooltipAlignment="end"
             onClick={() =>
-              handleOpenUnavailable(
+              handleOpenInfo(
                 'About DI Notes (by NayakLabs)',
                 'DI Notes is a next-generation interactive learning laboratory engineered by NayakLabs for 2nd-year engineering students. Bridging mathematical models, interactive visualizers, and production Python code.'
               )
@@ -193,13 +194,13 @@ export function Navbar() {
               </SideNavLink>
             </Link>
             <SideNavLink
-              href="#modules"
+              href="/#modules"
               onClick={() => setIsSideNavExpanded(false)}
             >
               Modules (5)
             </SideNavLink>
             <SideNavLink
-              href="#journey"
+              href="/#journey"
               onClick={() => setIsSideNavExpanded(false)}
             >
               Learning Journey
@@ -212,15 +213,24 @@ export function Navbar() {
                 Question Bank (Units 1-5)
               </SideNavLink>
             </Link>
-            <SideNavLink
-              href="#quick-access"
-              onClick={() => {
-                setIsSideNavExpanded(false);
-                handleOpenUnavailable('Quiz Arena', 'Unlocking in Phase 2.');
-              }}
-            >
-              Quiz Arena
-            </SideNavLink>
+            <Link href="/quiz-arena" passHref legacyBehavior>
+              <SideNavLink
+                href="/quiz-arena"
+                isActive={pathname === '/quiz-arena'}
+                onClick={() => setIsSideNavExpanded(false)}
+              >
+                Quiz Arena
+              </SideNavLink>
+            </Link>
+            <Link href="/real-world-tasks" passHref legacyBehavior>
+              <SideNavLink
+                href="/real-world-tasks"
+                isActive={pathname === '/real-world-tasks'}
+                onClick={() => setIsSideNavExpanded(false)}
+              >
+                Real-World Tasks
+              </SideNavLink>
+            </Link>
             <Link href="/ask-di" passHref legacyBehavior>
               <SideNavLink
                 href="/ask-di"
@@ -236,16 +246,16 @@ export function Navbar() {
 
       {/* Feature Notification Modal */}
       <Modal
-        open={comingSoonModal.isOpen}
-        modalHeading={comingSoonModal.title}
+        open={infoModal.isOpen}
+        modalHeading={infoModal.title}
         primaryButtonText="Got it"
-        onRequestClose={() => setComingSoonModal({ isOpen: false, title: '', desc: '' })}
-        onRequestSubmit={() => setComingSoonModal({ isOpen: false, title: '', desc: '' })}
+        onRequestClose={() => setInfoModal({ isOpen: false, title: '', desc: '' })}
+        onRequestSubmit={() => setInfoModal({ isOpen: false, title: '', desc: '' })}
         size="sm"
         passiveModal={false}
       >
         <p style={{ marginTop: '1rem', color: 'var(--ds-text-secondary)', lineHeight: 1.6 }}>
-          {comingSoonModal.desc}
+          {infoModal.desc}
         </p>
       </Modal>
     </>

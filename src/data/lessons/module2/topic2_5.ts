@@ -24,30 +24,21 @@ export const topic2_5: LessonContent = {
     'Contextual Treatment',
   ],
   objectives: [
-    'Explain what an outlier is and understand that an outlier is NOT automatically a data-entry error.',
-    'Explain why outliers matter in Data Science: their impact on the mean, variance, regression models, and visualizations.',
-    'Recognize potential outliers visually using scatter plots, histograms, and box plots.',
-    'Compute and interpret the Five-Number Summary: Minimum, Q1 (25th percentile), Median (50th percentile), Q3 (75th percentile), and Maximum.',
-    'Calculate the Interquartile Range (IQR = Q3 - Q1) and explain how it represents the spread of the middle 50% of the data.',
-    'Apply the 1.5 × IQR rule to compute Lower Fences (Q1 - 1.5 × IQR) and Upper Fences (Q3 + 1.5 × IQR) to flag potential outliers.',
-    'Implement IQR outlier detection programmatically using Pandas quantile() methods.',
-    'Understand the conceptual intuition of the Z-Score (z = (x - μ) / σ) and compare its properties and assumptions with the IQR method.',
-    'Explain why the mean and standard deviation are sensitive to extreme values while the median and IQR remain robust.',
-    'Distinguish between univariate outliers (unusual on a single dimension) and multivariate outliers (unusual combinations across dimensions).',
-    'Understand why context is the decisive factor in determining whether an unusual value is a corrupted error or a critical breakthrough signal.',
-    'Master the 5 core outlier treatment strategies: Keep (preserve valid events), Correct (fix verified errors), Remove (filter invalid records), Cap/Winsorize (clip extreme bounds), and Transform (log/power).',
-    'Apply the 9-step Outlier Investigation Checklist before modifying any dataset.',
-    'Conduct post-treatment validation to ensure distributions, record counts, and data integrity remain sound.',
-    'Prepare for downstream Data Formatting & Normalization in Topic 2.6.',
+    'Define outliers as investigation signals, not automatic errors; know six origins.',
+    'Compute the five-number summary and IQR = Q3 − Q1 (middle-50% spread).',
+    'Flag with Tukey fences Q1 − 1.5·IQR and Q3 + 1.5·IQR via quantile().',
+    'Compute z = (x − μ)/σ; explain masking and IQR\'s robustness advantage.',
+    'Separate univariate vs multivariate outliers; let context decide error vs signal.',
+    'Apply keep / correct / remove / cap / transform, then validate the result.',
   ],
   hook: {
     title: 'The Exam Score of 3: Terrible Mistake or Tragic Reality?',
     story:
-      'Imagine you are auditing final semester marks for 1,000 engineering students in Computer Science. Almost everyone scored between 72 and 81 marks. Suddenly, your terminal prints two anomalous numbers: Student 48 scored 95, and Student 82 scored 3. If an automated script rigidly flags anything outside the average and deletes it, both students are wiped from the database. But what if Student 48 is a competitive programming prodigy who legitimately aced every question? And what if Student 82 suffered an acute asthma attack 10 minutes into the exam and handed in an incomplete paper with 3 marks? In Topic 2.4, you learned how to handle missing data when a cell is empty. In this topic, we confront values that ARE present—but look wildly different from everything around them. An outlier is a signal to investigate, not an instruction to delete.',
+      'Auditing 1,000 engineering students\' marks, almost everyone sits between 72 and 81 — then two values jump out: 95 and 3. A script that deletes anything unusual wipes both students. But 95 may be a programming prodigy who aced the paper, and 3 a student who had an asthma attack ten minutes in. An outlier is a signal to investigate, not an instruction to delete.',
     analogy:
-      'Think of an outlier like a smoke detector blaring in a building. If the sensor went off because someone burned toast in the kitchen, the alarm is technically noise for the fire department. But if the detector went off because the electrical room is in flames, that extreme reading is the single most valuable data point in the entire city. Deleting the outlier without looking out the window is like pulling the batteries out of the smoke detector so you can sleep in peace while the building burns.',
+      'An outlier is a smoke detector blaring. Burnt toast means noise; an electrical-room fire means that extreme reading is the most valuable data point in the building. Deleting outliers unexamined is pulling out the detector\'s batteries to sleep while it burns.',
     realWorldImpact:
-      'In credit card fraud detection, 99.9% of transactions are mundane coffee purchases of ₹250. An anomalous purchase of ₹4,50,000 in jewelry at 3:00 AM in Dubai is an extreme outlier—and that outlier is the multi-million-dollar fraud alert banks spend billions trying to catch. In contrast, in astronomy, NASA sensors mistakenly discarded early atmospheric ozone depletion data because computer algorithms automatically classified extreme ozone holes as "impossible measurement errors". Ignoring or blindly deleting outliers can blind an entire scientific discipline.',
+      'A ₹4,50,000 jewellery purchase at 3 AM in Dubai, among ₹250 coffees, is the fraud alert banks pay billions to catch — while NASA once discarded real ozone-hole data as "impossible errors".',
   },
   coreConcept: {
     headline: 'The Outlier Lifecycle: Detect, Measure, Investigate, Treat & Validate',
@@ -80,7 +71,7 @@ export const topic2_5: LessonContent = {
   technicalExplanation: {
     title: 'The Theory, Detection, and Strategic Treatment of Outliers in Data Science',
     deepDive:
-      'The foundational mental model of outlier detection and treatment follows an unbroken diagnostic workflow:\n\nRAW DATASET → VISUAL INSPECTION → FIVE-NUMBER SUMMARY → IQR / Z-SCORE DETECTION → CONTEXTUAL INVESTIGATION (Error vs Signal) → TREATMENT (Keep/Correct/Remove/Cap/Transform) → POST-VALIDATION → CLEAN ANALYTICAL MATRIX\n\n1. What is an Outlier?\nAn outlier is an empirical observation that lies an abnormal distance from other values in a random sample from a population. Crucially, an outlier is NOT synonymous with an error. Outliers arise from six primary origins:\n• Natural Variation & Rare Real-World Events: Super-rich individuals in wealth studies, Olympic sprinters in 100m sprint times, or jackpot lottery winners.\n• Data-Entry / Typographical Clerical Errors: A human typing `1500` instead of `15.00` for body temperature, or adding an extra zero (`₹10,000` typed as `₹1,00,000`).\n• Measurement & Instrument Failures: A faulty thermocouple reporting `-999°C`, or a voltage spike causing a digital sensor to spike to its maximum hardware limit.\n• Unit & Conversion Mismatches: Mixing imperial and metric units (e.g. recording weight in pounds for one patient and kilograms for another without converting).\n• Multi-Population Contamination: Ingesting data from wholesale B2B corporate buyers and retail B2C shoppers into the same ecommerce basket table.\n• Malicious / Adversarial Injections: Credit card theft transactions, distributed denial of service (DDoS) packet floods, or fraudulent insurance claims.\n\n2. The Five-Number Summary & Quartiles:\nTo understand data spread without being misled by extreme values, statisticians use the Five-Number Summary:\n• Minimum: The lowest observed value that is not an outlier.\n• First Quartile (Q1 / 25th Percentile): The value below which 25% of the sorted observations fall.\n• Median (Q2 / 50th Percentile): The middle observation that splits the dataset in half.\n• Third Quartile (Q3 / 75th Percentile): The value below which 75% of the sorted observations fall.\n• Maximum: The highest observed value that is not an outlier.\n\n3. The Interquartile Range (IQR) & The 1.5 × IQR Rule:\nThe Interquartile Range measures the statistical spread of the middle 50% of the distribution:\n\nIQR = Q3 - Q1\n\nJohn Tukey formulated the famous Boxplot Fences rule to identify *potential* outliers:\n• Lower Fence = Q1 - (1.5 × IQR)\n• Upper Fence = Q3 + (1.5 × IQR)\n\nAny data point x < Lower Fence or x > Upper Fence is flagged as a *potential outlier*. Note the vital technical nuance: Tukey fences do not prove a value is incorrect; they merely establish a statistical threshold beyond which observations warrant human investigation.\n\n4. Z-Score (Standard Score) Detection:\nFor approximately symmetric, bell-shaped distributions, the Z-score measures how many standard deviations (σ) an observation (x) lies from the arithmetic mean (μ):\n\nz = (x - μ) / σ\n\nHeuristic Rules:\n• |z| > 2: Mildly unusual (~5% probability in standard normal distribution).\n• |z| > 3: Potential outlier (~0.27% probability in standard normal distribution).\n\nKey Limitation of Z-Score: Both μ (mean) and σ (standard deviation) are themselves non-robust statistics heavily distorted by the very outliers you are attempting to detect! An extreme value inflates μ and blows up σ, making other real outliers appear artificially closer to the mean (a statistical phenomenon known as *masking*). IQR, by contrast, relies on rank-ordered percentiles (Q1, Q3) which are immune to single extreme values.\n\n5. Univariate vs. Multivariate Outliers:\n• Univariate Outlier: An observation that is extreme on a single isolated variable (e.g. Salary = ₹10 Crore).\n• Multivariate Outlier: An observation whose individual features appear completely normal in isolation, but whose *combination* across multiple dimensions is astronomically improbable (e.g. Age = 19 [normal], Years of Work Experience = 25 [normal], but together in the same record: Age 19 with 25 years experience is physically impossible).\n\n6. Outlier Treatment Strategies:\n• Keep: Retain the observation unchanged. Mandatory when the value represents a verified, real-world extreme phenomenon (fraud, high-net-worth customers, rare weather events).\n• Correct: Replace the erroneous value with the verified true value (e.g. dividing a mistakenly entered `1500` cm height by 10 to obtain `150` cm).\n• Remove (Filter): Drop the row from analysis. Justifiable ONLY when the record represents a proven measurement defect or an observation outside the defined target population.\n• Cap / Winsorize: Clip extreme values to predefined lower and upper percentiles (e.g. replacing all values > 99th percentile with the 99th percentile value). This limits the distortive mathematical leverage of extreme values on linear models without discarding the record entirely.\n• Transform: Apply monotonic non-linear mathematical transformations (such as `np.log1p(x)` or Box-Cox) to compress long right-skewed tails into a bell-shaped distribution.\n\n7. Post-Treatment Validation:\nNever conclude outlier cleaning without checking:\n1. Did the sample size drop excessively?\n2. Did the distribution variance change reasonably?\n3. Were any genuine rare signals accidentally erased?\n4. Are minimum and maximum values now physically plausible?',
+      '1. What an outlier is — and is not.\n• An observation abnormally far from the rest; not automatically an error\n• Origins: natural extremes (Olympians), typos (1500 for 15.00), sensor failure (-999°C), unit mismatches (lb vs kg), mixed populations (B2B + B2C), fraud\n• They distort mean, variance, regression and chart scales — investigate first\n\n2. Five-number summary.\n• Minimum, Q1 (25th percentile), median (50th), Q3 (75th), maximum\n• Read them off box plots; histograms and scatter plots show shape and isolation visually\n\n3. IQR and Tukey fences.\n• IQR = Q3 − Q1: spread of the middle 50%, immune to single extremes\n• Lower fence = Q1 − 1.5×IQR; upper fence = Q3 + 1.5×IQR\n• Outside a fence = potential outlier flagged for review — never proof of error\n• Worked check (Example 1): Q1 = 14, Q3 = 16, IQR = 2, fences 11 and 19 → 95 and 2 flagged\n\n4. Z-scores, and their weakness.\n• z = (x − μ)/σ: standard deviations from the mean; |z| > 2 mildly unusual (~5% under normality), |z| > 3 potential outlier (~0.27%)\n• Masking: μ and σ are dragged by extremes, hiding other outliers; median/IQR resist to a 50% breakdown point\n\n5. Univariate vs multivariate.\n• Univariate: extreme on one variable (salary ₹10 crore)\n• Multivariate: normal alone, impossible together (age 19 with 25 years of experience)\n• Context is decisive: same value, error in one dataset, breakthrough in another\n\n6. Five treatments, chosen after investigation.\n• Keep: verified real extremes (fraud, whales, rare weather)\n• Correct: verified typos (1500 cm → 150 cm). Remove: proven defects or out-of-population rows only\n• Cap/Winsorize: clip to percentile bounds (99th) — keeps the row, limits leverage. Transform: np.log1p(x) compresses right tails\n\n7. Validate afterwards.\n• Sample size, variance shift, min/max plausibility, and whether real signals survived\n\nRaw data → visual inspection → five-number summary → IQR / z-score flags → investigate (error vs signal) → treat → validate',
     bulletPoints: [
       'An outlier is an observation far from the central tendency—it is NOT automatically an error.',
       'Origins of outliers: natural variation, human typos, sensor dropouts, unit mismatches, multi-population mixtures, and fraud/malice.',
@@ -179,14 +170,14 @@ print(df[["student_id", "marks", "z_score", "is_outlier"]])`,
       ],
       output: `--- Computed Z-Scores & Outlier Flags ---
    student_id  marks   z_score  is_outlier
-0         101     72  0.177281       False
-1         102     75  0.291757       False
-2         103     78  0.406233       False
-3         104     81  0.520709       False
-4         105     79  0.444391       False
-5         106     77  0.368074       False
-6         107     74  0.253598       False
-7         108      3 -2.462043        True`,
+0         101     72  0.176733       False
+1         102     75  0.291370       False
+2         103     78  0.406008       False
+3         104     81  0.520646       False
+4         105     79  0.444221       False
+5         106     77  0.367795       False
+6         107     74  0.253158       False
+7         108      3 -2.459931        True`,
     },
     {
       title: '3. Outlier Treatment: Capping (Winsorization) & Log Transformation',
@@ -220,14 +211,14 @@ print(df[["customer", "amount", "amount_capped", "amount_log"]].round(2))`,
         { line: 18, text: 'np.log1p(x) computes log(1 + x), compressing ₹85,000 to 11.35.' },
       ],
       output: `--- Comparison of Original, Capped, and Log-Transformed Values ---
-  customer   amount  amount_capped  amount_log
-0        A   450.00         459.00        6.11
-1        B   520.00         520.00        6.26
-2        C   480.00         480.00        6.18
-3        D   510.00         510.00        6.24
-4        E   600.00         600.00        6.40
-5        F   490.00         490.00        6.20
-6        G 85000.00       59680.00       11.35`,
+  customer  amount  amount_capped  amount_log
+0        A     450            459        6.11
+1        B     520            520        6.26
+2        C     480            480        6.18
+3        D     510            510        6.24
+4        E     600            600        6.40
+5        F     490            490        6.20
+6        G   85000          59680       11.35`,
     },
   ],
   commonMistakes: [

@@ -24,31 +24,21 @@ export const topic2_6: LessonContent = {
     'Validation Audits',
   ],
   objectives: [
-    'Understand that data can be completely valid in real life yet represented inconsistently across records.',
-    'Differentiate between Data Cleaning (error removal), Data Formatting (consistency), and Normalization (scale transformation).',
-    'Diagnose and fix whitespace traps (leading, trailing, inner double spaces) using .str.strip().',
-    'Standardize string capitalization using .str.lower(), .str.upper(), and .str.title().',
-    'Implement explicit categorical mappings using dictionary mapping to consolidate duplicate representations (e.g. "M", "male", "MALE" → "Male").',
-    'Identify numeric values stored as text strings and safely convert them using pd.to_numeric(..., errors="coerce").',
-    'Understand how converting corrupted numeric strings can intentionally create NaNs, connecting back to Topic 2.4 Missing Data.',
-    'Clean currency strings by stripping currency symbols (₹, $, €) and thousands commas while distinguishing stored analytical values from UI display formats.',
-    'Parse heterogeneous date formats into unified datetime objects using pd.to_datetime() and extract temporal components via .dt accessors.',
-    'Recognize and resolve the Date Ambiguity Trap (e.g. 01/02/2026: Feb 1 vs Jan 2) by checking source locale and metadata.',
-    'Standardize boolean values across diverse representations (Yes/No, Y/N, 1/0, True/False).',
-    'Distinguish between formatting changes that improve analysis vs destructive changes that erase critical information (e.g. preserving leading zeros in Student ID "00123").',
-    'Understand the conceptual purpose of Min-Max Normalization (x\' = (x - xmin) / (xmax - xmin)) to bound features between 0 and 1.',
-    'Apply the 7-step Data Formatting Pipeline: Inspect ➔ Identify ➔ Standardize ➔ Transform ➔ Coerce ➔ Validate ➔ Ready.',
-    'Perform post-formatting validation audits (checking dtypes, unique values, value_counts, null counts).',
-    'Prepare for downstream NumPy and Pandas Operations in Topic 2.7.',
+    'Separate cleaning, formatting (consistent representation), and normalization (scale).',
+    'Fix whitespace and case with .str.strip()/lower()/upper()/title(); map synonyms explicitly.',
+    'Coerce numeric text safely: pd.to_numeric(errors="coerce"); strip currency symbols.',
+    'Parse dates with pd.to_datetime(); defuse DD/MM vs MM/DD ambiguity explicitly.',
+    'Standardize booleans; preserve identifier leading zeros ("00123" stays text).',
+    'Apply min-max normalization to [0, 1]; validate dtypes, uniques, value_counts.',
   ],
   hook: {
     title: 'The Same City, Four Different Languages for Pandas',
     story:
-      'Imagine you are analyzing customer orders for an ecommerce brand in India. In the City column, you see four entries: " Mumbai", "mumbai ", "MUMBAI", and " Mumbai ". To any human being, these four rows obviously refer to the exact same metropolis of Mumbai. But when you run df["city"].value_counts() in Python, Pandas reports that your company has four completely distinct cities with one customer each! Your marketing charts splinter into tiny meaningless fragments, your delivery logistics routing fails, and your regional revenue aggregates are broken. In Topic 2.4, you fixed missing data. In Topic 2.5, you investigated extreme outliers. Now we confront the third great data quality challenge: data that is 100% present and valid—but serialized in chaotic, conflicting representations.',
+      'In your ecommerce City column sit " Mumbai", "mumbai ", "MUMBAI" and " Mumbai ". Every human sees one metropolis; df["city"].value_counts() reports four distinct cities with one customer each, splintering your marketing charts, delivery routing and regional revenue. Nothing is missing and nothing is an outlier — the data is present and valid, just serialised in chaotic, conflicting representations. That is the formatting problem.',
     analogy:
-      'Think of data formatting like an international postal sorting facility. If three letters arrive addressed as "Bombay, IND", "Mumbai, Maharashtra, 400001", and "BOM, India", a human postal worker knows they all go to the same hub. But high-speed automated robotic sorting conveyor belts require an exact, standardized postal code format. If the format deviates by a single space or abbreviation, the automated machine shunts the parcel into the rejection bin. Data formatting creates that uniform conveyor belt for analytical algorithms.',
+      'Formatting is an international postal sorting facility. "Bombay, IND", "Mumbai, Maharashtra, 400001" and "BOM, India" fool no human worker, but high-speed robotic sorters need one exact standard format, or the parcel is shunted into the rejection bin. Your algorithms are those robots.',
     realWorldImpact:
-      'In airline ticket reservation systems, mixing date formats (DD/MM/YYYY vs MM/DD/YYYY) caused transatlantic passengers to arrive on the wrong month, costing millions in hotel vouchers. In banking, storing account numbers with stripped leading zeros caused wire transfers to route to incorrect accounts. Consistent, validated formatting is the bedrock of trustworthy automated software.',
+      'Mixed DD/MM and MM/DD dates have flown passengers in the wrong month; stripped leading zeros have misrouted bank transfers. Consistent, validated formatting underpins trustworthy automation.',
   },
   coreConcept: {
     headline: 'The Formatting & Normalization Life Cycle: Inspect First, Standardize Second, Validate Third',
@@ -81,7 +71,7 @@ export const topic2_6: LessonContent = {
   technicalExplanation: {
     title: 'The Principles, Mechanics, and Validation of Data Formatting and Scaling',
     deepDive:
-      'The foundational mental model of data formatting follows an unbroken diagnostic workflow:\n\nRAW DATA → INSPECT UNIQUE VALUES & DTYPES → IDENTIFY REPRESENTATION MISMATCHES → DEFINE CANONICAL STANDARD → EXECUTE CONTROLLED TRANSFORMATION → COERCE & ISOLATE INVALID ENTRIES → POST-TRANSFORMATION VALIDATION → ANALYSIS-READY DATA\n\n1. What is Data Formatting vs Data Cleaning vs Normalization?\n• Data Cleaning: The overarching process of repairing data defects (handling missing values, auditing outliers, eliminating duplicate rows, and fixing corruptions).\n• Data Formatting: Standardizing the visual representation and storage type of data so identical concepts share identical tokens (e.g. `"mumbai"` → `"Mumbai"`, `"₹50,000"` → `50000.0`, `"01/08/2026"` → `2026-08-01`).\n• Normalization: Transforming the mathematical scale of numeric variables (e.g. Min-Max scaling into $[0, 1]$ range) or normalizing relational database schemas.\n\n2. String & Whitespace Formatting Mechanics:\nIn raw datasets, invisible whitespace characters (`" "`, `\\t`, `\\n`) and erratic capitalization create artificial categorical cardinality.\n• `df[col].str.strip()`: Strips leading and trailing whitespace. Crucial because `" Mumbai"` != `"Mumbai"`.\n• `df[col].str.lower()`: Lowercases all characters (ideal for NLP text processing and case-insensitive matching).\n• `df[col].str.upper()`: Uppercases all characters (standard for ISO codes, country codes, PAN/passport identifiers).\n• `df[col].str.title()`: Capitalizes the first letter of each word (standard for person names, city names, and nominal categories).\n\n3. Explicit Categorical Mapping:\nWhen strings contain acronyms and abbreviations (e.g. `"M"`, `"Male"`, `"MALE"`, `"F"`, `"Female"`), string functions alone are insufficient. Data scientists define an explicit dictionary mapping:\n\n`mapping = {"M": "Male", "Male": "Male", "male": "Male", "F": "Female", "Female": "Female"}`\n`df["gender"] = df["gender"].map(mapping)`\n\n4. Numeric Values Stored as Text Strings:\nA common data ingestion bug occurs when numerical columns are parsed as `object` (string) dtype because of stray characters, currency symbols, or sentinel labels like `"unknown"`.\n• Direct coercion: `pd.to_numeric(df["marks"])`.\n• Safe coercion: `pd.to_numeric(df["marks"], errors="coerce")`. If a row contains `"unknown"`, it is converted safely to `np.nan` rather than crashing the entire script. This explicitly links formatting to Topic 2.4 Missing Data Imputation!\n\n5. Currency Formatting & Stored vs Display Values:\nFinancial amounts often arrive with currency symbols and thousands commas (`"₹1,50,000"` or `"$1,500.00"`).\n• Preprocessing Pipeline: Strip symbols → Remove commas (`.str.replace(",", "")`) → Convert to numeric `float64`.\n• Crucial Rule: Always store raw numbers in analytical matrices (`150000.0`). Currency symbols belong strictly in the UI display presentation layer.\n\n6. Datetime Parsing & The Date Ambiguity Trap:\nDates formatted as text strings (`"01/08/2026"`, `"2026-08-01"`, `"Aug 1, 2026"`) cannot be sorted chronologically or filtered by month.\n• Unified Parsing: `df["date"] = pd.to_datetime(df["date"], format="mixed")`.\n• Component Access: `df["date"].dt.year`, `df["date"].dt.month`, `df["date"].dt.day_name()`.\n• The Ambiguity Trap: `"01/02/2026"` can mean February 1st in the UK/India (DD/MM/YYYY) or January 2nd in the USA (MM/DD/YYYY). Always inspect the data source metadata or supply an explicit `dayfirst=True` / `format="%d/%m/%Y"` parameter.\n\n7. Formatting vs Meaning (Preserving Critical Zeros):\nDo not blindly convert all strings to numbers! An employee badge or Student ID `"00123"` has leading zeros that denote department codes. Converting `"00123"` to integer `123` permanently destroys leading metadata. Keep identifiers as strings (`object` / `string` dtype).\n\n8. Introduction to Min-Max Feature Normalization:\nWhen features operate on drastically different numeric scales (e.g. Age: $18 - 60$, Salary: $₹20,000 - ₹2,00,000$), unscaled features can distort distance-based algorithms like k-Nearest Neighbors and Gradient Descent.\n\n$$x\' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}$$\n\nMin-Max scaling maps any arbitrary continuous range linearly into $[0, 1]$, where $x_{\\min}$ maps to $0.0$ and $x_{\\max}$ maps to $1.0$.\n\n9. Post-Transformation Validation Audits:\nNever conclude formatting without asserting:\n1. `df[col].dtype` matches expected analytical semantics (`float64`, `datetime64[ns]`, `category`).\n2. `df[col].unique()` contains no duplicate synonym variations.\n3. Count of coerced `NaN`s is documented and checked against data quality thresholds.',
+      '1. Cleaning vs formatting vs normalization.\n• Cleaning: repairing defects (missing values, outliers, duplicates)\n• Formatting: one canonical token per concept — "mumbai" → "Mumbai", "₹50,000" → 50000.0, "01/08/2026" → 2026-08-01\n• Normalization: rescaling numeric ranges (min-max into [0, 1]) for scale-sensitive algorithms\n\n2. Strings: whitespace and case.\n• .str.strip() removes leading/trailing spaces — " Mumbai" != "Mumbai" until you do\n• .str.lower() for matching/NLP; .str.upper() for codes; .str.title() for names and cities\n• Invisible characters (tabs, newlines) inflate category counts just like spaces\n\n3. Explicit categorical mapping.\n• String tools cannot merge abbreviations: {"M": "Male", "male": "Male", "F": "Female", ...}\n• df[col] = df[col].map(mapping) after strip/lower — then check for unmapped NaNs\n\n4. Numbers stored as text.\n• Stray symbols or "unknown" force object dtype and break arithmetic\n• pd.to_numeric(df[col], errors="coerce"): junk becomes NaN instead of crashing — handing you a Topic 2.4 problem, visibly\n• Currency: strip ₹/$/€ and commas, convert to float; symbols belong in the display layer, never in stored values\n\n5. Dates and the ambiguity trap.\n• pd.to_datetime(df[col], format="mixed") unifies string dates; .dt.year/.dt.month/.dt.day_name() extract parts\n• "01/02/2026" is 1 Feb (DD/MM, India/UK) or Jan 2 (MM/DD, USA) — check source locale, pass dayfirst=True or an explicit format\n\n6. Booleans and identifiers.\n• Standardize Yes/No, Y/N, 1/0, True/False into one boolean representation via mapping\n• Never numeric-convert identifiers: "00123" → 123 destroys leading-zero meaning (PINs, student IDs stay text)\n\n7. Min-max normalization.\n• x\' = (x − xmin)/(xmax − xmin): xmin → 0.0, xmax → 1.0, order preserved\n• Needed when scales clash (age 18–60 vs salary ₹20,000–₹2,00,000) for distance-based models and gradient descent\n• Sensitive to outliers — treat extremes (Topic 2.5) before scaling\n\n8. Validate the pipeline.\n• dtypes match semantics (float64, datetime64[ns], category); unique() shows no synonym duplicates\n• value_counts() totals reconcile; coerced-NaN count is documented, not silent\n\nInspect uniques/dtypes → identify mismatches → define canonical standard → transform → coerce → validate → analysis-ready',
     bulletPoints: [
       'Data formatting ensures consistent representation across records; it does not change the underlying physical truth.',
       'Whitespace traps: leading/trailing spaces make identical strings evaluate as unequal in Python.',
@@ -96,9 +86,9 @@ export const topic2_6: LessonContent = {
       'Always validate post-formatting dtypes, unique value sets, and category frequencies.',
     ],
     equations: [
-      'x\' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}}',
-      '\\text{Upper Fence} = Q_3 + 1.5 \\times \\text{IQR}',
-      'z = \\frac{x - \\mu}{\\sigma}',
+      'x\' = \\frac{x - x_{\\min}}{x_{\\max} - x_{\\min}} \\in [0, 1], \\qquad x_{\\min} \\mapsto 0, \\quad x_{\\max} \\mapsto 1',
+      'z = \\frac{x - \\mu}{\\sigma} \\quad \\text{(standardization: mean 0, std 1, unbounded — contrast with min-max)}',
+      '\\text{unique categories after formatting} \\le \\text{before} \\quad \\text{(synonyms merge into one token)}',
     ],
   },
   codeExamples: [
@@ -140,11 +130,12 @@ print(df["city_clean"].value_counts())`,
         { line: 26, text: 'Clean city counts confirms all 4 records correctly merged into a single "Mumbai" class.' },
       ],
       output: `--- Before Formatting ---
+city
  Mumbai     1
 mumbai      1
 MUMBAI      1
  Mumbai     1
-Name: city, dtype: int64
+Name: count, dtype: int64
 
 --- After Formatting ---
   customer city_clean gender_clean
@@ -154,8 +145,9 @@ Name: city, dtype: int64
 3    Sneha     Mumbai       Female
 
 Clean City Value Counts:
+city_clean
 Mumbai    4
-Name: city_clean, dtype: int64`,
+Name: count, dtype: int64`,
     },
     {
       title: '2. Converting Numeric Strings, Currency & Parsing Dates',

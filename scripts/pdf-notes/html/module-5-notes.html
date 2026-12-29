@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DS-201 Module 05 Quick Notes</title>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+    @page {
+      size: A4;
+      margin: 15mm 13mm 14mm 13mm;
+      @top-left {
+        content: "DS-201 · MODULE 05 (QUICK NOTES)";
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 7pt; font-weight: 600; color: #0f62fe;
+        border-bottom: 0.6pt solid #d0d0d0; padding-bottom: 2pt;
+      }
+      @top-right {
+        content: "Linear Regression and Model Building";
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 7pt; color: #525252;
+        border-bottom: 0.6pt solid #d0d0d0; padding-bottom: 2pt;
+      }
+      @bottom-left {
+        content: "DI Notes — Concise Exam Sheet · ds-svu.vercel.app";
+        font-family: 'IBM Plex Sans', sans-serif;
+        font-size: 6.8pt; color: #6f6f6f;
+        border-top: 0.5pt solid #e0e0e0; padding-top: 2pt;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'IBM Plex Mono', ui-monospace, monospace;
+        font-size: 6.8pt; color: #525252;
+        border-top: 0.5pt solid #e0e0e0; padding-top: 2pt;
+      }
+    }
+
+    @page :first {
+      margin: 0;
+      @top-left { content: none; border: none; }
+      @top-right { content: none; border: none; }
+      @bottom-left { content: none; border: none; }
+      @bottom-right { content: none; border: none; }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0; background: #fff; color: #161616;
+      font-family: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-size: 9pt; line-height: 1.46;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+
+    /* Cover + Quick TOC on 1 page */
+    .cover {
+      width: 210mm; height: 296mm;
+      padding: 22mm 18mm 18mm 22mm;
+      border-left: 7mm solid #0f62fe;
+      display: flex; flex-direction: column; justify-content: space-between;
+      page-break-after: always;
+    }
+    .cover-course { font-size: 11pt; color: #525252; font-weight: 500; }
+    .cover-eyebrow {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9.5pt; font-weight: 600;
+      color: #0f62fe; letter-spacing: 0.08em; text-transform: uppercase; margin: 6pt 0;
+    }
+    .cover-title { font-size: 30pt; font-weight: 700; line-height: 1.1; margin: 6pt 0 8pt; }
+    .cover-subtitle { font-size: 12pt; color: #0f62fe; font-weight: 500; margin: 0 0 14pt; }
+    .cover-meta-row { display: flex; gap: 8pt; flex-wrap: wrap; margin-bottom: 18pt; }
+    .meta-badge {
+      font-family: 'IBM Plex Mono', monospace; font-size: 8pt; padding: 3pt 8pt;
+      border: 0.8pt solid #d0d0d0; background: #f4f4f4; border-radius: 2pt;
+    }
+    .meta-badge.primary { border-color: #0f62fe; background: #edf5ff; color: #0043ce; font-weight: 600; }
+    .toc-title {
+      font-family: 'IBM Plex Mono', monospace; font-size: 8pt; text-transform: uppercase;
+      color: #0f62fe; border-bottom: 1.2pt solid #0f62fe; padding-bottom: 3pt; margin-bottom: 6pt;
+    }
+    .toc-table { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
+    .toc-table td { padding: 6pt 5pt; border-bottom: 0.5pt solid #e0e0e0; }
+    .toc-table td.num { font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: #0f62fe; width: 13mm; }
+    .toc-table td.time { font-family: 'IBM Plex Mono', monospace; font-size: 7.6pt; color: #6f6f6f; text-align: right; }
+    .cover-footer {
+      border-top: 0.8pt solid #e0e0e0; padding-top: 10pt;
+      display: flex; justify-content: space-between; font-size: 8.5pt; color: #525252;
+    }
+    .cover-url { font-family: 'IBM Plex Mono', monospace; color: #0f62fe; font-weight: 600; }
+
+    /* Topic Block — clean 1 page per topic whenever possible */
+    .topic-section { page-break-before: always; }
+    .topic-header {
+      border-top: 3pt solid #0f62fe; background: #f4f4f4;
+      padding: 7pt 10pt; margin-bottom: 7pt; break-inside: avoid;
+    }
+    .topic-kicker {
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.2pt;
+      font-weight: 700; color: #0f62fe; text-transform: uppercase;
+    }
+    .topic-title { font-size: 14.5pt; font-weight: 700; margin: 2pt 0 1pt; line-height: 1.15; }
+    .topic-sub { font-size: 8.1pt; color: #525252; margin: 0; }
+
+    .label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.2pt; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.04em; color: #0f62fe;
+      margin: 7pt 0 3pt; border-bottom: 0.6pt solid #d0e2ff; padding-bottom: 1.5pt;
+      break-after: avoid;
+    }
+    .explain { font-size: 8.8pt; color: #262626; margin: 0 0 6pt; line-height: 1.48; }
+
+    .pillars-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5.5pt; margin-bottom: 7pt;
+    }
+    .pillar {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #0f62fe;
+      padding: 5pt 8pt; background: #fafafa; break-inside: avoid;
+      display: flex; flex-direction: column; justify-content: flex-start;
+    }
+    .pillar-t { font-weight: 700; font-size: 8.3pt; color: #161616; margin-bottom: 2pt; }
+    .pillar-d { font-size: 7.9pt; color: #393939; line-height: 1.38; }
+
+    /* Diagram */
+    .diagram-box {
+      border: 0.6pt solid #d0d0d0; background: #ffffff;
+      padding: 6pt 7pt 4pt; margin: 6pt 0 7pt; break-inside: avoid;
+    }
+    .diagram-label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 6.7pt;
+      font-weight: 600; color: #6f6f6f; letter-spacing: 0.06em; margin-bottom: 3pt;
+    }
+
+    /* Key Definitions Box */
+    .defs-box {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #6929c4;
+      background: #fafafa; padding: 5pt 8pt; margin-bottom: 6pt; break-inside: avoid;
+    }
+    .defs-box ul { margin: 0; padding-left: 11pt; font-size: 7.9pt; line-height: 1.4; color: #262626; }
+    .defs-box li { margin-bottom: 2pt; }
+    .defs-box li:last-child { margin-bottom: 0; }
+    .defs-box strong { color: #161616; }
+
+    /* Example / Real-world snippet */
+    .example-box {
+      border: 0.6pt solid #d0d0d0; border-left: 2.5pt solid #007d79;
+      background: #fafafa; padding: 5.5pt 9pt; font-size: 8.2pt;
+      color: #262626; margin-bottom: 6pt; line-height: 1.44; break-inside: avoid;
+    }
+
+    /* Compact 2-column equation grid */
+    .eq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt; margin-bottom: 6pt; align-items: stretch; }
+    .eq-box {
+      background: #edf5ff; border: 0.6pt solid #a6c8ff; border-left: 2.5pt solid #0f62fe;
+      padding: 5.5pt 8pt; font-family: 'IBM Plex Mono', monospace;
+      font-size: 7.7pt; line-height: 1.45; color: #161616;
+      display: block; overflow-wrap: anywhere; break-inside: avoid;
+    }
+
+    /* Code */
+    .code-wrap { border: 0.7pt solid #c6c6c6; margin-bottom: 6.5pt; break-inside: avoid; }
+    .code-head {
+      background: #e0e0e0; padding: 3.5pt 8pt;
+      font-size: 7.9pt; font-weight: 700; color: #161616;
+    }
+    pre.code {
+      margin: 0; padding: 6pt 8pt; background: #f4f4f4;
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.3pt; line-height: 1.42;
+      white-space: pre-wrap; overflow-wrap: anywhere; color: #161616;
+    }
+    pre.out {
+      margin: 0; padding: 4.5pt 8pt; background: #defbe6;
+      border-top: 0.7pt solid #24a148;
+      font-family: 'IBM Plex Mono', monospace; font-size: 7.2pt; line-height: 1.38;
+      white-space: pre-wrap; overflow-wrap: anywhere; color: #0e6027;
+    }
+
+    .takeaway-box {
+      background: #f4f4f4; border-left: 2.5pt solid #0f62fe;
+      padding: 5.5pt 9pt; font-size: 8.1pt; line-height: 1.42; margin-top: 6pt; break-inside: avoid;
+    }
+    .takeaway-box ul { margin: 2pt 0 0; padding-left: 12pt; }
+    .takeaway-box li { margin-bottom: 1.2pt; }
+    .inline-code { font-family: 'IBM Plex Mono', monospace; font-size: 7.5pt; background: #f4f4f4; padding: 0 2.5pt; border-radius: 2pt; }
+    .inline-math { font-family: 'IBM Plex Mono', monospace; font-size: 7.6pt; }
+
+    /* Final Formula Sheet Page */
+    .sheet-title {
+      font-size: 16pt; font-weight: 700; border-bottom: 2pt solid #0f62fe;
+      padding-bottom: 4pt; margin: 0 0 8pt;
+    }
+  </style>
+</head>
+<body>
+  
+  <section class="cover">
+    <div>
+      <div class="cover-course">Introduction to Data Science (DS-201)</div>
+      <div class="cover-eyebrow">Module 05 · Concise Exam Notes</div>
+      <h1 class="cover-title">Linear Regression and Model Building</h1>
+      <p class="cover-subtitle">Cost Functions, Gradient Descent &amp; Scikit-Learn Pipelines</p>
+      <div class="cover-meta-row">
+        <span class="meta-badge primary">6 Topics</span>
+        <span class="meta-badge">Advanced</span>
+        <span class="meta-badge">Quick Revision Format</span>
+      </div>
+      <div class="toc-title">Table of Contents</div>
+      <table class="toc-table">
+        
+          <tr>
+            <td class="num">5.1</td>
+            <td><strong>Linear Regression Theory &amp; Loss</strong></td>
+            <td class="time">~45 min</td>
+          </tr>
+          <tr>
+            <td class="num">5.2</td>
+            <td><strong>Multiple Linear Regression &amp; Matrix Form</strong></td>
+            <td class="time">~50 min</td>
+          </tr>
+          <tr>
+            <td class="num">5.3</td>
+            <td><strong>Feature Scaling &amp; Standardization</strong></td>
+            <td class="time">~35 min</td>
+          </tr>
+          <tr>
+            <td class="num">5.4</td>
+            <td><strong>Model Training &amp; Overfitting Checks</strong></td>
+            <td class="time">~45 min</td>
+          </tr>
+          <tr>
+            <td class="num">5.5</td>
+            <td><strong>Prediction, Residuals &amp; Interpretation</strong></td>
+            <td class="time">~40 min</td>
+          </tr>
+          <tr>
+            <td class="num">5.6</td>
+            <td><strong>Introduction to Scikit-Learn Estimators</strong></td>
+            <td class="time">~55 min</td>
+          </tr>
+        
+          <tr>
+            <td class="num">REF</td>
+            <td><strong>Quick Formula Sheet</strong></td>
+            <td class="time">27 formulas</td>
+          </tr>
+      </table>
+    </div>
+    <div class="cover-footer">
+      <div><strong>DI Notes — Concise Exam Study Sheet</strong><br/>Topic · Explanation · Diagram · Code Example</div>
+      <div class="cover-url">https://ds-svu.vercel.app</div>
+    </div>
+  </section>
+  
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.1 · Advanced</div>
+        <h2 class="topic-title">Linear Regression Theory &amp; Loss</h2>
+        <p class="topic-sub">One straight line, chosen by squared error: OLS, the loss bowl, gradient descent, and honest metrics</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Simple linear regression draws the single best straight line through scattered dots by making squared misses as small as possible.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>OLS (Ordinary Least Squares):</strong> Method choosing β₀ and β₁ that minimize the Sum of Squared Residuals (SSE).</li><li><strong>Residual (eᵢ):</strong> Signed prediction error on an observation: actual minus predicted (eᵢ = yᵢ − ŷᵢ).</li><li><strong>Gradient Descent:</strong> Iterative optimization algorithm stepping downhill opposite the loss gradient using learning rate η.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">1. Model, Prediction, Residual</div>
+              <div class="pillar-d">y = β0 + β1x + ε is the claim about the world; ŷ = β0 + β1x is the usable prediction; e = y − ŷ is what the line missed. ε is unknowable noise, e is its observable…</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">2. Closed Form From Covariance</div>
+              <div class="pillar-d">β1 = Cov(x, y)/Var(x) = 45/10 = 4.5 marks per hour. β0 = ȳ − β1x̄ = 60.4 − 13.5 = 46.9. The line always passes through the means point (3, 60.4).</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">3. Squared Loss, Convex Bowl</div>
+              <div class="pillar-d">SSE(β0, β1) is quadratic and convex: one global minimum, no local traps. Gradient = 0 there, which is exactly where the OLS formulas come from.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">4. Metrics Answer Different Questions</div>
+              <div class="pillar-d">MSE/RMSE/MAE measure miss size (RMSE/MAE in marks, MSE in marks²). R² = 0.987 measures variance explained vs predicting the mean. None of them proves causation or…</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Model, Prediction</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Residual</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Closed Form</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">From Covariance</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Squared Loss</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Convex Bowl</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Metrics Answer</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Different Questions</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Predicting exam marks from study hours: every +1 extra hour adds about +4.5 marks on average.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> OLS line always passes through (x̄, ȳ), and residuals sum to 0.
+        </div>
+
+      
+        <div class="label">Key Equations</div>
+        <div class="eq-grid">
+          <div class="eq-box">y<sub>i</sub> = β<sub>0</sub> + β<sub>1</sub> x<sub>i</sub> + ε<sub>i</sub>,    ŷ<sub>i</sub> = β<sub>0</sub> + β<sub>1</sub> x<sub>i</sub>,    e<sub>i</sub> = y<sub>i</sub> - ŷ<sub>i</sub></div><div class="eq-box">SSE(β<sub>0</sub>, β<sub>1</sub>) = Σ<sub>i=1</sub><sup>n</sup> e<sub>i</sub><sup>2</sup> = Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - β<sub>0</sub> - β<sub>1</sub> x<sub>i</sub>)<sup>2</sup></div><div class="eq-box">β<sub>1</sub> = (Σ (x<sub>i</sub> - x̄)(y<sub>i</sub> - ȳ)) / (Σ (x<sub>i</sub> - x̄)<sup>2</sup>) = (Cov(x, y)) / (Var(x)),    β<sub>0</sub> = ȳ - β<sub>1</sub> x̄</div><div class="eq-box">MSE = (SSE) / (n),    RMSE = √(MSE),    MAE = (1) / (n)Σ |e<sub>i</sub>|</div>
+        </div>
+
+      
+        <div class="label">Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">5.1.1 · NumPy OLS From Scratch: Slope, Intercept, Residuals, and Every Metric</div>
+            <pre class="code">import numpy as np
+
+x = np.array([1, 2, 3, 4, 5], dtype=float)        # study hours
+y = np.array([52, 55, 61, 64, 70], dtype=float)   # marks
+
+x_bar, y_bar = x.mean(), y.mean()                  # 3.0 hours, 60.4 marks
+slope = np.sum((x - x_bar) * (y - y_bar)) / np.sum((x - x_bar) ** 2)
+intercept = y_bar - slope * x_bar
+
+predictions = intercept + slope * x                # y-hat for each student
+residuals = y - predictions                        # e = y - y-hat
+sse = np.sum(residuals ** 2)
+mse = sse / len(x)
+rmse = np.sqrt(mse)
+mae = np.mean(np.abs(residuals))
+
+print(f&quot;intercept = {intercept:.1f}, slope = {slope:.1f}&quot;)
+print(&quot;predictions =&quot;, np.round(predictions, 1))
+print(&quot;residuals   =&quot;, np.round(residuals, 1))
+print(f&quot;SSE = {sse:.2f}  MSE = {mse:.2f}  RMSE = {rmse:.3f}  MAE = {mae:.2f}&quot;)</pre>
+            <pre class="out">Output: intercept = 46.9, slope = 4.5
+predictions = [51.4 55.9 60.4 64.9 69.4]
+residuals   = [ 0.6 -0.9  0.6 -0.9  0.6]
+SSE = 2.70  MSE = 0.54  RMSE = 0.735  MAE = 0.72</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">5.1.2 · Gradient Descent: Walking Down the Loss Bowl to the Same Answer</div>
+            <pre class="code">import numpy as np
+
+x = np.array([1, 2, 3, 4, 5], dtype=float)
+y = np.array([52, 55, 61, 64, 70], dtype=float)
+
+beta0, beta1 = 0.0, 0.0      # start at the flat zero line
+lr = 0.05                    # learning rate (step size)
+
+for step in range(500):
+    error = (beta0 + beta1 * x) - y        # y-hat - y  (= -residual)
+    beta0 -= lr * 2 * np.mean(error)       # step against dMSE/dbeta0
+    beta1 -= lr * 2 * np.mean(error * x)   # step against dMSE/dbeta1
+
+mse = np.mean((y - (beta0 + beta1 * x)) ** 2)
+print(f&quot;beta0 = {beta0:.4f}, beta1 = {beta1:.4f}, MSE = {mse:.4f}&quot;)</pre>
+            <pre class="out">Output: beta0 = 46.8916, beta1 = 4.5023, MSE = 0.5400</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Model: y = β0 + β1x + ε; prediction ŷ = β0 + β1x; residual e = y − ŷ (sums to 0 with intercept).</li><li>OLS: β1 = Cov(x, y)/Var(x) = 4.5 marks/hour, β0 = ȳ − β1x̄ = 46.9; line through (3, 60.4).</li><li>Loss: SSE = 2.70, MSE = 0.54 marks², RMSE = 0.735 marks, MAE = 0.72 marks.</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.2 · Advanced</div>
+        <h2 class="topic-title">Multiple Linear Regression &amp; Matrix Form</h2>
+        <p class="topic-sub">Many features, one plane: partial coefficients, the design matrix, and the normal equation</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Multiple regression uses several clues at once to predict one outcome, measuring each clue’s effect while holding others fixed.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Multiple Linear Regression:</strong> Models y as a linear combination of p features: ŷ = β₀ + β₁x₁ + … + βₚxₚ.</li><li><strong>Normal Equation:</strong> Closed-form matrix solution β̂ = (XᵀX)⁻¹Xᵀy yielding exact OLS weights.</li><li><strong>VIF (Variance Inflation Factor):</strong> Measures multicollinearity severity per feature: VIFⱼ = 1 / (1 − Rⱼ²).</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">1. Partial Coefficients: Holding Others Fixed</div>
+              <div class="pillar-d">β1 = +4.5 means +1 study hour at the same practice-test count predicts +4.5 marks. It is not the raw hours–marks slope, which also absorbs practice.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">2. The Design Matrix X (n × p)</div>
+              <div class="pillar-d">One row per observation, one column per coefficient, first column all ones for the intercept. Predictions for everyone at once: ŷ = Xβ.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">3. Normal Equation: β = (XᵀX)⁻¹Xᵀy</div>
+              <div class="pillar-d">Setting the gradient of squared error to zero gives XᵀXβ = Xᵀy. Solve it and you have the exact OLS optimum — if XᵀX is invertible.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">4. Multicollinearity Breaks Credit, Not Prediction</div>
+              <div class="pillar-d">Correlated features (VIF &gt; 10) make individual βs unstable and hard to interpret, even while ŷ and R² stay excellent. Judge the two goals separately.</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Partial Coefficients</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Holding Others Fixed</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">The Design</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Matrix X (n × p)</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Normal Equation</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">β = (XᵀX)⁻¹Xᵀy</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Multicollinearity Breaks</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Credit, Not Prediction</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Predicting house price from area (sqft), bedrooms, and age together gives a much sharper price than area alone.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Interpret each slope &quot;holding all other features constant.&quot;
+        </div>
+
+      
+        <div class="label">Key Equations</div>
+        <div class="eq-grid">
+          <div class="eq-box">ŷ = β<sub>0</sub> + β<sub>1</sub> x<sub>1</sub> + β<sub>2</sub> x<sub>2</sub>,    ŷ = Xβ</div><div class="eq-box">X = [ 1  x<sub>11</sub>  x<sub>12</sub> ; ⋮  ⋮  ⋮ ; 1  x<sub>n1</sub>  x<sub>n2</sub> ] ∈ R<sup>n × p</sup></div><div class="eq-box">β = (X<sup>ᵀ</sup>X)<sup>-1</sup>X<sup>ᵀ</sup>y    (normal equation)</div><div class="eq-box">ŷ = Hy,    H = X(X<sup>ᵀ</sup>X)<sup>-1</sup>X<sup>ᵀ</sup>   (hat matrix)</div>
+        </div>
+
+      
+        <div class="label">Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">5.2.1 · NumPy Normal Equation: Building X and Solving β = (XᵀX)⁻¹Xᵀy</div>
+            <pre class="code">import numpy as np
+
+hours = np.array([1, 2, 3, 4, 5, 6], dtype=float)
+practice = np.array([0, 1, 1, 2, 3, 3], dtype=float)
+marks = np.array([52, 56, 61, 66, 72, 76], dtype=float)
+
+X = np.column_stack([np.ones(len(hours)), hours, practice])
+print(&quot;X shape (n x p):&quot;, X.shape)
+
+XtX = X.T @ X
+Xty = X.T @ marks
+print(&quot;X^T X:\n&quot;, XtX)
+print(&quot;X^T y:&quot;, Xty)
+
+beta = np.linalg.inv(XtX) @ Xty
+print(&quot;beta [intercept, hours, practice]:&quot;, np.round(beta, 3))
+
+pred = X @ beta
+ss_res = np.sum((marks - pred) ** 2)
+ss_tot = np.sum((marks - marks.mean()) ** 2)
+r2 = 1 - ss_res / ss_tot
+adj_r2 = 1 - (1 - r2) * (len(marks) - 1) / (len(marks) - 2 - 1)
+print(&quot;Predictions:&quot;, np.round(pred, 3))
+print(f&quot;R^2 = {r2:.4f}, adjusted R^2 = {adj_r2:.4f}&quot;)</pre>
+            <pre class="out">Output: X shape (n x p): (6, 3)
+X^T X:
+ [[ 6. 21. 10.]
+ [21. 91. 46.]
+ [10. 46. 24.]]
+X^T y: [ 383. 1427.  693.]
+beta [intercept, hours, practice]: [46.909  4.5    0.705]
+Predictions: [51.409 56.614 61.114 66.318 71.523 76.023]
+R^2 = 0.9975, adjusted R^2 = 0.9958</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">5.2.2 · scikit-learn LinearRegression: Same Answer, Partial-Effect Reading</div>
+            <pre class="code">import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([[1, 0], [2, 1], [3, 1], [4, 2], [5, 3], [6, 3]], dtype=float)
+y = np.array([52, 56, 61, 66, 72, 76], dtype=float)
+
+model = LinearRegression()  # adds the intercept column for you
+model.fit(X, y)
+
+print(f&quot;Intercept: {model.intercept_:.3f}&quot;)
+print(&quot;Coefficients [hours, practice]:&quot;, np.round(model.coef_, 3))
+print(f&quot;R^2: {model.score(X, y):.4f}&quot;)
+
+# Partial effect: +1 hour, practice tests held fixed
+print(&quot;Effect of +1 hour (practice fixed):&quot;, round(model.coef_[0], 3), &quot;marks&quot;)</pre>
+            <pre class="out">Output: Intercept: 46.909
+Coefficients [hours, practice]: [4.5   0.705]
+R^2: 0.9975
+Effect of +1 hour (practice fixed): 4.5 marks</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>ŷ = β0 + β1x1 + β2x2 is a plane; each βj is a partial effect holding other features fixed.</li><li>Worked fit: ŷ = 46.909 + 4.500·hours + 0.705·practice, R² = 0.9975, adjusted R² = 0.9958.</li><li>Design matrix X is n×p with a ones column; ŷ = Xβ predicts everyone at once.</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.3 · Advanced</div>
+        <h2 class="topic-title">Feature Scaling &amp; Standardization</h2>
+        <p class="topic-sub">Same predictions, different geometry: coefficients, gradient descent, distances, and leakage</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Feature scaling puts big numbers and small numbers on a fair playing field so giant units do not bully the model.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Standardization (Z-Score):</strong> Centers a feature to mean 0 and standard deviation 1: z = (x − μ) / σ.</li><li><strong>Min-Max Scaling:</strong> Rescales values linearly into [0, 1] using (x − min) / (max − min); sensitive to outliers.</li><li><strong>Robust Scaler:</strong> Scales using median and IQR, staying unaffected by extreme outlier spikes.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">1. Centre ÷ Spread, Three Flavours</div>
+              <div class="pillar-d">Standard: (x - mean)/sigma. MinMax: (x - min)/(max - min) into [0, 1]. Robust: (x - median)/IQR, calm under outliers.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">2. OLS Predictions Invariant, Coefficients Not</div>
+              <div class="pillar-d">Scale x by c and its OLS coefficient divides by c; fitted values unchanged. After standardising, coefficients compare per-1-sigma effects.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">3. Optimisation and Distance Need It</div>
+              <div class="pillar-d">Unscaled loss bowls stretch ~10 million-to-1 here; gradient descent zigzags. Distances ignore small-unit features entirely.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">4. Fit on Train Only</div>
+              <div class="pillar-d">Scaler statistics are learned parameters. Fitting on all data leaks test information into training and inflates validation.</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Centre ÷ Spread</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Three Flavours</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">OLS Predictions Invariant</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Coefficients Not</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Optimisation and</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Distance Need It</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Fit on Train Only</text>
+      
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Comparing salary (₹5,00,000) and age (25) without scaling lets salary drown out age in distance and gradient steps.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Fit scaler on TRAIN only, then .transform() on TEST.
+        </div>
+
+      
+        <div class="label">Key Equations</div>
+        <div class="eq-grid">
+          <div class="eq-box">z = (x - μ) / (σ),    μ = 35.4, σ = 9.912  (age, population  σ)</div><div class="eq-box">x<sub>minmax</sub> = (x - x<sub>min</sub>) / (x<sub>max</sub> - x<sub>min</sub>) ∈ [0, 1],    x<sub>robust</sub> = (x - median) / (IQR)</div><div class="eq-box">x → x/c  ⇒  β̂ → c β̂,    ŷ  unchanged (OLS invariance)</div><div class="eq-box">β<sup>*</sup><sub>j</sub> = β<sub>j</sub>   σ<sub>j</sub>   (standardised coefficient = effect per 1-σ increase)</div>
+        </div>
+
+      
+        <div class="label">Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">5.3.1 · StandardScaler: Z-Scores With Population Sigma</div>
+            <pre class="code">import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+X = np.array([[22, 30000], [28, 45000], [35, 60000],
+              [42, 85000], [50, 120000]], dtype=float)  # age, income
+
+scaler = StandardScaler()
+Z = scaler.fit_transform(X)          # fit on this data, then transform it
+print(&quot;mean_ :&quot;, np.round(scaler.mean_, 1).tolist())       # mu per feature
+print(&quot;scale_:&quot;, np.round(scaler.scale_, 3).tolist())  # population sigma (ddof=0)
+print(&quot;Standardised rows:&quot;)
+print(np.round(Z, 3))
+print(&quot;Column means:&quot;, np.round(Z.mean(axis=0), 3))
+print(&quot;Column stds :&quot;, np.round(Z.std(axis=0), 3))  # population std = 1
+print(&quot;Back to original (row 1):&quot;, scaler.inverse_transform(Z[:1]).tolist())</pre>
+            <pre class="out">Output: mean_ : [35.4, 68000.0]
+scale_: [9.912, 31717.503]
+Standardised rows:
+[[-1.352 -1.198]
+ [-0.747 -0.725]
+ [-0.04  -0.252]
+ [ 0.666  0.536]
+ [ 1.473  1.639]]
+Column means: [0. 0.]
+Column stds : [1. 1.]
+Back to original (row 1): [[22.0, 30000.0]]</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">5.3.2 · MinMax vs Robust: Bounds or Outlier Resistance</div>
+            <pre class="code">import numpy as np
+from sklearn.preprocessing import MinMaxScaler, RobustScaler
+
+X = np.array([[22, 30000], [28, 45000], [35, 60000],
+              [42, 85000], [50, 120000]], dtype=float)
+
+minmax = MinMaxScaler()
+print(&quot;MinMax [0, 1]:&quot;)
+print(np.round(minmax.fit_transform(X), 3))
+
+robust = RobustScaler()
+R = robust.fit_transform(X)
+print(&quot;RobustScaler centre_ (median):&quot;, robust.center_.tolist())
+print(&quot;RobustScaler scale_ (IQR)    :&quot;, robust.scale_.tolist())
+print(&quot;Robust-scaled rows:&quot;)
+print(np.round(R, 3))</pre>
+            <pre class="out">Output: MinMax [0, 1]:
+[[0.    0.   ]
+ [0.214 0.167]
+ [0.464  0.333]
+ [0.714  0.611]
+ [1.    1.   ]]
+RobustScaler centre_ (median): [35.0, 60000.0]
+RobustScaler scale_ (IQR)    : [14.0, 40000.0]
+Robust-scaled rows:
+[[-0.929 -0.75 ]
+ [-0.5   -0.375]
+ [ 0.     0.   ]
+ [ 0.5    0.625]
+ [ 1.071  1.5  ]]</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Standardise: z = (x - mu)/sigma, population sigma (ddof=0); columns mean 0, std 1.</li><li>MinMax bounds to [0, 1] but outliers compress; Robust (median/IQR) resists outliers.</li><li>Plain OLS predictions are scale-invariant; coefficients rescale inversely.</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.4 · Advanced</div>
+        <h2 class="topic-title">Model Training &amp; Overfitting Checks</h2>
+        <p class="topic-sub">Train/Test Splits, Bias–Variance Tradeoff, K-Fold Cross-Validation, Data Leakage, Learning Curves, and Ridge Regularization</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Overfitting is memorizing practice questions without understanding — great score on training, poor score on the real exam.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Bias–Variance Tradeoff:</strong> Test MSE = Bias² + Variance + σ². Too simple → high bias; too complex → high variance.</li><li><strong>K-Fold Cross-Validation:</strong> Rotates the held-out validation fold K times and averages scores for reliable model selection.</li><li><strong>Ridge (L2) Regularization:</strong> Adds penalty α·Σwⱼ² to shrink large weights and tame overfitting variance.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">1. Lock the Test Set Early</div>
+              <div class="pillar-d">Split first, tune with CV inside train, and touch the test set exactly once at the end.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">2. Bias–Variance Tradeoff</div>
+              <div class="pillar-d">Simple models underfit (high bias); complex models overfit (high variance). Both raise test error.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">3. K-Fold Cross-Validation</div>
+              <div class="pillar-d">Rotate the held-out fold K times and average errors to avoid trusting one lucky split.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">4. Regularization &amp; Pipelines</div>
+              <div class="pillar-d">Ridge (L2) penalizes large weights ‖w‖₂². Wrap scalers inside Pipelines to stop data leakage.</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Lock the Test</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Set Early</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Bias–Variance</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Tradeoff</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">K-Fold</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Cross-Validation</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Regularization</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">&amp; Pipelines</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        A wiggly degree-9 curve hits every past point perfectly yet predicts crazy numbers for new students.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> High train + low test = Overfit (use Ridge or CV) · Both low = Underfit.
+        </div>
+
+      
+        <div class="label">Key Equations</div>
+        <div class="eq-grid">
+          <div class="eq-box">E[(y - f̂(x))<sup>2</sup>] = Bias(f̂(x))<sup>2</sup> + Var(f̂(x)) + σ<sup>2</sup></div><div class="eq-box">CV<sub>K</sub> = (1) / (K) Σ<sub>k=1</sub><sup>K</sup> RMSE<sub>k</sub></div><div class="eq-box">J<sub>Ridge</sub>(w) = Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup> + α Σ<sub>j=1</sub><sup>p</sup> w<sub>j</sub><sup>2</sup></div>
+        </div>
+
+      
+        <div class="label">Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">5.4.1 · Train/Test Split &amp; Polynomial Overfitting Sweep</div>
+            <pre class="code">import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import root_mean_squared_error
+
+rng = np.random.default_rng(42)
+X = np.linspace(0, 10, 40).reshape(-1, 1)
+y = 3 + 2 * X.ravel() - 0.18 * (X.ravel() ** 2) + rng.normal(0, 1.2, size=40)
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+for deg in [1, 2, 5, 9]:
+    model = make_pipeline(PolynomialFeatures(deg), StandardScaler(), LinearRegression())
+    model.fit(X_train, y_train)
+    tr = root_mean_squared_error(y_train, model.predict(X_train))
+    te = root_mean_squared_error(y_test, model.predict(X_test))
+    print(f&quot;deg={deg}: train_RMSE={tr:.3f} | test_RMSE={te:.3f}&quot;)</pre>
+            <pre class="out">Output: deg=1: train_RMSE=1.801 | test_RMSE=1.859
+deg=2: train_RMSE=0.975 | test_RMSE=1.001
+deg=5: train_RMSE=0.942 | test_RMSE=1.177
+deg=9: train_RMSE=0.869 | test_RMSE=1.963</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">5.4.2 · 5-Fold Cross-Validation Catches Unstable Boundary Folds</div>
+            <pre class="code">import numpy as np
+from sklearn.model_selection import cross_val_score
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.pipeline import make_pipeline
+
+rng = np.random.default_rng(42)
+X = np.linspace(0, 10, 40).reshape(-1, 1)
+y = 3 + 2 * X.ravel() - 0.18 * (X.ravel() ** 2) + rng.normal(0, 1.2, size=40)
+
+for deg in [1, 2, 5]:
+    pipe = make_pipeline(PolynomialFeatures(deg), StandardScaler(), LinearRegression())
+    scores = -cross_val_score(pipe, X, y, cv=5, scoring=&quot;neg_root_mean_squared_error&quot;)
+    print(f&quot;deg={deg}: CV_RMSE={scores.mean():.3f} +/- {scores.std():.3f} | folds={np.round(scores, 2).tolist()}&quot;)</pre>
+            <pre class="out">Output: deg=1: CV_RMSE=2.977 +/- 1.390 | folds=[4.61, 1.74, 2.09, 1.72, 4.73]
+deg=2: CV_RMSE=1.060 +/- 0.178 | folds=[1.23, 0.9, 0.85, 1.01, 1.3]
+deg=5: CV_RMSE=5.327 +/- 5.556 | folds=[14.84, 1.17, 0.91, 1.21, 8.51]</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Split chronologically or randomly (for IID data) and lock the test set until final evaluation.</li><li>Test error is U-shaped: Bias² + Variance + irreducible noise σ².</li><li>Use K-fold CV inside a Pipeline to prevent leakage and catch unstable folds.</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.5 · Advanced</div>
+        <h2 class="topic-title">Prediction, Residuals &amp; Interpretation</h2>
+        <p class="topic-sub">Residual Diagnostics, Heteroscedasticity, Q–Q Normality, Leverage, R² vs. Adjusted R², Coefficient Meaning, and Error Metrics</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Residuals are the model’s leftovers (actual − predicted). Clean random crumbs mean you can trust the line; shapes mean trouble.</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Heteroscedasticity:</strong> Non-constant residual variance (funnel shape) violating OLS constant-spread assumptions.</li><li><strong>R² vs Adjusted R²:</strong> R² = 1 − RSS/TSS measures variance explained; Adjusted R² penalizes useless extra features p.</li><li><strong>High Leverage Point:</strong> An observation with an extreme x value far from x̄ capable of strongly tilting the OLS slope.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">1. Signed Residuals (eᵢ = yᵢ − ŷᵢ)</div>
+              <div class="pillar-d">Positive means the model under-predicted; negative means it over-predicted. Always Σeᵢ = 0 with an intercept.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">2. Visual Residual Diagnostics</div>
+              <div class="pillar-d">Random band = healthy. U-curve = nonlinear missing term. Funnel = heteroscedasticity (try log y).</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">3. R² vs. Adjusted R²</div>
+              <div class="pillar-d">Plain R² never decreases when adding columns. Adjusted R² penalizes extra predictors p that add no real signal.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">4. Ceteris Paribus Slopes</div>
+              <div class="pillar-d">In multiple regression, βⱼ is the expected change in y per 1-unit rise in xⱼ holding all other features fixed.</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Signed Residuals</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">(eᵢ = yᵢ − ŷᵢ)</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Visual Residual</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Diagnostics</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="49" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">R² vs. Adjusted R²</text>
+      
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Ceteris</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Paribus Slopes</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        If delivery-time errors form a widening cone on longer trips, your model needs a curve or log transform.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Plain R² never drops on extra junk columns — check Adjusted R² too.
+        </div>
+
+      
+        <div class="label">Key Equations</div>
+        <div class="eq-grid">
+          <div class="eq-box">e<sub>i</sub> = y<sub>i</sub> - ŷ<sub>i</sub>,   Σ<sub>i=1</sub><sup>n</sup> e<sub>i</sub> = 0</div><div class="eq-box">R<sup>2</sup> = 1 - (RSS) / (TSS) = 1 - (Σ (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup>) / (Σ (y<sub>i</sub> - ȳ)<sup>2</sup>)</div><div class="eq-box">R<sup>2</sup><sub>adj</sub> = 1 - (1 - R<sup>2</sup>)(n - 1) / (n - p - 1)</div><div class="eq-box">RMSE = √((1) / (n)Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup>),   MAE = (1) / (n)Σ<sub>i=1</sub><sup>n</sup> |y<sub>i</sub> - ŷ<sub>i</sub>|</div>
+        </div>
+
+      
+        <div class="label">Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">5.5.1 · Predictions, Residuals &amp; Core Regression Metrics</div>
+            <pre class="code">import numpy as np
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, root_mean_squared_error, r2_score
+
+hours = np.array([1, 2, 3, 4, 5, 6, 7, 8], dtype=float).reshape(-1, 1)
+marks = np.array([48, 55, 61, 66, 74, 79, 86, 92], dtype=float)
+
+model = LinearRegression().fit(hours, marks)
+preds = model.predict(hours)
+residuals = marks - preds
+
+print(f&quot;marks = {model.intercept_:.2f} + {model.coef_[0]:.2f} * hours&quot;)
+print(&quot;Residuals:&quot;, np.round(residuals, 2).tolist())
+print(f&quot;Sum of residuals: {residuals.sum():.2e}&quot;)
+print(f&quot;MAE={mean_absolute_error(marks, preds):.3f} | MSE={mean_squared_error(marks, preds):.3f} | RMSE={root_mean_squared_error(marks, preds):.3f} | R2={r2_score(marks, preds):.4f}&quot;)</pre>
+            <pre class="out">Output: marks = 42.00 + 6.25 * hours
+Residuals: [-0.25, 0.5, 0.25, -1.0, 0.75, -0.5, 0.25, 0.0]
+Sum of residuals: 2.84e-14
+MAE=0.438 | MSE=0.281 | RMSE=0.530 | R2=0.9986</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">5.5.2 · R² vs. Adjusted R² When Adding Pure Noise Features</div>
+            <pre class="code">import numpy as np
+from sklearn.linear_model import LinearRegression
+
+rng = np.random.default_rng(42)
+n = 25
+x_true = np.linspace(1, 10, n)
+y = 5 + 3.0 * x_true + rng.normal(0, 2.0, size=n)
+X_base = x_true.reshape(-1, 1)
+
+for extra in [0, 2, 5, 10]:
+    X_curr = X_base if extra == 0 else np.hstack([X_base, rng.normal(0, 1, size=(n, extra))])
+    p = X_curr.shape[1]
+    reg = LinearRegression().fit(X_curr, y)
+    r2 = reg.score(X_curr, y)
+    adj_r2 = 1 - (1 - r2) * (n - 1) / (n - p - 1)
+    print(f&quot;p={p:2d} (noise={extra:2d}): R2={r2:.4f} | Adj_R2={adj_r2:.4f}&quot;)</pre>
+            <pre class="out">Output: p= 1 (noise= 0): R2=0.9633 | Adj_R2=0.9617
+p= 3 (noise= 2): R2=0.9634 | Adj_R2=0.9582
+p= 6 (noise= 5): R2=0.9690 | Adj_R2=0.9586
+p=11 (noise=10): R2=0.9790 | Adj_R2=0.9613</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Always inspect residuals vs. fitted plots and Q–Q plots — high R² alone can hide curves or funnels.</li><li>OLS with an intercept guarantees Σeᵢ = 0; R² = 1 − RSS/TSS.</li><li>Use Adjusted R² when adding features so noise columns are penalized.</li></ul>
+        </div>
+    </section>
+
+    <section class="topic-section">
+      <div class="topic-header">
+        <div class="topic-kicker">Module 05 · Topic 5.6 · Advanced</div>
+        <h2 class="topic-title">Introduction to Scikit-Learn Estimators</h2>
+        <p class="topic-sub">The Unified Estimator API, 2D Array Shapes, ColumnTransformer, Pipelines, GridSearchCV, Scoring Conventions, and joblib Persistence</p>
+      </div>
+
+      <div class="label">In Simple Words</div>
+      <p class="explain"><strong>Scikit-learn gives every ML algorithm the exact same simple buttons: .fit(), .predict(), and .score().</strong></p>
+
+      
+        <div class="label">Key Definitions</div>
+        <div class="defs-box">
+          <ul>
+            <li><strong>Estimator &amp; Transformer:</strong> Estimators learn targets (.fit/.predict/.score); transformers reshape features (.fit/.transform).</li><li><strong>Pipeline:</strong> Chains preprocessing steps and an estimator into one atomic, leakage-proof object.</li><li><strong>GridSearchCV:</strong> Exhaustively evaluates combinations of hyperparameters using K-fold cross-validation.</li>
+          </ul>
+        </div>
+
+      
+        <div class="pillars-grid">
+          
+            <div class="pillar">
+              <div class="pillar-t">1. Uniform Estimator API</div>
+              <div class="pillar-d">Import, instantiate, .fit(X_train, y_train), then .predict(X_test) and .score(X_test, y_test).</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">2. Strict Shape Contract</div>
+              <div class="pillar-d">X must be 2D (n_samples, n_features) — use df[[&quot;col&quot;]]; y is 1D (n_samples,).</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">3. ColumnTransformer + Pipeline</div>
+              <div class="pillar-d">Process numeric and categorical columns cleanly in parallel with zero leakage.</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-t">4. GridSearchCV &amp; joblib</div>
+              <div class="pillar-d">Tune nested step__param grids with CV and save the entire fitted Pipeline to disk.</div>
+            </div>
+        </div>
+
+      
+    <div class="diagram-box">
+      <div class="diagram-label">CONCEPT FLOW DIAGRAM</div>
+      <svg viewBox="0 0 700 86" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#0f62fe" stroke-width="1.4" />
+      <rect x="8" y="12" width="154.5" height="5" fill="#0f62fe" />
+      <text x="85.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Uniform</text>
+      <text x="85.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Estimator API</text>
+      <line x1="164.5" y1="45" x2="179.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="177.5,40.5 183.5,45 177.5,49.5" fill="#0f62fe" />
+      <rect x="184.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#007d79" stroke-width="1.4" />
+      <rect x="184.5" y="12" width="154.5" height="5" fill="#007d79" />
+      <text x="261.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">Strict Shape</text>
+      <text x="261.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">Contract</text>
+      <line x1="341" y1="45" x2="356" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="354,40.5 360,45 354,49.5" fill="#0f62fe" />
+      <rect x="361" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#6929c4" stroke-width="1.4" />
+      <rect x="361" y="12" width="154.5" height="5" fill="#6929c4" />
+      <text x="438.25" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">ColumnTransformer</text>
+      <text x="438.25" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">+ Pipeline</text>
+      <line x1="517.5" y1="45" x2="532.5" y2="45" stroke="#0f62fe" stroke-width="1.8" />
+         <polygon points="530.5,40.5 536.5,45 530.5,49.5" fill="#0f62fe" />
+      <rect x="537.5" y="12" width="154.5" height="62" rx="4" fill="#f4f4f4" stroke="#24a148" stroke-width="1.4" />
+      <rect x="537.5" y="12" width="154.5" height="5" fill="#24a148" />
+      <text x="614.75" y="41" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="10.2" font-weight="700" fill="#161616">GridSearchCV</text>
+      <text x="614.75" y="56" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="9.6" font-weight="500" fill="#393939">&amp; joblib</text>
+      </svg>
+    </div>
+
+      <div class="label">Real-Life Example</div>
+      <div class="example-box">
+        Like a standard power socket — swap LinearRegression for Ridge or Lasso in one line without rewiring your pipeline.
+      </div>
+
+      
+        <div class="takeaway-box" style="margin-top:0;margin-bottom:6pt;background:#edf5ff;border-left-color:#0043ce;">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Easy Memory Trick:</strong> Always pass 2D X (n, p), chain steps in a Pipeline, save the whole Pipeline with joblib.
+        </div>
+
+      
+        <div class="label">Key Equations</div>
+        <div class="eq-grid">
+          <div class="eq-box">X ∈ R<sup>n × p</sup>,   y ∈ R<sup>n</sup></div><div class="eq-box">Ridge (L2):  min<sub>w</sub> ‖y - Xw‖<sub>2</sub><sup>2</sup> + α ‖w‖<sub>2</sub><sup>2</sup></div><div class="eq-box">Lasso (L1):  min<sub>w</sub> (1) / (2n)‖y - Xw‖<sub>2</sub><sup>2</sup> + α ‖w‖<sub>1</sub></div>
+        </div>
+
+      
+        <div class="label">Code Examples</div>
+        
+          <div class="code-wrap">
+            <div class="code-head">5.6.1 · Standard 4-Step Estimator Lifecycle</div>
+            <pre class="code">import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([[1], [2], [3], [4], [5]], dtype=float)
+y = np.array([3.1, 5.0, 6.9, 9.2, 10.8], dtype=float)
+
+est = LinearRegression()
+print(&quot;Before fit has coef_?:&quot;, hasattr(est, &quot;coef_&quot;))
+est.fit(X, y)
+print(&quot;After fit has coef_? :&quot;, hasattr(est, &quot;coef_&quot;))
+print(f&quot;coef_={np.round(est.coef_, 3).tolist()}, intercept_={est.intercept_:.3f}&quot;)
+print(&quot;predict([[6], [7]]):&quot;, np.round(est.predict(np.array([[6.0], [7.0]])), 3).tolist())
+print(f&quot;R2 score on train: {est.score(X, y):.4f}&quot;)</pre>
+            <pre class="out">Output: Before fit has coef_?: False
+After fit has coef_? : True
+coef_=[1.96], intercept_=1.120
+predict([[6], [7]]): [12.88, 14.84]
+R2 score on train: 0.9978</pre>
+          </div>
+          <div class="code-wrap">
+            <div class="code-head">5.6.2 · ColumnTransformer + Pipeline (Mixed Numeric &amp; Categorical)</div>
+            <pre class="code">import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import train_test_split
+
+df = pd.DataFrame({
+    &quot;sqft&quot;: [900, 1100, np.nan, 1500, 1750, 2000, 1300, 2200, 1050, 1850],
+    &quot;age&quot;:  [15, 10, 8, 5, 12, 3, 7, 2, 14, 4],
+    &quot;city&quot;: [&quot;Pune&quot;, &quot;Delhi&quot;, &quot;Pune&quot;, &quot;Blr&quot;, &quot;Delhi&quot;, &quot;Blr&quot;, &quot;Pune&quot;, &quot;Blr&quot;, &quot;Delhi&quot;, &quot;Pune&quot;],
+    &quot;price&quot;: [45, 58, 63, 82, 79, 108, 67, 121, 52, 95],
+})
+X_df = df[[&quot;sqft&quot;, &quot;age&quot;, &quot;city&quot;]]
+y_df = df[&quot;price&quot;]
+X_tr, X_te, y_tr, y_te = train_test_split(X_df, y_df, test_size=0.3, random_state=42)
+
+pre = ColumnTransformer([
+    (&quot;num&quot;, Pipeline([(&quot;imp&quot;, SimpleImputer(strategy=&quot;median&quot;)), (&quot;sc&quot;, StandardScaler())]), [&quot;sqft&quot;, &quot;age&quot;]),
+    (&quot;cat&quot;, OneHotEncoder(handle_unknown=&quot;ignore&quot;), [&quot;city&quot;]),
+])
+full_pipe = Pipeline([(&quot;prep&quot;, pre), (&quot;model&quot;, Ridge(alpha=1.0))])
+full_pipe.fit(X_tr, y_tr)
+print(&quot;Steps:&quot;, list(full_pipe.named_steps.keys()))
+print(&quot;Predictions:&quot;, np.round(full_pipe.predict(X_te), 2).tolist())
+print(&quot;Actuals:    &quot;, y_te.tolist())
+print(f&quot;Test R2: {full_pipe.score(X_te, y_te):.4f}&quot;)</pre>
+            <pre class="out">Output: Steps: ['prep', 'model']
+Predictions: [53.58, 62.11, 104.86]
+Actuals:     [52, 58, 108]
+Test R2: 0.9845</pre>
+          </div>
+
+      
+        <div class="takeaway-box">
+          <strong style="color:#0043ce;font-family:'IBM Plex Mono',monospace;font-size:7pt;text-transform:uppercase;">Quick Takeaways</strong>
+          <ul><li>Every sklearn model follows import → instantiate → .fit(X, y) → .predict(X) / .score(X, y).</li><li>Pass 2D X (n, p) and 1D y (n,); trailing underscores mark learned attributes (coef_, intercept_).</li><li>Combine ColumnTransformer + Pipeline to process mixed columns with zero leakage.</li></ul>
+        </div>
+    </section>
+  
+  <section class="topic-section">
+    <h2 class="sheet-title">Module 05 Quick Formula Sheet</h2>
+    
+      <div class="label">5.1 Linear Regression Theory &amp; Loss</div>
+      <div class="eq-grid">
+        <div class="eq-box">y<sub>i</sub> = β<sub>0</sub> + β<sub>1</sub> x<sub>i</sub> + ε<sub>i</sub>,    ŷ<sub>i</sub> = β<sub>0</sub> + β<sub>1</sub> x<sub>i</sub>,    e<sub>i</sub> = y<sub>i</sub> - ŷ<sub>i</sub></div><div class="eq-box">SSE(β<sub>0</sub>, β<sub>1</sub>) = Σ<sub>i=1</sub><sup>n</sup> e<sub>i</sub><sup>2</sup> = Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - β<sub>0</sub> - β<sub>1</sub> x<sub>i</sub>)<sup>2</sup></div><div class="eq-box">β<sub>1</sub> = (Σ (x<sub>i</sub> - x̄)(y<sub>i</sub> - ȳ)) / (Σ (x<sub>i</sub> - x̄)<sup>2</sup>) = (Cov(x, y)) / (Var(x)),    β<sub>0</sub> = ȳ - β<sub>1</sub> x̄</div><div class="eq-box">MSE = (SSE) / (n),    RMSE = √(MSE),    MAE = (1) / (n)Σ |e<sub>i</sub>|</div><div class="eq-box">R<sup>2</sup> = 1 - (SSE) / (SST),    SST = Σ (y<sub>i</sub> - ȳ)<sup>2</sup></div><div class="eq-box">β<sub>0</sub> ← β<sub>0</sub> + η · 2 ē,    β<sub>1</sub> ← β<sub>1</sub> + η · 2 e · x̄    (η = learning rate)</div><div class="eq-box">β<sub>1</sub> = r   (s<sub>y</sub>) / (s<sub>x</sub>)</div>
+      </div>
+      <div class="label">5.2 Multiple Linear Regression &amp; Matrix Form</div>
+      <div class="eq-grid">
+        <div class="eq-box">ŷ = β<sub>0</sub> + β<sub>1</sub> x<sub>1</sub> + β<sub>2</sub> x<sub>2</sub>,    ŷ = Xβ</div><div class="eq-box">X = [ 1  x<sub>11</sub>  x<sub>12</sub> ; ⋮  ⋮  ⋮ ; 1  x<sub>n1</sub>  x<sub>n2</sub> ] ∈ R<sup>n × p</sup></div><div class="eq-box">β = (X<sup>ᵀ</sup>X)<sup>-1</sup>X<sup>ᵀ</sup>y    (normal equation)</div><div class="eq-box">ŷ = Hy,    H = X(X<sup>ᵀ</sup>X)<sup>-1</sup>X<sup>ᵀ</sup>   (hat matrix)</div><div class="eq-box">VIF<sub>j</sub> = (1) / (1 - R<sub>j</sub><sup>2</sup>),    R<sup>2</sup><sub>adj</sub> = 1 - (1 - R<sup>2</sup>)(n-1) / (n-p-1)</div>
+      </div>
+      <div class="label">5.3 Feature Scaling &amp; Standardization</div>
+      <div class="eq-grid">
+        <div class="eq-box">z = (x - μ) / (σ),    μ = 35.4, σ = 9.912  (age, population  σ)</div><div class="eq-box">x<sub>minmax</sub> = (x - x<sub>min</sub>) / (x<sub>max</sub> - x<sub>min</sub>) ∈ [0, 1],    x<sub>robust</sub> = (x - median) / (IQR)</div><div class="eq-box">x → x/c  ⇒  β̂ → c β̂,    ŷ  unchanged (OLS invariance)</div><div class="eq-box">β<sup>*</sup><sub>j</sub> = β<sub>j</sub>   σ<sub>j</sub>   (standardised coefficient = effect per 1-σ increase)</div><div class="eq-box">d(A,B) = √((z<sub>A1</sub>-z<sub>B1</sub>)<sup>2</sup> + (z<sub>A2</sub>-z<sub>B2</sub>)<sup>2</sup>) = 4.004   vs raw  90000.0</div>
+      </div>
+      <div class="label">5.4 Model Training &amp; Overfitting Checks</div>
+      <div class="eq-grid">
+        <div class="eq-box">E[(y - f̂(x))<sup>2</sup>] = Bias(f̂(x))<sup>2</sup> + Var(f̂(x)) + σ<sup>2</sup></div><div class="eq-box">CV<sub>K</sub> = (1) / (K) Σ<sub>k=1</sub><sup>K</sup> RMSE<sub>k</sub></div><div class="eq-box">J<sub>Ridge</sub>(w) = Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup> + α Σ<sub>j=1</sub><sup>p</sup> w<sub>j</sub><sup>2</sup></div>
+      </div>
+      <div class="label">5.5 Prediction, Residuals &amp; Interpretation</div>
+      <div class="eq-grid">
+        <div class="eq-box">e<sub>i</sub> = y<sub>i</sub> - ŷ<sub>i</sub>,   Σ<sub>i=1</sub><sup>n</sup> e<sub>i</sub> = 0</div><div class="eq-box">R<sup>2</sup> = 1 - (RSS) / (TSS) = 1 - (Σ (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup>) / (Σ (y<sub>i</sub> - ȳ)<sup>2</sup>)</div><div class="eq-box">R<sup>2</sup><sub>adj</sub> = 1 - (1 - R<sup>2</sup>)(n - 1) / (n - p - 1)</div><div class="eq-box">RMSE = √((1) / (n)Σ<sub>i=1</sub><sup>n</sup> (y<sub>i</sub> - ŷ<sub>i</sub>)<sup>2</sup>),   MAE = (1) / (n)Σ<sub>i=1</sub><sup>n</sup> |y<sub>i</sub> - ŷ<sub>i</sub>|</div>
+      </div>
+      <div class="label">5.6 Introduction to Scikit-Learn Estimators</div>
+      <div class="eq-grid">
+        <div class="eq-box">X ∈ R<sup>n × p</sup>,   y ∈ R<sup>n</sup></div><div class="eq-box">Ridge (L2):  min<sub>w</sub> ‖y - Xw‖<sub>2</sub><sup>2</sup> + α ‖w‖<sub>2</sub><sup>2</sup></div><div class="eq-box">Lasso (L1):  min<sub>w</sub> (1) / (2n)‖y - Xw‖<sub>2</sub><sup>2</sup> + α ‖w‖<sub>1</sub></div>
+      </div>
+  </section>
+</body>
+</html>

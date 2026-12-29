@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Tag, Button, Search } from '@carbon/react';
 import {
   Document,
@@ -25,7 +25,18 @@ export function ModuleQuestionBankView({ questionBank }: Props) {
   const [activePart, setActivePart] = useState<'ALL' | 'A' | 'B' | 'C'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  // Bookmarks persist across unit switches and reloads (namespaced per module).
   const [bookmarkedIds, setBookmarkedIds] = useState<Record<string, boolean>>({});
+  const bookmarkKey = (id: string) => `${questionBank.moduleId}:${id}`;
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('di_notes_qb_bookmarks_v1');
+      if (raw) setBookmarkedIds(JSON.parse(raw));
+    } catch {
+      /* ignore */
+    }
+  }, []);
   const [copiedCodeId, setCopiedCodeId] = useState<string | null>(null);
 
   const allQuestions = useMemo(() => {
@@ -82,10 +93,15 @@ export function ModuleQuestionBankView({ questionBank }: Props) {
   };
 
   const toggleBookmark = (id: string) => {
-    setBookmarkedIds((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
+    setBookmarkedIds((prev) => {
+      const next = { ...prev, [bookmarkKey(id)]: !prev[bookmarkKey(id)] };
+      try {
+        localStorage.setItem('di_notes_qb_bookmarks_v1', JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      return next;
+    });
   };
 
   const copyCodeToClipboard = (code: string, id: string) => {
@@ -96,7 +112,9 @@ export function ModuleQuestionBankView({ questionBank }: Props) {
     }, 2000);
   };
 
-  const bookmarkedCount = Object.values(bookmarkedIds).filter(Boolean).length;
+  const bookmarkedCount = Object.entries(bookmarkedIds).filter(
+    ([key, v]) => v && key.startsWith(`${questionBank.moduleId}:`)
+  ).length;
 
   const getPartColor = (part: 'A' | 'B' | 'C') => {
     if (part === 'A') return { text: 'var(--ds-cyan)', bg: 'var(--ds-cyan-dim)', border: 'var(--ds-cyan)', tagType: 'cyan' as const };
@@ -266,7 +284,7 @@ export function ModuleQuestionBankView({ questionBank }: Props) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {filteredQuestions.map((q) => {
             const isExpanded = !!expandedIds[q.id];
-            const isBookmarked = !!bookmarkedIds[q.id];
+            const isBookmarked = !!bookmarkedIds[bookmarkKey(q.id)];
             const partColor = getPartColor(q.part);
 
             return (

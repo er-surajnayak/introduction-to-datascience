@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Tag, Button } from '@carbon/react';
+import { Topic12VisualSuite } from './module1/Module1Upgrades';
 import {
   Chemistry,
   CheckmarkOutline,
@@ -110,6 +111,7 @@ export function BuildYourDataTeam() {
   const correctCount = milestones.filter((m) => userAssignments[m.id] === m.correctRoleId).length;
 
   return (
+    <>
     <div
       className="ds-glass-panel"
       style={{
@@ -297,5 +299,7 @@ export function BuildYourDataTeam() {
         </div>
       </div>
     </div>
+      <Topic12VisualSuite />
+    </>
   );
 }

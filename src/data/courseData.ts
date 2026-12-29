@@ -202,9 +202,9 @@ export const quickAccessItems: QuickAccessItem[] = [
     title: 'Quiz Arena',
     description: 'Timed concept challenges with instant feedback, visual explanation graphs, and score tracking.',
     category: 'Assessment',
-    status: 'coming-soon',
+    status: 'available',
     iconType: 'quiz',
-    badge: 'Coming Soon',
+    badge: '342 Questions Live',
   },
   {
     id: 'ask-di',
@@ -220,8 +220,8 @@ export const quickAccessItems: QuickAccessItem[] = [
     title: 'Real-World Tasks',
     description: 'Hands-on guided industry capstone datasets from fintech, healthcare, and e-commerce domains.',
     category: 'Practicum',
-    status: 'coming-soon',
+    status: 'available',
     iconType: 'task',
-    badge: 'Coming Soon',
+    badge: '10 Tasks Live',
   },
 ];

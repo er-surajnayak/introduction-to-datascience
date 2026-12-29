@@ -1,19 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { Tag, Button, Modal } from '@carbon/react';
+import { Tag, Button } from '@carbon/react';
 import {
   DocumentTasks,
   Events,
   ChatBot,
   TaskTools,
   ArrowRight,
-  Locked,
-  Information,
 } from '@carbon/icons-react';
 import { quickAccessItems } from '@/data/courseData';
-import { QuickAccessItem } from '@/types/course';
 
 const iconMap = {
   document: <DocumentTasks size={28} />,
@@ -23,7 +20,6 @@ const iconMap = {
 };
 
 export function QuickAccessSection() {
-  const [selectedItem, setSelectedItem] = useState<QuickAccessItem | null>(null);
 
   return (
     <section
@@ -82,7 +78,7 @@ export function QuickAccessSection() {
               >
                 <div
                   style={{
-                    color: item.id === 'ask-di' ? 'var(--ds-cyan)' : 'var(--ds-text-muted)',
+                    color: item.status === 'available' ? 'var(--ds-cyan)' : 'var(--ds-text-muted)',
                     background: 'var(--ds-bg-surface-elevated)',
                     padding: '10px',
                     borderRadius: '4px',
@@ -95,7 +91,7 @@ export function QuickAccessSection() {
                   {iconMap[item.iconType]}
                 </div>
                 <Tag
-                  type={item.id === 'ask-di' ? 'cyan' : 'cool-gray'}
+                  type={item.status === 'available' ? 'cyan' : 'cool-gray'}
                   size="sm"
                 >
                   {item.badge}
@@ -155,6 +151,21 @@ export function QuickAccessSection() {
                     Open Question Bank
                   </Button>
                 </Link>
+              ) : item.id === 'quiz-arena' ? (
+                <Link href="/quiz-arena" passHref legacyBehavior>
+                  <Button
+                    kind="primary"
+                    size="md"
+                    renderIcon={ArrowRight}
+                    style={{
+                      width: '100%',
+                      fontSize: '0.875rem',
+                      backgroundColor: '#0f62fe',
+                    }}
+                  >
+                    Enter Quiz Arena
+                  </Button>
+                </Link>
               ) : item.id === 'ask-di' ? (
                 <Link href="/ask-di" passHref legacyBehavior>
                   <Button
@@ -172,58 +183,26 @@ export function QuickAccessSection() {
                   </Button>
                 </Link>
               ) : (
-                <Button
-                  kind="tertiary"
-                  size="md"
-                  renderIcon={Information}
-                  onClick={() => setSelectedItem(item)}
-                  style={{
-                    width: '100%',
-                    borderColor: 'var(--ds-border-subtle)',
-                    color: 'var(--ds-text-primary)',
-                    fontSize: '0.875rem',
-                  }}
-                >
-                  Feature Preview
-                </Button>
+                <Link href="/real-world-tasks" passHref legacyBehavior>
+                  <Button
+                    kind="primary"
+                    size="md"
+                    renderIcon={ArrowRight}
+                    style={{
+                      width: '100%',
+                      fontSize: '0.875rem',
+                      backgroundColor: '#0f62fe',
+                    }}
+                  >
+                    Start Real-World Tasks
+                  </Button>
+                </Link>
               )}
             </div>
           ))}
         </div>
       </div>
 
-      {/* Feature Preview Modal */}
-      <Modal
-        open={!!selectedItem}
-        modalHeading={selectedItem?.title || ''}
-        primaryButtonText="Close Preview"
-        onRequestClose={() => setSelectedItem(null)}
-        onRequestSubmit={() => setSelectedItem(null)}
-        size="sm"
-      >
-        <div style={{ padding: '1rem 0', color: 'var(--ds-text-secondary)' }}>
-          <div style={{ marginBottom: '1rem' }}>
-            <Tag type={selectedItem?.id === 'ask-di' ? 'cyan' : 'purple'} size="md">
-              {selectedItem?.category} • {selectedItem?.badge}
-            </Tag>
-          </div>
-          <p style={{ fontSize: '0.9375rem', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-            {selectedItem?.description}
-          </p>
-          <div
-            style={{
-              padding: '0.875rem 1rem',
-              background: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid var(--ds-border-subtle)',
-              borderRadius: '4px',
-              fontSize: '0.8125rem',
-              color: '#8d8d8d',
-            }}
-          >
-            <strong>Phase 2 Roadmap:</strong> This component architecture is fully wired and will become interactive as the foundational course modules are deployed.
-          </div>
-        </div>
-      </Modal>
     </section>
   );
 }

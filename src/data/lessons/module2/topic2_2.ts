@@ -23,28 +23,21 @@ export const topic2_2: LessonContent = {
     'robots.txt',
   ],
   objectives: [
-    'Explain what web scraping is and why it is indispensable for Data Science when no official API exists.',
-    'Differentiate between human web browsing (visual interpretation) and programmatic web scraping (raw markup extraction).',
-    'Recognize fundamental HTML markup elements (headings, paragraphs, divisions, anchors, images, tables).',
-    'Understand how web browsers transform raw HTML text into an interactive tree known as the Document Object Model (DOM).',
-    'Distinguish HTML elements, tags, attributes, classes, and unique IDs.',
-    'Construct CSS selectors to precisely target single elements or groups of repetitive data cards.',
-    'Explain the formal distinction between web scraping (network retrieval) and HTML parsing (structural interpretation).',
-    'Use BeautifulSoup in Python to parse HTML documents into searchable Python object trees.',
-    'Master the difference between soup.find() (first matching node) and soup.find_all() (ResultSet collection).',
-    'Extract visible text with .get_text() and extract attribute values (such as href and src) via dictionary indexing.',
-    'Parse HTML tables (<table>, <tr>, <th>, <td>) and convert tabular web records directly into Pandas DataFrames.',
-    'Distinguish between static HTML pages and dynamic JavaScript-rendered applications.',
-    'Evaluate ethical and legal scraping considerations: robots.txt, Terms of Service, server load, and API preference.',
+    'Explain scraping vs browsing: raw HTML extraction when no API exists.',
+    'Read HTML structure: tags, attributes, classes, IDs, and the DOM tree.',
+    'Target nodes precisely with CSS selectors: tag, .class, #id, descendant.',
+    'Parse with BeautifulSoup: find() first match, find_all() every match.',
+    'Extract text via .get_text(), attributes via ["href"]; tables via pd.read_html().',
+    'Judge static vs JavaScript-rendered pages; scrape ethically (robots.txt, throttling, ToS).',
   ],
   hook: {
     title: 'What If There Is No API?',
     story:
-      'Imagine you are building a predictive machine learning model to estimate movie box-office returns. You need a rich dataset containing movie titles, audience ratings, genres, directors, and release years for over 5,000 films. You excitedly visit the leading film review websites and search for an official REST API. But there is no API. There are no JSON endpoints, no developer portals, and no downloadable CSV files. However, every single piece of information you need is clearly visible right there on the screen when you open the website in your browser. Are you stuck manually copy-pasting 5,000 titles and ratings one by one? Absolutely not. This is where Web Scraping enters the Data Science toolkit.',
+      'You are modelling movie box-office returns and need titles, ratings, genres, directors and years for 5,000 films. The review sites offer no API, no JSON endpoints, no CSV download — yet every value you need is visible on screen in your browser. Copy-pasting 5,000 rows by hand is not a plan. Web scraping is: programmatic extraction of the page\'s underlying markup.',
     analogy:
-      'Think of a webpage like a printed restaurant menu hung on a wall. A human walks up, reads the text, looks at the pictures, and chooses dinner. But a computer cannot "eat" visual pixels or understand a graphic layout directly. Web scraping is like an automated transcriber: it takes the raw printed structure of the menu, reads the headings and bullet points line by line, identifies the dish names and prices, and enters them cleanly into a digital spreadsheet for computation.',
+      'A webpage is a printed restaurant menu on a wall. Humans read the layout; computers cannot eat pixels. Scraping is an automated transcriber that reads the menu\'s raw structure — headings, items, prices — line by line and enters it cleanly into a spreadsheet.',
     realWorldImpact:
-      'Web scraping powers critical data feeds across global industries. E-commerce aggregators scrape millions of competitor prices hourly for dynamic repricing; real-estate analytics platforms track housing trends from property listings; hedge funds scrape job postings to gauge corporate growth; and academic researchers compile societal sentiment from news publications. When APIs do not exist, web scraping unlocks the vast, unstructured ocean of the public web for data science.',
+      'Price aggregators, real-estate trackers, hedge funds reading job postings, and sentiment researchers all run on scraped feeds. When no API exists, scraping unlocks the public web.',
   },
   coreConcept: {
     headline: 'Bridging the Gap: Transforming Human-Facing Webpages into Machine-Readable Datasets',
@@ -77,7 +70,7 @@ export const topic2_2: LessonContent = {
   technicalExplanation: {
     title: 'The Anatomy of Web Scraping: Markup, DOM Traversal, BeautifulSoup & Ingestion Pipelines',
     deepDive:
-      'The web scraping pipeline bridges raw internet markup and analytical Python matrices through systematic stages:\n\n1. Web Scraping vs. Human Browsing: When a human visits a website, the browser downloads HTML, CSS, and images, rendering a colorful visual document. When a data scientist scrapes a website, Python issues an HTTP GET request (via libraries like `requests`), receiving the raw textual HTML string. No visual browser rendering is required.\n\n2. HTML (HyperText Markup Language): HTML uses semantic tags to describe content structure:\n   • Headings: `<h1>` through `<h6>` for major section titles.\n   • Paragraphs: `<p>` for text blocks.\n   • Containers: `<div>` (division) and `<span>` (inline container) for grouping.\n   • Hyperlinks: `<a href="url">Link Text</a>` where `href` contains the destination URL.\n   • Images: `<img src="image.jpg" alt="Description">` where `src` holds the media URL.\n   • Tables: `<table>`, `<tr>` (table row), `<th>` (table header), and `<td>` (table data cell).\n\n3. The DOM (Document Object Model): When HTML is parsed, it forms a hierarchical tree. A root `<html>` element contains `<head>` and `<body>`. The `<body>` branches into parent containers, which contain child elements. Traversal allows navigations from parent to child, or querying specific branches by tag name, class attribute (`class="movie-card"`), or unique identifier (`id="featured"`).\n\n4. CSS Selectors: Selectors provide a concise syntax to match nodes:\n   • Tag selector: `h2` selects all `<h2>` elements.\n   • Class selector: `.movie-title` selects elements with `class="movie-title"`.\n   • Combined selector: `h2.movie-title` selects only `<h2>` elements with that specific class.\n   • Descendant selector: `.movie-card .rating` selects elements with class `rating` inside `.movie-card`.\n   • ID selector: `#top-rated` selects the single element with `id="top-rated"`.\n\n5. BeautifulSoup Workflow: BeautifulSoup (`bs4`) builds a navigable parse tree from raw HTML string:\n   • `soup = BeautifulSoup(html_doc, "html.parser")`\n   • `soup.find("tag", class_="name")`: Returns the very first matching element node (or `None`).\n   • `soup.find_all("tag", class_="name")`: Returns a collection (ResultSet) of all matching nodes.\n   • `element.get_text(strip=True)`: Extracts clean text content, stripping surrounding whitespace.\n   • `element["href"]` or `element.get("src")`: Extracts attribute values using dictionary syntax.\n\n6. HTML Tables to Pandas: HTML `<table>` structures represent pre-formatted grids. Using Python\'s `pandas.read_html(url_or_html)`, Pandas automatically identifies all `<table>` elements and converts them directly into a list of DataFrame objects.\n\n7. Static vs Dynamic Pages: In static websites, the data is directly embedded in the initial HTTP HTML response. In dynamic websites (built with React, Vue, or Angular), the initial HTML is merely an empty "shell"; client-side JavaScript then runs in the browser and calls underlying APIs to populate data. A basic `requests.get()` scraper only sees the empty shell. In such cases, inspecting the browser Network tab to find the direct underlying API is often the cleanest solution.\n\n8. Responsible Web Scraping: Automated scraping must be ethical:\n   • Always check the site\'s `robots.txt` file (e.g. `example.com/robots.txt`) to see allowed/disallowed paths.\n   • Throttle requests (e.g. `time.sleep(1)`) to avoid overwhelming remote servers.\n   • Include a descriptive `User-Agent` header in requests so site administrators can identify your script.\n   • Respect copyright, privacy, and Terms of Service (ToS).',
+      '1. Scraping vs browsing vs parsing.\n• Browsing: the browser renders HTML/CSS/images into pixels for a human\n• Scraping: requests.get() fetches the raw HTML text — no rendering needed\n• Parsing: interpreting that markup as a searchable structure (BeautifulSoup\'s job)\n\n2. HTML: tags describe structure.\n• Headings <h1>–<h6>, paragraphs <p>, containers <div> (block) and <span> (inline)\n• Links <a href="url">text</a>; images <img src="..." alt="...">\n• Tables: <table> rows <tr>, header cells <th>, data cells <td>\n• Attributes refine elements: class="movie-card" (reusable) vs id="featured" (unique)\n\n3. The DOM: HTML as a tree.\n• <html> contains <head> + <body>; containers nest parent → child\n• Query any branch by tag, class, or ID instead of scanning raw text\n\n4. CSS selectors: precise targeting.\n• Tag: h2 — every <h2>. Class: .movie-title. ID: #top-rated (one node)\n• Combined: h2.movie-title. Descendant: .movie-card .rating (rating inside a card)\n• Too broad matches junk; too narrow breaks when layout shifts — aim at stable classes\n\n5. BeautifulSoup workflow.\n• soup = BeautifulSoup(html_doc, "html.parser")\n• soup.find("h2", class_="title"): first match, or None — check before .get_text()\n• soup.find_all("div", class_="movie-card"): ResultSet of every card; loop and extract per card\n• Text: element.get_text(strip=True). Attributes: element["href"], element.get("src")\n\n6. Tables straight to Pandas.\n• pd.read_html(html) returns a list of DataFrames, one per <table>\n• Then clean types and add derived columns (e.g. Profit = Box Office − Budget)\n\n7. Static vs dynamic pages.\n• Static: data sits in the first HTML response — requests + BeautifulSoup suffices\n• Dynamic (React/Vue/Angular): first HTML is an empty shell; JavaScript calls APIs to fill it\n• Fix: inspect the Network tab and call that underlying API directly (Topic 2.1)\n\n8. Responsible scraping.\n• Check robots.txt for disallowed paths; respect Terms of Service and copyright\n• Throttle with time.sleep(1) or more; send a descriptive User-Agent header\n• Prefer an official API whenever one exists\n\nURL → GET (polite headers, delay) → raw HTML → BeautifulSoup DOM → selectors → text/attributes → row dicts → DataFrame',
     bulletPoints: [
       'Web scraping is the programmatic extraction of data from human-oriented web pages.',
       'HTML structures webpage content; the DOM represents this content as a hierarchical, navigable tree.',
@@ -89,6 +82,12 @@ export const topic2_2: LessonContent = {
       'HTML tables (`<table>`) map directly into Pandas DataFrames using `pd.read_html()`.',
       'Dynamic pages load content with JavaScript; if data is missing from raw HTML, look for underlying APIs.',
       'Ethical scraping: Respect `robots.txt`, throttle request rates with `time.sleep()`, and prefer official APIs when available.',
+    ],
+    equations: [
+      '\\text{records extracted} = |\\text{find\\_all(selector)}|',
+      '\\text{precision} = \\frac{\\text{true records matched}}{\\text{all nodes matched}}, \\qquad \\text{recall} = \\frac{\\text{records extracted}}{\\text{records on page}}',
+      '\\text{request rate} = \\frac{1}{\\text{delay between requests}} \\le \\text{polite limit (e.g. } \\le 1 \\text{ req/s)}',
+      '\\text{DOM} = \\text{tree}(\\text{html} \\rightarrow \\text{head} + \\text{body} \\rightarrow \\text{nested children})',
     ],
   },
   codeExamples: [
@@ -238,7 +237,7 @@ print(df.to_string(index=False))`,
         { line: 31, text: 'Display the clean tabular matrix ready for statistical exploration and machine learning.' },
       ],
       output: `Generated Pandas DataFrame:
-      Movie  Year  Budget ($M)  Box Office ($M)  Profit ($M)
+       Movie  Year  Budget ($M)  Box Office ($M)  Profit ($M)
 Interstellar  2014          165            701.8        536.8
    Inception  2010          160            836.8        676.8
         Dune  2021          165            402.0        237.0`,

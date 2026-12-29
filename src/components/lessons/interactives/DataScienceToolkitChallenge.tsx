@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Tag, Button } from '@carbon/react';
+import { Topic15VisualSuite } from './module1/Module1Upgrades';
 import {
   Chemistry,
   PlayFilledAlt,
@@ -23,6 +24,7 @@ export function DataScienceToolkitChallenge() {
   const gradeCategory = avg >= 80 ? 'Distinction (A)' : avg >= 70 ? 'Merit (B+)' : 'Pass (C)';
 
   return (
+    <>
     <div
       className="ds-glass-panel"
       style={{
@@ -236,5 +238,7 @@ export function DataScienceToolkitChallenge() {
         )}
       </AnimatePresence>
     </div>
+      <Topic15VisualSuite />
+    </>
   );
 }

@@ -33,27 +33,18 @@ export const topic3_3: LessonContent = {
     'Data Storytelling',
   ],
   objectives: [
-    'Explain the core data visualization axiom: "A good visualization does not merely make data look beautiful; it makes complex patterns immediately understandable."',
-    'Deconstruct the hierarchical anatomy of Matplotlib: Figure container, Axes plotting area, Axis scales, Ticks, Titles, Labels, and Legends.',
-    'Write clean, idiomatic object-oriented Matplotlib code utilizing the `fig, ax = plt.subplots()` pattern.',
-    'Select and construct appropriate core charts (Line, Bar, Histogram, Scatter, Box, Pie) based on data scale and analytical objectives.',
-    'Understand why Bar Charts require zero-baselines for honest area comparisons, whereas Line Charts track sequential changes over continuous domains.',
-    'Diagnose relationships between continuous numerical variables using Scatter Plots, reinforcing that association does not establish causation.',
-    'Inspect distribution quartiles, IQR, and 1.5×IQR whisker bounds with Box Plots to spot anomalies and median trends.',
-    'Utilize Seaborn for statistical modeling: DataFrame column mapping, count plots, kernel density estimates (KDE), and multidimensional hue encodings.',
-    'Construct mirrored probability distributions using Violin Plots and matrix relationships using Correlation Heatmaps.',
-    'Audit and rectify misleading charts (truncated baselines, 3D distortions, inappropriate pie splits, overplotting, and inconsistent scales).',
-    'Build a full multi-chart exploratory dashboard using Matplotlib subplots for real-world e-commerce and student performance datasets.',
-    'Prepare for Topic 3.4: Correlation and Multicollinearity.',
+    'Explain figure–axes anatomy: canvas, plot area, scales, ticks, labels, legends.',
+    'Write object-oriented Matplotlib using fig, ax = plt.subplots() throughout.',
+    'Match chart to data type: line, bar, histogram, scatter, box, pie.',
+    'Keep magnitude bars zero-baselined; reserve lines for ordered continuous sequences.',
+    'Use Seaborn hue, KDE, violin, count plots, and correlation heatmaps.',
+    'Audit charts for truncation, distortion, overplotting, and missing units.',
   ],
   hook: {
     title: 'The 20-Number Blindspot: When Summary Tables Conceal the Truth',
-    story:
-      'Imagine an academic dean reviewing midterm exam records for an engineering cohort of 20 students: [35, 42, 48, 50, 55, 60, 62, 65, 68, 70, 72, 75, 78, 80, 82, 85, 88, 90, 92, 98]. The spreadsheet displays an average of 69.8 marks. Staring at the 20 raw digits in a column, the human mind struggles to hold all numbers simultaneously in working memory. But the moment those 20 numbers are grouped into contiguous intervals and projected onto an interactive histogram, the entire cognitive burden evaporates: the class exhibits a steady, approximately uniform progression from 30s to 90s, with no clustering around the center. A single chart converted 20 isolated numbers into instant visual cognition.',
-    analogy:
-      'Reading raw data is like reading musical notes one by one off a silent sheet: you can inspect individual pitch numbers, but you cannot hear the symphony. A data visualization is playing the music aloud: the melody (trends), harmony (correlations), and discordant notes (outliers) become instantly perceptible to human perception without manual arithmetic.',
-    realWorldImpact:
-      'In medical imaging, astronomical surveys, financial algorithmic trading, and climate modeling, humans cannot scan 10 million rows per second. Data visualization translates multi-gigabyte data matrices into spatial coordinate geometries and color encodings that human visual cortexes process in under 200 milliseconds, accelerating life-saving discoveries and preventing catastrophic misinterpretations.',
+    story: 'A dean reviews 20 midterm marks: [35, 42, 48, 50, 55, 60, 62, 65, 68, 70, 72, 75, 78, 80, 82, 85, 88, 90, 92, 98], averaging 69.8. Staring at the column, working memory overflows. Grouped into a histogram, the pattern is instant: a steady, near-uniform climb from the 30s to the 90s, with no cluster around the center. One chart replaced twenty isolated digits with immediate cognition.',
+    analogy: 'Reading raw data is reading sheet music silently — individual pitch numbers, no symphony. Visualization plays it aloud: melody (trend), harmony (correlation), and discordant notes (outliers) become perceptible without arithmetic.',
+    realWorldImpact: 'Nobody can scan ten million rows per second in medical imaging, trading, or climate data. Charts translate matrices into position and colour that the visual system processes almost instantly — accelerating discovery and preventing expensive misreadings.',
   },
   coreConcept: {
     headline: 'Visual Encodings Map Abstract Data Dimensions into Spatial Geometries',
@@ -85,8 +76,7 @@ export const topic3_3: LessonContent = {
   interactiveType: 'visualization-lab',
   technicalExplanation: {
     title: 'Mathematical Foundations of Chart Construction & Statistical Encodings',
-    deepDive:
-      'A visualization pipeline transforms a data vector X into display device coordinates via affine transformations and statistical estimators. For a histogram, data is partitioned into k contiguous intervals of equal width h = (max(X) - min(X)) / k, computing bin counts. For Kernel Density Estimation (KDE), a continuous probability density f(x) is estimated using a Gaussian kernel:\n\n$$\\hat{f}_h(x) = \\frac{1}{n h} \\sum_{i=1}^n \\frac{1}{\\sqrt{2\\pi}} \\exp\\left(-\\frac{1}{2}\\left(\\frac{x - x_i}{h}\\right)^2\\right)$$\n\nwhere h is the smoothing bandwidth. For box plots, the interquartile range IQR = Q_3 - Q_1 establishes Tukey whisker thresholds [Q_1 - 1.5\\times\\text{IQR}, Q_3 + 1.5\\times\\text{IQR}], beyond which points are flagged as individual outliers. In scatter plots, bivariate coordinates (x_i, y_i) reveal linear or monotonic associations quantified by the Pearson correlation coefficient r:\n\n$$r = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum (x_i - \\bar{x})^2 \\sum (y_i - \\bar{y})^2}}$$\n\nHeatmaps color-code the resulting symmetric n x n correlation matrix, enabling rapid visual scanning of multicollinearity.',
+    deepDive: '1. Every chart maps data to geometry.\n• Columns become position, bar length, marker shape, or colour (hue)\n• Categorical data: discrete encodings (bars, counts). Continuous: intervals or coordinates\n• Matplotlib controls canvas geometry; Seaborn adds statistical aggregation on DataFrames\n\n2. Figure vs Axes: container hierarchy.\n• Figure: whole canvas/file. Axes: one coordinate box with its own scales\n• Write fig, ax = plt.subplots() — explicit objects beat stateful plt.plot()\n• plt.subplots(2, 2): one Figure, 2×2 Axes array indexed axes[row, col]\n• Titles, labelled units, ticks, legends are part of the data\n\n3. Core charts matched to the question.\n• Line: trend over ordered continuum (time); never join unordered categories\n• Bar: compare categories, anchored at zero — readers judge length/area\n• Histogram: continuous distribution, touching bins, width h = (max − min)/k\n• Scatter: bivariate pattern — slope, clusters, curvature, outliers; association, not causation\n• Box: five-number summary, Tukey whiskers [Q1 − 1.5×IQR, Q3 + 1.5×IQR]\n• Pie: composition for a handful of slices only; sorted bars usually win\n\n4. Seaborn statistical encodings.\n• countplot tallies categories; histplot bins numerics; axes labelled from columns\n• KDE: f̂(x) = (1/(nh))·Σ kernel((x−xᵢ)/h); bandwidth h sets smoothness\n• KDE height is density, not count; area integrates to 1.0\n• Violin mirrors KDE around a box summary, exposing hidden bimodality\n• hue maps groups to colour — pair with style so colour is never the only signal\n\n5. Correlation heatmaps.\n• Colour the symmetric correlation matrix; diagonal 1.0, off-diagonals pairwise r\n• Pin vmin = −1, vmax = +1, diverging coolwarm, annotate values\n• r = Σ(xᵢ−x̄)(yᵢ−ȳ)/√(Σ(xᵢ−x̄)²·Σ(yᵢ−ȳ)²), tiled across all feature pairs\n• Hot off-diagonal blocks flag multicollinear groups (Topic 3.4)\n\n6. Integrity audit before publishing.\n• Truncated baselines, 3D, rainbow (jet) scales exaggerate differences\n• Prefer viridis/coolwarm; treat overplotting with alpha or sampling\n• Strong trend (study hours vs marks, r = 0.99) is association, never causation\n• tight_layout(), sample size stated, every axis carrying its unit\n\nQuestion → data types → encoding → chart choice → statistical layer → integrity audit → honest story',
     bulletPoints: [
       'Matplotlib Architecture: Backend (rendering engine), Artist (every visible component: Figure, Axes, Line2D, Text), and Scripting Layer (pyplot).',
       'Object-Oriented API: Always prefer `fig, ax = plt.subplots()` over stateful `plt.plot()` for modularity and multi-axis flexibility.',
@@ -248,7 +238,7 @@ plt.show()`,
       why: 'Strong linear slope does not indicate variable X causes variable Y.',
       correction: 'Always state that scatter plots demonstrate statistical association, not causative physical mechanisms.',
       wrongCode: '# Reporting: "Higher study hours directly causes exam score increase"',
-      correctCode: '# Reporting: "Study hours and exam scores exhibit a strong positive linear association (r = 0.94)"',
+      correctCode: '# Reporting: "Study hours and exam scores exhibit a strong positive linear association (r = 0.99)"',
     },
     {
       mistake: 'Overusing Pie Charts with more than 5 slices',

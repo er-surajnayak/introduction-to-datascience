@@ -30,34 +30,18 @@ export const topic3_4: LessonContent = {
     'Feature Selection',
   ],
   objectives: [
-    'Articulate the central learning axiom: "Two variables may move together. Correlation tells us the direction and strength of their association."',
-    'Distinguish between direction (sign of r) and strength (magnitude |r|) of bivariate association.',
-    'Identify positive correlation, negative correlation, and near-zero linear correlation visually and mathematically.',
-    'Understand the theoretical range of the Pearson correlation coefficient (-1 <= r <= +1) and interpret benchmark conventions without treating them as rigid scientific cutoffs.',
-    'Define and visualize perfect positive (r = +1.0) and perfect negative (r = -1.0) linear relationships.',
-    'Derive and explain sample Pearson correlation formula from paired mean deviations: r = sum((xi - mean_x)(yi - mean_y)) / sqrt(sum((xi - mean_x)^2) * sum((yi - mean_y)^2)).',
-    'Walk step-by-step through a solved Pearson numerical calculation (Means -> Deviations -> Cross Products -> Sum of Squares -> Quotient -> Interpretation).',
-    'Inspect scatter plots before interpreting single-number correlation summaries to detect clusters, unusual points, and curvature.',
-    'Differentiate Pearson linear correlation (operates on raw continuous values) from Spearman rank correlation (operates on ordinal ranks to capture monotonic curves).',
-    'Calculate Spearman rank correlation using mid-ranks for tied observations, and understand the shortcut formula rs = 1 - 6*sum(d^2)/(n*(n^2-1)) when no ties exist.',
-    'Demonstrate why Pearson r = 0 does NOT imply independence or "no relationship" using nonlinear symmetric examples (such as y = x^2).',
-    'Diagnose how a single extreme outlier or leverage point can drastically inflate or deflate Pearson correlation.',
-    'Internalize why correlation does NOT establish causation, explaining confounding third variables (e.g., hot weather driving both ice cream sales and swimming drownings).',
-    'Compute, interpret, and inspect symmetric pairwise correlation matrices with unit diagonals for multi-feature datasets.',
-    'Generate and interpret Seaborn correlation heatmaps with diverging colormaps (coolwarm) and numeric annotations.',
-    'Apply NumPy (np.corrcoef) and Pandas (Series.corr, DataFrame.corr) functions with both pearson and spearman methods in Python workflows.',
-    'Utilize correlation analysis in exploratory feature engineering to detect potential collinearity without prematurely discarding nonlinear predictors.',
-    'Conduct a full case study on restaurant dish prices vs. customer ratings and complete the capstone Student Success Investigation.',
-    'Bridge conceptually to Topic 3.5: Covariance (unstandardized joint variation).',
+    'Separate correlation sign (direction) from magnitude |r| (linear strength).',
+    'Derive Pearson r from deviation cross-products; state bounds −1 to +1.',
+    'Plot scatter first: curvature, clusters, and outliers can invalidate summaries.',
+    'Compute Spearman ranks with mid-ranks for ties; capture monotonic relationships.',
+    'Explain r = 0 without independence, and correlation without causation.',
+    'Read correlation matrices and heatmaps to flag multicollinear, redundant features.',
   ],
   hook: {
     title: 'The Mystery of Study Hours and Marks: Can One Number Capture a Relationship?',
-    story:
-      'Eight undergraduate engineering students tracked their weekly exam preparation hours against their final course marks: Rahul (1h, 42 marks), Priya (2h, 50), Arjun (3h, 55), Sneha (4h, 65), Kabir (5h, 70), Meera (6h, 82), Riya (7h, 86), and Aman (8h, 95). Staring at the table, a clear pattern emerges: students who study more hours tend to achieve higher marks. But when the department dean asks, "Precisely how strong is this relationship across the entire cohort on a standardized scale?", the raw table alone cannot answer. We need a single, rigorous mathematical metric that captures both direction and strength without depending on whether hours are measured in minutes or days: Pearson’s correlation coefficient r = +0.984.',
-    analogy:
-      'Think of two musicians playing a duet: if one plays higher notes and the other ascends in perfect tandem, their melody exhibits positive harmony (positive correlation). If one ascends while the other descends in deliberate counterpoint, their motion is inversely locked (negative correlation). If one plays random notes completely indifferent to the other, their co-movement is zero. Correlation measures the synchronized tempo of their statistical duet.',
-    realWorldImpact:
-      'In medical epidemiology (smoking vs. lung disease), financial portfolio risk (stock price co-movement), civil structural health (load stress vs. material strain), and machine learning (feature redundancy), correlation is the first quantitative compass used to map multi-variable systems before fitting complex predictive models.',
+    story: 'Eight students tracked weekly study hours against marks: Rahul (1h, 42), Priya (2h, 50), Arjun (3h, 55), Sneha (4h, 65), Kabir (5h, 70), Meera (6h, 82), Riya (7h, 86), Aman (8h, 95). More study clearly accompanies higher marks — but the dean asks precisely how strong, on one standardised scale, whether hours are counted in minutes or days. Pearson r = +0.997 answers in a single number.',
+    analogy: 'Two musicians in a duet: ascending together is positive correlation, deliberate counterpoint is negative, indifferent random notes are zero. Correlation measures how synchronised the statistical duet is.',
+    realWorldImpact: 'Smoking and lung disease, stock co-movement, load and material strain, redundant machine-learning features — correlation is the first quantitative compass for mapping multi-variable systems before any predictive model is fitted.',
   },
   coreConcept: {
     headline: 'Correlation Measures Direction and Strength of Co-Movement, Not Causation',
@@ -89,8 +73,7 @@ export const topic3_4: LessonContent = {
   interactiveType: 'correlation-lab',
   technicalExplanation: {
     title: 'Mathematical Foundations: Pearson vs. Spearman, Deviation Products, and Normalization',
-    deepDive:
-      'Given n paired observations (x_1, y_1), ..., (x_n, y_n), sample Pearson correlation r is defined as the covariance divided by the product of sample standard deviations:\n\n$$r = \\frac{\\sum_{i=1}^n (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^n (x_i - \\bar{x})^2} \\sqrt{\\sum_{i=1}^n (y_i - \\bar{y})^2}} = \\frac{s_{xy}}{s_x s_y}$$\n\nBy the Cauchy-Schwarz inequality, r is bounded strictly between -1.0 and +1.0. For Spearman rank correlation rs, values are converted into fractional mid-ranks and evaluated via Pearson correlation on the ranks. When no ties exist, rs simplifies to rs = 1 - 6*sum(d_i^2) / (n*(n^2 - 1)).',
+    deepDive: '1. Pearson r: covariance, standardised.\n• r = Σ(xᵢ−x̄)(yᵢ−ȳ)/√(Σ(xᵢ−x̄)²·Σ(yᵢ−ȳ)²) = s_xy/(s_x·s_y)\n• Cauchy–Schwarz bounds it: −1 ≤ r ≤ +1; ±1 means all points on one line\n• Sign is direction, |r| strength: −0.92 is far stronger than +0.45\n• Dimensionless, scale-invariant (hours or minutes, same r), symmetric\n• Constant variable: zero variance, r undefined — never 0\n\n2. Worked example: hours [1…5], marks [40, 50, 55, 70, 85].\n• Means x̄ = 3, ȳ = 60; deviation cross-products sum to 110\n• Σ(xᵢ−x̄)² = 10, Σ(yᵢ−ȳ)² = 1250, so r = 110/√12500 = 0.98387\n• Same-sign deviations add, opposing subtract — the whole mechanism\n• Weak/moderate/strong benchmarks (0.3/0.5/0.7) are conventions, not cutoffs\n\n3. Spearman rs: Pearson on ranks.\n• Rank values with mid-ranks for ties (tied 2nd/3rd → 2.5), then correlate\n• No ties: rs = 1 − 6Σdᵢ²/(n(n²−1)), dᵢ = rank differences\n• Captures any monotonic curve; rank gaps cap outlier leverage\n• Worked data perfectly rank-ordered: rs = 1.00000 vs r = 0.98387\n• Pearson: linear continuous. Spearman: ranked, skewed, curved-monotonic\n\n4. Four pitfalls.\n• r = 0 means no linear trend, not independence: y = x², x = [−3…3], is exact yet r = 0\n• One leverage outlier can inflate, collapse, or flip Pearson r\n• Not causation: hot weather drives ice-cream sales and drownings together\n• Not slope/accuracy: β₁ = r·(s_y/s_x) carries units; R² = r² (0.95² = 0.9025)\n\n5. Matrices, heatmaps, multicollinearity.\n• Correlation matrix: symmetric, unit diagonal corr(X, X) = 1.0\n• Student data: StudyHours–Marks 0.997, Attendance–Marks 0.999, ScreenTime–Marks −0.970\n• StudyHours–Attendance 0.994: near-duplicate predictors — multicollinearity warning\n• Heatmaps pin vmin = −1, vmax = +1 (coolwarm, annotated) for comparability\n• Low |r| ≠ delete: nonlinear/interaction value may remain\n• Python: np.corrcoef(x, y)[0, 1]; df.corr(method="pearson"|"spearman")\n\nScatter first → linear or monotonic? → Pearson/Spearman → outlier/confounder check → matrix scan → association, causation unclaimed',
     bulletPoints: [
       'Boundedness: -1.0 <= r <= +1.0; r = +1.0 is perfect positive collinearity; r = -1.0 is perfect negative collinearity.',
       'Dimensionless: Standardizing by sample standard deviations makes r scale-invariant across units.',
@@ -139,8 +122,8 @@ print(f"Pandas Spearman r: {r_spearman:.5f}")`,
         { line: 17, text: 'Specifying method="spearman" calculates rank correlation.' },
       ],
       output: `NumPy Correlation Matrix:
- [[1.       0.98387]
-  [0.98387 1.     ]]
+ [[1.         0.98386991]
+ [0.98386991 1.        ]]
 NumPy Pearson r: 0.98387
 Pandas Pearson r:  0.98387
 Pandas Spearman r: 1.00000`,
@@ -184,12 +167,12 @@ plt.show()`,
         { line: 18, text: 'sns.heatmap renders grid with numeric annotations and diverging palette.' },
         { line: 21, text: 'vmin=-1.0 and vmax=1.0 anchor colormap across theoretical range.' },
       ],
-      output: `            StudyHours  Attendance  SleepHours  ScreenTime   Marks
-StudyHours       1.000       0.982       0.927      -0.963   0.997
-Attendance       0.982       1.000       0.908      -0.949   0.987
-SleepHours       0.927       0.908       1.000      -0.923   0.941
-ScreenTime      -0.963      -0.949      -0.923       1.000  -0.970
-Marks            0.997       0.987       0.941      -0.970   1.000`,
+      output: `            StudyHours  Attendance  SleepHours  ScreenTime  Marks
+StudyHours       1.000       0.994       0.958      -0.983  0.997
+Attendance       0.994       1.000       0.936      -0.967  0.999
+SleepHours       0.958       0.936       1.000      -0.971  0.943
+ScreenTime      -0.983      -0.967      -0.971       1.000 -0.970
+Marks            0.997       0.999       0.943      -0.970  1.000`,
     },
     {
       title: 'Nonlinear Pitfall: Exact Relationship with Zero Pearson Correlation (y = x^2)',

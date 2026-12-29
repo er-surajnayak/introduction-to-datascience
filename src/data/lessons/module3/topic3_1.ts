@@ -28,32 +28,18 @@ export const topic3_1: LessonContent = {
     'Pandas',
   ],
   objectives: [
-    'Explain why descriptive statistics compress raw observations into meaningful actionable signals.',
-    'Differentiate between Population (entire cohort, μ, σ) and Sample (observed subset, x̄, s).',
-    'Compute and interpret the three pillars of Central Tendency: Mean, Median, and Mode.',
-    'Understand the Mean as a physical balancing point where positive and negative deviations sum to zero.',
-    'Explain how extreme values (outliers) drag the Mean while the Median remains resistant.',
-    'Determine when to report the Mean vs Median based on distribution symmetry and skewness.',
-    'Explain why central tendency alone is insufficient: two datasets can share identical means with radically different spreads.',
-    'Derive Variance step-by-step from raw deviations and explain why deviations are squared to prevent cancellation.',
-    'Interpret Standard Deviation as the typical scale of variation in original measurement units.',
-    'Distinguish between Population Variance (N) and Sample Variance (n - 1 degrees of freedom).',
-    'Compute Percentiles and Quartiles (Q1 = 25th, Q2 = Median = 50th, Q3 = 75th).',
-    'Calculate the Interquartile Range (IQR = Q3 - Q1) and explain its connection to the middle 50% spread and Tukey outlier fences.',
-    'Formulate the Five-Number Summary (Min, Q1, Median, Q3, Max) as the foundation for exploratory data profiling.',
-    'Utilize NumPy (np.mean, np.median, np.std) and Pandas (df.describe()) for rapid programmatic summaries.',
-    'Deconstruct the output of df.describe() into Center, Spread, and Extremes.',
-    'Rigorously differentiate Description from Causation: summary numbers describe what is, not why it happened.',
-    'Prepare for Module 3.2: Distributions & Skewness.',
+    'Summarise data by center, spread, and position; description never proves causation.',
+    'Distinguish population parameters (μ, σ, N) from sample statistics (x̄, s, n).',
+    'Compute mean, median, and mode; prefer median when skew dominates.',
+    'Derive variance from squared deviations; explain Bessel correction, dividing by n − 1.',
+    'Interpret standard deviation, range, quartiles, and IQR as complementary spread measures.',
+    'Build the five-number summary; read describe() as center, spread, extremes.',
   ],
   hook: {
     title: 'Can You Understand 100 Numbers by Staring at Them?',
-    story:
-      'Imagine your professor drops a raw text file containing the final exam marks of 100 engineering students: 72, 81, 65, 92, 78, 88, 54, 88, 78, 95, 42, 89, 73, 67, ... If you stare at all 100 numbers, your brain quickly hits cognitive overload. You cannot tell whether the exam was fair, whether most students passed with flying colors, or whether the scores were widely scattered. Now imagine a data detective steps in and replaces the wall of 100 raw numbers with just six figures: Count = 100, Mean = 74.8, Median = 76.0, Minimum = 35.0, Maximum = 98.0, and Standard Deviation = 11.4. In less than three seconds, the entire class becomes crystal clear. Descriptive statistics compress dozens or millions of raw observations into a compact, interpretable profile.',
-    analogy:
-      'Think of descriptive statistics like a high-resolution satellite snapshot of a city. The raw data is every individual brick, streetlamp, and person on the sidewalk. You cannot navigate a continent by reading every brick. The summary statistics—Center, Spread, and Position—give you the city elevation, traffic density, and boundary perimeter so you can understand the territory before making decisions.',
-    realWorldImpact:
-      'In tech hiring, recruiters glance at salary benchmarks. If an HR report says the average software engineer salary at a startup is ₹45 Lakhs, an applicant might feel underpaid at ₹25 Lakhs. But when you inspect the median, you discover it is ₹26 Lakhs—the average was artificially inflated by a ₹2 Crore payout to the co-founder. In medicine, clinical trials track blood pressure before and after a drug; without tracking standard deviation alongside the mean, doctors would miss whether a drug stabilizes all patients or causes dangerous spikes in a vulnerable sub-group.',
+    story: 'Your professor drops a file of 100 exam marks: 72, 81, 65, 92, 78, 88, 54, … Staring at all 100, you cannot tell whether the exam was fair or the scores scattered. A data detective replaces the wall of numbers with six figures — count 100, mean 74.8, median 76.0, minimum 35, maximum 98, standard deviation 11.4 — and the whole class becomes clear in seconds.',
+    analogy: 'Descriptive statistics are a satellite snapshot of a city. Raw data is every brick and streetlamp; center, spread, and position give elevation, density, and boundaries — enough to navigate before deciding.',
+    realWorldImpact: 'A startup reports mean engineer salary ₹45 lakhs, yet the median is ₹26 lakhs: one ₹2 crore founder payout dragged the average. In clinical trials, mean blood pressure without standard deviation hides dangerous spikes in a vulnerable subgroup.',
   },
   coreConcept: {
     headline: 'The Core EDA Mental Model: Center + Spread + Position',
@@ -85,8 +71,7 @@ export const topic3_1: LessonContent = {
   interactiveType: 'descriptive-stats-lab',
   technicalExplanation: {
     title: 'Mathematical Foundations, Degrees of Freedom, and Robust Statistics',
-    deepDive:
-      'The transition from raw data manipulation (Module 2) to exploratory data analysis (Module 3) requires mastering statistical summarization:\n\nRAW OBSERVATIONS → DESCRIPTIVE SUMMARY (Center + Spread + Position) → INTERPRETATION & COMPARISON → HYPOTHESIS FORMATION\n\n1. Population vs. Sample:\n• Population: The complete universe of items under study (e.g., all 10,000 students enrolled in the university). Parameters describing a population are denoted with Greek letters: Population Mean = μ, Population Standard Deviation = σ, Population Size = N.\n• Sample: A representative subset drawn from the population (e.g., 500 randomly sampled students). Statistics computed from a sample are denoted with Latin letters: Sample Mean = x̄, Sample Standard Deviation = s, Sample Size = n.\n\n2. Central Tendency:\n• Arithmetic Mean (x̄ = Σx_i / n): The sum of observations divided by sample count. It represents the physical "center of mass" or balance point: the sum of deviations (x_i - x̄) strictly equals zero.\n• Median (Q2 / 50th percentile): The middle value after ordering the dataset. For odd n, it is the element at position (n + 1)/2. For even n, it is the arithmetic average of the two central values at n/2 and (n/2) + 1. The median is resistant (breakdown point = 50%), making it robust to extreme outliers.\n• Mode: The most frequently occurring observation. Useful for both numerical and categorical data (e.g., most common delivery city = "Mumbai"). A dataset may have no mode, be unimodal, bimodal, or multimodal.\n\n3. The Outlier Trap & When to Choose Mean vs. Median:\nWhen data is approximately symmetric (bell-shaped), the Mean and Median align closely, and the Mean is mathematically preferred because it leverages every data point. However, when data is heavily skewed or contains extreme outliers (e.g., wealth, server latency spikes, house prices), extreme observations drag the Mean away from the bulk of the data, while the Median remains rooted in the center. Always report the Median when distributions are skewed.\n\n4. Spread and Dispersion:\n• Range: Max - Min. Simple, but heavily distorted by a single extreme observation.\n• Variance:\n  - Population Variance: σ² = Σ(x_i - μ)² / N\n  - Sample Variance: s² = Σ(x_i - x̄)² / (n - 1)\n  Why square deviations? Deviations (x_i - x̄) have positive and negative signs that cancel to zero if simply summed. Squaring eliminates negative signs and penalizes larger deviations quadratically.\n  Why divide by (n - 1) for samples? Known as Bessel\'s Correction. In a sample, deviations are measured from the sample mean x̄ rather than the true population mean μ. Because x̄ is calculated from the sample itself, the deviations are artificially tighter around x̄ than they would be around μ. Dividing by (n - 1) corrects for this downward bias, producing an unbiased estimator of population variance.\n• Standard Deviation (s = √s²): Variance has squared measurement units (e.g., marks² or ₹²). Taking the square root restores the metric to the original measurement scale (marks or ₹), expressing the typical dispersion around the center.\n\n5. Position: Percentiles, Quartiles, and IQR:\n• Percentiles: The p-th percentile is the threshold below which approximately p% of the observations fall.\n• Quartiles divide ordered data into 4 equal quarters:\n  - Q1 (25th percentile): Lower quarter.\n  - Q2 (50th percentile): Median.\n  - Q3 (75th percentile): Upper quarter.\n• Interquartile Range (IQR = Q3 - Q1): The spread of the middle 50% of the dataset. Unlike the standard deviation, the IQR is immune to extreme values in either tail. This is why John Tukey used 1.5 × IQR in Topic 2.5 to establish outer outlier fences.\n\n6. The Five-Number Summary:\n[Minimum, Q1, Median, Q3, Maximum]. This five-value tuple provides a comprehensive, outlier-resistant profile of any numerical distribution and forms the exact architectural skeleton of the Box Plot.\n\n7. Pandas describe() Architecture:\nPandas `.describe()` summarizes numerical Series with count, mean, std (sample std with ddof=1), min, 25%, 50%, 75%, and max. An expert data scientist mentally partitions this output into Center (mean, 50%), Spread (std, 25%, 75%, IQR), and Extremes (min, max).',
+    deepDive: '1. Population vs sample: know what your numbers describe.\n• Population: complete cohort (all 10,000 students); parameters use Greek letters — μ, σ, N\n• Sample: observed subset (500 students); statistics use Latin letters — x̄, s, n\n• Sample statistics estimate population parameters; never mix the notation\n\n2. Center: where is the typical value?\n• Mean x̄ = Σxᵢ/n is the balance point: signed deviations Σ(xᵢ − x̄) sum to 0\n• Median (Q2, 50th percentile): middle ranked value, resistant with 50% breakdown point\n• Mode: most frequent value, the only center for categories; marks [72…95] are bimodal: 78, 88\n• Symmetric: mean ≈ median, report mean. Skewed/outlier-heavy: report median\n\n3. Spread: how scattered are the values?\n• Range = max − min = 95 − 54 = 41; simple, but one extreme controls it\n• Variance squares deviations: signs cannot cancel, big deviations cost quadratically\n• Population σ² = Σ(xᵢ − μ)²/N; sample s² = Σ(xᵢ − x̄)²/(n − 1) — Bessel correction removes downward bias\n• SD = √variance restores original units: these marks give population SD 12.10, sample SD 12.75\n• NumPy np.std defaults ddof=0; Pandas .std()/describe() default ddof=1 — check before comparing\n\n4. Position: where does a value rank?\n• Quartiles: Q1 = 73.5 (25th), Q2 = 79.5 (50th), Q3 = 88.0 (75th)\n• IQR = Q3 − Q1 = 14.5 spans the middle 50%, ignoring both tails\n• Tukey fences Q1 − 1.5×IQR, Q3 + 1.5×IQR flag candidate outliers\n• Five-number summary [54, 73.5, 79.5, 88, 95] is the skeleton of every box plot\n\n5. Reading describe() in ten seconds.\n• Center: mean 79.1 vs 50% = 79.5 — a wide gap signals skew\n• Spread: std 12.75 beside IQR 14.5; identical means can hide different spreads\n• Extremes: compare min/max with Q1/Q3 before calling anything an error\n• Description summarises what was observed; it never proves why\n\nRaw observations → center (mean/median/mode) → spread (SD, IQR) → position (quartiles, fences) → five-number profile → interpret, never infer cause',
     bulletPoints: [
       'Descriptive statistics summarize observed data—they do NOT prove causation or explain underlying mechanisms.',
       'Population metrics use Greek letters (μ, σ, N); Sample metrics use Latin letters (x̄, s, n).',
@@ -130,8 +115,8 @@ median_val = np.median(marks)      # 79.5
 min_val = np.min(marks)            # 54.0
 max_val = np.max(marks)            # 95.0
 range_val = np.ptp(marks)          # 41.0 (peak-to-peak)
-pop_std = np.std(marks)            # 11.70 (ddof=0, population)
-sample_std = np.std(marks, ddof=1) # 12.33 (ddof=1, sample)
+pop_std = np.std(marks)            # 12.10 (ddof=0, population)
+sample_std = np.std(marks, ddof=1) # 12.75 (ddof=1, sample)
 
 # Percentiles and Quartiles
 q1 = np.percentile(marks, 25)      # 73.5
@@ -149,7 +134,7 @@ print(f"Sample SD: {sample_std:.2f} | IQR: {iqr:.1f}")`,
         { line: 17, text: 'np.percentile() computes the 25th percentile using linear interpolation.' },
         { line: 19, text: 'IQR = Q3 - Q1 represents the dispersion of the central 50%.' },
       ],
-      output: `Mean: 79.1 | Median: 79.5\nSample SD: 12.33 | IQR: 14.5`,
+      output: `Mean: 79.1 | Median: 79.5\nSample SD: 12.75 | IQR: 14.5`,
     },
     {
       title: '2. Pandas Series Statistical Profile & describe()',
@@ -168,7 +153,7 @@ count_obs = df['Marks'].count()  # Excludes missing NaN values!
 mean_val = df['Marks'].mean()    # 79.1
 median_val = df['Marks'].median()# 79.5
 mode_val = df['Marks'].mode().tolist() # [78, 88] (Bimodal!)
-sample_std = df['Marks'].std()   # 12.33 (sample SD)
+sample_std = df['Marks'].std()   # 12.75 (sample SD)
 
 # Full descriptive summary
 summary = df['Marks'].describe()
@@ -180,7 +165,7 @@ print(summary)`,
         { line: 14, text: 'df.std() in Pandas defaults to ddof=1 (sample standard deviation), unlike NumPy!' },
         { line: 17, text: 'describe() outputs count, mean, std, min, 25%, 50%, 75%, and max.' },
       ],
-      output: `count    10.000000\nmean     79.100000\nstd      12.332883\nmin      54.000000\n25%      73.500000\n50%      79.500000\n75%      88.000000\nmax      95.000000\nName: Marks, dtype: float64`,
+      output: `count    10.000000\nmean     79.100000\nstd      12.749292\nmin      54.000000\n25%      73.500000\n50%      79.500000\n75%      88.000000\nmax      95.000000\nName: Marks, dtype: float64`,
     },
     {
       title: '3. Five-Number Summary and IQR Outlier Fences',
