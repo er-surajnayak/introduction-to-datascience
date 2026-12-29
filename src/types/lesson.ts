@@ -16,7 +16,8 @@ export type InteractiveType =
   | 'descriptive-stats-lab'
   | 'distribution-lab'
   | 'visualization-lab'
-  | 'correlation-lab';
+  | 'correlation-lab'
+  | 'time-series-lab';
 
 export interface CodeExample {
   title: string;

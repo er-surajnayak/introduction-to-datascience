@@ -99,7 +99,7 @@ export const courseConfig: CourseConfig = {
       subtitle: 'Temporal Dynamics, Decompositions & Autocorrelation',
       description:
         'Master the temporal dimension of data science. Break time series into trend, seasonality, and residual components using moving averages and exponential smoothing.',
-      status: 'locked',
+      status: 'available',
       progress: 0,
       unlockCondition: null,
       estimatedHours: '5-6 hrs',
@@ -108,12 +108,12 @@ export const courseConfig: CourseConfig = {
       prerequisites: ['Module 3: Exploratory Data Analysis'],
       keyOutcome: 'Decompose time series, isolate seasonal variations, and compute autocorrelation structures.',
       topics: [
-        { id: 'm4-t1', title: 'Introduction to Time Series', estimatedMinutes: 30 },
-        { id: 'm4-t2', title: 'Trends & Stationarity', estimatedMinutes: 35 },
-        { id: 'm4-t3', title: 'Moving Averages (SMA, EMA)', estimatedMinutes: 40 },
-        { id: 'm4-t4', title: 'Exponential Smoothing', estimatedMinutes: 45 },
-        { id: 'm4-t5', title: 'Seasonality & Cycle Analysis', estimatedMinutes: 40 },
-        { id: 'm4-t6', title: 'Autocorrelation & ACF/PACF Plots', estimatedMinutes: 50 },
+        { id: 'm4-t1', slug: 'introduction-to-time-series', title: 'Introduction to Time Series', estimatedMinutes: 30 },
+        { id: 'm4-t2', slug: 'trends-and-stationarity', title: 'Trends & Stationarity', estimatedMinutes: 35 },
+        { id: 'm4-t3', slug: 'moving-averages', title: 'Moving Averages (SMA, EMA)', estimatedMinutes: 40 },
+        { id: 'm4-t4', slug: 'exponential-smoothing', title: 'Exponential Smoothing', estimatedMinutes: 45 },
+        { id: 'm4-t5', slug: 'seasonality-and-cycle-analysis', title: 'Seasonality & Cycle Analysis', estimatedMinutes: 40 },
+        { id: 'm4-t6', slug: 'autocorrelation-acf-pacf', title: 'Autocorrelation & ACF/PACF Plots', estimatedMinutes: 50 },
       ],
     },
     {

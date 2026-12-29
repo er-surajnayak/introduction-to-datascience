@@ -9,6 +9,7 @@ import { LessonContent } from '@/types/lesson';
 import { module1LessonList } from '@/data/lessons/module1';
 import { module2LessonList } from '@/data/lessons/module2';
 import { module3LessonList } from '@/data/lessons/module3';
+import { module4LessonList } from '@/data/lessons/module4';
 import { useCourseProgress } from '@/context/CourseProgressContext';
 
 import { LessonHero } from './LessonHero';
@@ -279,6 +280,16 @@ import {
   TransitionToCovarianceLab,
 } from './interactives/correlation';
 
+// Module 4: Time Series Interactives Suite
+import {
+  TimeSeriesExplorerLab,
+  TrendStationarityLab,
+  MovingAveragesLab,
+  ExponentialSmoothingLab,
+  SeasonalityDecompositionLab,
+  AutocorrelationLab,
+} from './interactives/time-series';
+
 export function LessonLayout({ lesson }: { lesson: LessonContent }) {
   const pathname = usePathname();
   const { isTopicCompleted, modules } = useCourseProgress();
@@ -310,6 +321,18 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
     lesson.slug === 'correlation' ||
     lesson.slug === 'correlation-and-multicollinearity' ||
     lesson.slug === 'topic-4';
+  const isTopic4_1 = lesson.id === 'm4-t1' || lesson.slug === 'introduction-to-time-series';
+  const isTopic4_2 = lesson.id === 'm4-t2' || lesson.slug === 'trends-and-stationarity';
+  const isTopic4_3 =
+    lesson.id === 'm4-t3' ||
+    lesson.slug === 'moving-averages' ||
+    lesson.slug === 'moving-averages-sma-ema';
+  const isTopic4_4 = lesson.id === 'm4-t4' || lesson.slug === 'exponential-smoothing';
+  const isTopic4_5 = lesson.id === 'm4-t5' || lesson.slug === 'seasonality-and-cycle-analysis';
+  const isTopic4_6 =
+    lesson.id === 'm4-t6' ||
+    lesson.slug === 'autocorrelation-acf-pacf' ||
+    lesson.slug === 'autocorrelation-and-acf-pacf';
 
   const renderInteractiveBlock = () => {
     switch (lesson.interactiveType) {
@@ -339,7 +362,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             </BreadcrumbItem>
             <BreadcrumbItem>
               <Link href={`/modules/${lesson.moduleId}`}>
-                {lesson.moduleId === 'module-3'
+                {lesson.moduleId === 'module-4'
+                  ? 'Module 4: Time Series and Trend Analysis'
+                  : lesson.moduleId === 'module-3'
                   ? 'Module 3: Exploratory Data Analysis'
                   : lesson.moduleId === 'module-2'
                   ? 'Module 2: Data Collection'
@@ -380,6 +405,14 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             {isTopic3_4 && <CorrelationScaleLab />}
             {isTopic3_4 && <StrengthComparatorLab />}
             {isTopic3_4 && <PerfectCorrelationVisualizer />}
+
+            {/* Module 4 Interactive Time Series Labs */}
+            {isTopic4_1 && <TimeSeriesExplorerLab />}
+            {isTopic4_2 && <TrendStationarityLab />}
+            {isTopic4_3 && <MovingAveragesLab />}
+            {isTopic4_4 && <ExponentialSmoothingLab />}
+            {isTopic4_5 && <SeasonalityDecompositionLab />}
+            {isTopic4_6 && <AutocorrelationLab />}
 
             {/* Topic 2.1 Interactive 1: The Restaurant Analogy */}
             {isTopic2_1 && <ApiRestaurantAnalogy />}
@@ -796,7 +829,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                 <span style={{ fontSize: '0.75rem', fontFamily: 'var(--ds-font-mono)', color: 'var(--ds-cyan)', textTransform: 'uppercase' }}>
-                  {lesson.moduleId === 'module-3'
+                  {lesson.moduleId === 'module-4'
+                    ? 'Module 4 Progress'
+                    : lesson.moduleId === 'module-3'
                     ? 'Module 3 Progress'
                     : lesson.moduleId === 'module-2'
                     ? 'Module 2 Progress'
@@ -812,7 +847,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
                 size="small"
                 hideLabel
                 label={
-                  lesson.moduleId === 'module-3'
+                  lesson.moduleId === 'module-4'
+                    ? 'Module 4'
+                    : lesson.moduleId === 'module-3'
                     ? 'Module 3'
                     : lesson.moduleId === 'module-2'
                     ? 'Module 2'
@@ -844,7 +881,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
               >
                 <Catalog size={16} style={{ color: 'var(--ds-cyan)' }} />
                 <span>
-                  {lesson.moduleId === 'module-3'
+                  {lesson.moduleId === 'module-4'
+                    ? `Module 4 Topics (${module4LessonList.length})`
+                    : lesson.moduleId === 'module-3'
                     ? `Module 3 Topics (${module3LessonList.length})`
                     : lesson.moduleId === 'module-2'
                     ? `Module 2 Topics (${module2LessonList.length})`
@@ -853,7 +892,9 @@ export function LessonLayout({ lesson }: { lesson: LessonContent }) {
               </div>
 
               <div style={{ padding: '0.5rem 0' }}>
-                {(lesson.moduleId === 'module-3'
+                {(lesson.moduleId === 'module-4'
+                  ? module4LessonList
+                  : lesson.moduleId === 'module-3'
                   ? module3LessonList
                   : lesson.moduleId === 'module-2'
                   ? module2LessonList

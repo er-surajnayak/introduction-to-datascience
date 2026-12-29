@@ -99,6 +99,22 @@ export default function QuestionBankPage() {
             >
               Unit 3: Exploratory Data Analysis (Coming Soon)
             </button>
+            <button
+              onClick={() => setSelectedModuleId('module-4')}
+              style={{
+                padding: '8px 16px',
+                borderRadius: '4px',
+                fontSize: '0.875rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                border: selectedModuleId === 'module-4' ? '1px solid var(--ds-cyan)' : '1px solid var(--ds-border-subtle)',
+                background: selectedModuleId === 'module-4' ? 'var(--ds-cyan-dim)' : 'var(--ds-bg-core)',
+                color: selectedModuleId === 'module-4' ? 'var(--ds-cyan)' : 'var(--ds-text-secondary)',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              Unit 4: Time Series and Trend Analysis (24 Questions)
+            </button>
           </div>
         </div>
 
